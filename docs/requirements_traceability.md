@@ -1,6 +1,6 @@
 # Prewise requirements traceability
 
-P1 and P2 are implemented locally. The table below this summary describes the full assignment. Later phases are planned. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
+P1 and P2 are implemented. P2 also passed a hosted transactional smoke test with rollback. The table below this summary describes the full assignment. Later phases are planned. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
 
 ## Verified Phase 2 coverage
 

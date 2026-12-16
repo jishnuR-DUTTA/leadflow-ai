@@ -45,7 +45,7 @@ Run credential-free tests with `.\.venv\Scripts\python.exe -m pytest -q -m "not 
 
 ## Planned work
 
-Phases 3–10 cover simulated Instagram and website capture, Gemini extraction, scoring, outreach, reliability, an optional dashboard and evaluation. No external account, model, lead route or delivery provider is configured.
+Phases 3–10 cover simulated Instagram and website capture, Gemini extraction, scoring, outreach, reliability, an optional dashboard and evaluation. The hosted Supabase CRM is configured locally. Model integration, lead routes and delivery are pending.
 
 PostgreSQL constraints protect against concurrent duplicates. LangGraph will coordinate replies and pauses. Python will enforce scoring and action rules. Simulated delivery keeps synthetic demonstrations repeatable and avoids contacting customers. The proposed two-question maximum limits friction. A proposed 24-hour timeout lets incomplete leads progress conservatively. Both defaults require evaluation.
 

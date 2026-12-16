@@ -2,6 +2,10 @@
 
 Phase 2 uses psycopg over PostgreSQL. The FastAPI service still starts without credentials. Only run the following provisioning steps when you choose to create a project. Use synthetic data and an empty project. The migrations create a database role and schema and intentionally fail if those names already exist.
 
+## Existing LeadFlow deployment
+
+Both migrations are already registered on the configured hosted project. Skip provisioning and use `python -m app.persistence verify` from the configured environment. Select the leadflow schema in Table Editor to see the nine tables. The local database connection references runtime/supabase-root.crt relative to the repository root. The queue key is a separate Fernet key. Never replace it with a Supabase API key.
+
 ## Create a project manually
 
 1. Sign in to [Supabase](https://supabase.com/dashboard). Select New project, choose your organization, enter a name such as leadflow-dev, generate a strong database password and save it in a password manager. Select the region and review the plan before choosing Create project. Wait until the database is ready.
@@ -17,7 +21,7 @@ Replace HOST and ADMIN below with the dashboard values. The database name defaul
 $env:PGSSLMODE = 'verify-full'
 $env:PGSSLROOTCERT = "$HOME\supabase-root.crt"
 $admin = 'host=HOST port=5432 dbname=postgres user=ADMIN'
-psql -W -d $admin -v ON_ERROR_STOP=1 -1 -f supabase/migrations/20261216151750_crm.sql -f supabase/migrations/20261216151752_backend_access.sql
+psql -W -d $admin -v ON_ERROR_STOP=1 -1 -f supabase/migrations/20261216154715_crm.sql -f supabase/migrations/20261216154724_backend_access.sql
 if ($LASTEXITCODE -ne 0) { throw 'Migration failed' }
 psql -W -d $admin
 ```
