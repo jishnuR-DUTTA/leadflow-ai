@@ -35,7 +35,7 @@ if __name__ == "__main__":
     config = Settings()
     repo = repository(config)
     repo.verify()
-    print("Backend role verified. All nine CRM tables have RLS enabled.")
+    print("Backend role verified. All nine CRM tables have RLS enabled. Capture columns available.")
     if args.operation == "replay":
         local = queue(config)
         print("Acknowledged", local.replay(repo))

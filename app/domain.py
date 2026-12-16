@@ -3,7 +3,14 @@ from decimal import Decimal
 from typing import Annotated, Literal, Self
 from uuid import UUID
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
+from pydantic import (
+    AfterValidator,
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    Field,
+    model_validator,
+)
 
 from app.identity import normalize_email, normalize_phone
 from app.status import Status
@@ -57,6 +64,32 @@ class Action(Model):
     kind: Literal["clarification", "booking", "followup", "nurture"]
 
 
+class SuppliedFacts(Model):
+    """Only fields supplied by the sender. No inferred values."""
+
+    sender_id: str | None = None
+    username: str | None = None
+    name: str | None = None
+    email: Email | None = None
+    phone: Phone | None = None
+    company: str | None = None
+    location: str | None = None
+    budget: Decimal | None = None
+    currency: str | None = None
+    timeline: str | None = None
+    consent: bool | None = None
+
+
+class NormalizedLeadEvent(Model):
+    source: Channel
+    event_id: str
+    conversation_id: str
+    event_type: Literal["dm", "comment", "lead_form", "submission", "reply"]
+    timestamp: AwareDatetime
+    message: str = Field(max_length=4000)
+    supplied: SuppliedFacts
+
+
 class Command(Model):
     """One trusted persistence operation. Never bind directly to a public payload."""
 
@@ -71,11 +104,22 @@ class Command(Model):
     reply: bool = False
     sensitive: bool = False
     action: Action | None = None
+    capture: NormalizedLeadEvent | None = None
 
     @model_validator(mode="after")
     def validate_target(self) -> Self:
         if self.source == "internal" and (not self.lead_id or self.source_id):
             raise ValueError("Internal writes require a lead ID and no channel ID")
+        if self.capture:
+            if (self.source, self.event_id) != (
+                self.capture.source,
+                self.capture.event_id,
+            ):
+                raise ValueError("Inconsistent capture identity")
+            if self.reply != (self.capture.event_type == "reply") or self.reply != bool(
+                self.lead_id
+            ):
+                raise ValueError("Inconsistent reply target")
         return self
 
     def identities(self) -> dict[str, str]:
@@ -87,9 +131,11 @@ class Result(Model):
     lead_id: UUID | None
     outcome: Literal["applied", "conflict", "queued"]
     replay: bool = False
+    conversation_id: str | None = None
 
 
 class Activity(Model):
+    event: NormalizedLeadEvent | None = None
     id: UUID
     lead_id: UUID
     kind: str

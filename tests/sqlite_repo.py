@@ -12,7 +12,7 @@ class SQLiteRepository(SQLRepository):
     for_update = ""
 
     def __init__(self) -> None:
-        self.db = sqlite3.connect(":memory:")
+        self.db = sqlite3.connect(":memory:", check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.db.execute("pragma foreign_keys=on")
         migration = next(
@@ -24,6 +24,13 @@ class SQLiteRepository(SQLRepository):
             .split("-- END PORTABLE TABLES")[0]
         )
         self.db.executescript(tables.replace("budget numeric", "budget text"))
+
+        capture = next(migration.parent.glob("*_capture_events.sql")).read_text()
+        self.db.executescript(
+            capture.split("-- BEGIN PORTABLE CAPTURE")[1].split(
+                "-- END PORTABLE CAPTURE"
+            )[0]
+        )
 
     @contextmanager
     def transaction(self) -> Iterator["SQLiteRepository"]:

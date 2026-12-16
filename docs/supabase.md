@@ -4,7 +4,7 @@ Phase 2 uses psycopg over PostgreSQL. The FastAPI service still starts without c
 
 ## Existing LeadFlow deployment
 
-Both migrations are already registered on the configured hosted project. Skip provisioning and use `python -m app.persistence verify` from the configured environment. Select the leadflow schema in Table Editor to see the nine tables. The local database connection references runtime/supabase-root.crt relative to the repository root. The queue key is a separate Fernet key. Never replace it with a Supabase API key.
+All three migrations are already registered on the configured hosted project. Skip provisioning and use `python -m app.persistence verify` from the configured environment. Select the leadflow schema in Table Editor to see the nine tables. The local database connection references runtime/supabase-root.crt relative to the repository root. The queue key is a separate Fernet key. Never replace it with a Supabase API key.
 
 ## Create a project manually
 
@@ -13,15 +13,19 @@ Both migrations are already registered on the configured hosted project. Skip pr
 3. From Database settings download the server root certificate and save it as `$HOME\supabase-root.crt`. Keep the leadflow schema out of the Data API exposed schema list. No API keys are required.
 4. Install the PostgreSQL client tools if needed. Confirm `psql --version` works in PowerShell. Open the independent repository root.
 
-## Apply the two migrations once
+## Upgrade an existing Phase 2 installation
 
-Replace HOST and ADMIN below with the dashboard values. The database name defaults to postgres. Enter the admin password at the hidden prompt. The single transaction includes both files. Stop on any error and inspect the cause before retrying.
+Skip this step if capture_events is already applied. Otherwise, with the administrator connection described below, apply only the new file using `psql -W -d $admin -v ON_ERROR_STOP=1 -1 -f supabase/migrations/20261216160403_capture_events.sql`. No new grants are required. Existing event rows keep null capture columns.
+
+## Apply all three migrations once on a fresh installation
+
+Replace HOST and ADMIN below with the dashboard values. The database name defaults to postgres. Enter the admin password at the hidden prompt. The single transaction includes all three files. Stop on any error and inspect the cause before retrying.
 
 ```powershell
 $env:PGSSLMODE = 'verify-full'
 $env:PGSSLROOTCERT = "$HOME\supabase-root.crt"
 $admin = 'host=HOST port=5432 dbname=postgres user=ADMIN'
-psql -W -d $admin -v ON_ERROR_STOP=1 -1 -f supabase/migrations/20261216154715_crm.sql -f supabase/migrations/20261216154724_backend_access.sql
+psql -W -d $admin -v ON_ERROR_STOP=1 -1 -f supabase/migrations/20261216154715_crm.sql -f supabase/migrations/20261216154724_backend_access.sql -f supabase/migrations/20261216160403_capture_events.sql
 if ($LASTEXITCODE -ne 0) { throw 'Migration failed' }
 psql -W -d $admin
 ```
@@ -34,7 +38,7 @@ select tablename, rowsecurity from pg_tables where schemaname='leadflow' order b
 \q
 ```
 
-This manual installation does not write Supabase CLI migration history. Record both filenames for this project and reconcile history before using CLI deployment. Do not apply these files twice. The first file uses SET LOCAL and requires a transaction. Schema ownership remains with the migration administrator.
+This manual installation does not write Supabase CLI migration history. Record all three filenames for this project and reconcile history before using CLI deployment. Do not apply these files twice. The first file uses SET LOCAL and requires a transaction. Schema ownership remains with the migration administrator.
 
 ## Configure and verify the backend
 
@@ -60,11 +64,11 @@ For the session pooler replace the username with `leadflow_backend.PROJECT_REF`.
 .\.venv\Scripts\python.exe -m app.persistence verify
 ```
 
-Expected output is `Backend role verified. All nine CRM tables have RLS enabled.` This read-only check also probes the leads table. The HTTP health endpoint checks only the web process.
+Expected output is `Backend role verified. All nine CRM tables have RLS enabled. Capture columns available.` This read-only check also probes the leads table. The HTTP health endpoint checks only the web process.
 
 ## Integration tests
 
-Use a separate disposable PostgreSQL cluster or Supabase test project. Apply the two files in order as above and configure a dedicated backend login. Tests create synthetic records and leave them for inspection. They never reset a schema. Do not use the development or production database. Plain PostgreSQL can use the same migration procedure without Supabase roles. TLS is mandatory for remote connections. A local-only test server may use a loopback hostname without TLS.
+Use a separate disposable PostgreSQL cluster or Supabase test project. Apply all three files in order as above and configure a dedicated backend login. Tests create synthetic records and leave them for inspection. They never reset a schema. Do not use the development or production database. Plain PostgreSQL can use the same migration procedure without Supabase roles. TLS is mandatory for remote connections. A local-only test server may use a loopback hostname without TLS.
 
 In a fresh PowerShell session at the repository root, enter the test DSN when prompted. The explicit test variable is read only from the process environment.
 

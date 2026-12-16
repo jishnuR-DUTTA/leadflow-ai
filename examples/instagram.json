@@ -1,0 +1,9 @@
+{
+  "event_id": "ig-100",
+  "sender_id": "sender-42",
+  "username": "demo_store",
+  "event_type": "dm",
+  "message": "Can you build an ordering site?",
+  "timestamp": "2026-12-16T10:00:00+05:30",
+  "email": "Shop@Example.org"
+}

@@ -2,7 +2,32 @@
 
 ## Current service
 
-Uvicorn serves the FastAPI application in `app/main.py`. The application factory accepts validated settings for isolated tests. Pydantic defines the API responses and rejects invalid environment names at startup. Web startup does not open a database connection. Backend callers use the Phase 2 persistence module separately.
+Uvicorn serves the FastAPI application in `app/main.py`. The application factory accepts validated settings for isolated tests. Pydantic defines the API responses and rejects invalid environment names at startup. Web startup does not open a database connection. The Phase 3 routes use the Phase 2 transaction and encrypted outage queue.
+
+## Phase 3 capture boundary
+
+```mermaid
+flowchart LR
+  I[Instagram] --> W[Webhook key]
+  S[Website] --> W
+  W --> V[Validate and normalize]
+  R[Operator reply] --> K[CRM key]
+  K --> V
+  V --> P[Consent and sensitive flags]
+  P --> T[Atomic claim and identity resolution]
+  T -->|Reply| B[Check opening event and lead]
+  B --> A[Activity and normalized event]
+  T -->|New or matched| A
+  T -->|Conflict| H[Human review]
+  T -. Outage .-> Q[Encrypted queue]
+  A --> D[Private CRM reads]
+```
+
+Source-specific payloads produce NormalizedLeadEvent. The supplied object preserves sender assertions, including consent, independently of any future AI output. Username is metadata. Only sender ID and normalized contact identifiers participate in matching. Timestamps retain event time in UTC. Activity order uses ingestion time. A later submission can update current supplied fields without changing prior events.
+
+One opening event defines a conversation within a channel. A reply must reference an existing opening activity on the specified lead and source. A mismatch rolls back the event claim. The fingerprint includes the normalized input and target lead, so changes to routing rules do not invalidate retries. Event details are joined by activity ID. Conflicts remain unassigned and retain their supplied evidence on the claimed event for review. Replies preserve the current lifecycle until a future qualification step decides whether to requalify.
+
+The trusted CRM key grants access to the single team. Simulators have a separate key. Failure to configure a strong, distinct key disables that group. Validation errors omit submitted values and private responses disable caching. See [capture contracts](capture.md).
 
 ## Phase 2 transaction
 
@@ -20,7 +45,7 @@ flowchart LR
   Q -->|Manual replay| B
 ```
 
-The backend uses psycopg for a single transaction across all affected records. The private leadflow schema grants the backend login scoped table access with RLS. The login can operate across leads, so only trusted server code may construct commands. The browser has no CRM data route. An administrative user remains responsible for migrations.
+The backend uses psycopg for a single transaction across all affected records. The private leadflow schema grants the backend login scoped table access with RLS. The login can operate across leads, so only trusted server code may construct commands. Only callers with the CRM key can read customer records. An administrative user remains responsible for migrations.
 
 At READ COMMITTED an insert on the source and event ID waits for a competing claim. A matching replay returns the original lead ID and outcome. A changed payload with the same key fails. Internal updates use a separate event namespace. Sorted transaction advisory locks protect missing identities. Row locks serialize updates to an existing lead. A unique identity belongs to one lead and a lead has at most one value per kind. Channel IDs are case-sensitive and scoped to one configured account per channel. Supplied identifiers are accepted as evidence without ownership verification. Shared mailboxes can still produce false matches. No identifiers means a new lead per distinct event.
 

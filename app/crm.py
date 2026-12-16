@@ -17,6 +17,7 @@ from app.status import Status, check_transition
 
 
 class Repository(Protocol):
+    def recent(self, limit: int, offset: int) -> list[Lead]: ...
     def apply(self, command: Command) -> Result: ...
     def get(self, lead_id: UUID) -> Lead: ...
     def history(self, lead_id: UUID) -> list[Activity]: ...
@@ -49,6 +50,10 @@ def read_lead(tx: Transaction, key: str, lock: bool = False) -> Lead:
     ).fetchone()
     if row is None:
         raise KeyError("Unknown lead")
+    return decode_lead(row)
+
+
+def decode_lead(row: Any) -> Lead:
     data = dict(row)
     for field in ("source_history", "source_ids", "signals"):
         if isinstance(data[field], str):
@@ -159,13 +164,30 @@ class SQLRepository:
         with self.transaction() as tx:
             return read_lead(tx, str(lead_id))
 
-    def history(self, lead_id: UUID) -> list[Activity]:
+    def recent(self, limit: int, offset: int) -> list[Lead]:
         with self.transaction() as tx:
             rows = tx.execute(
-                "select * from activities where lead_id=%s order by created_at,id",
+                "select * from leads order by updated_at desc,id limit %s offset %s",
+                (limit, offset),
+            )
+            return [decode_lead(row) for row in rows]
+
+    def history(self, lead_id: UUID) -> list[Activity]:
+        with self.transaction() as tx:
+            read_lead(tx, str(lead_id))
+            rows = tx.execute(
+                """select a.*, w.normalized_event as event from activities a
+                   left join webhook_events w on w.activity_id=a.id and w.lead_id=a.lead_id
+                   where a.lead_id=%s order by a.created_at,a.id""",
                 (str(lead_id),),
             )
-            return [Activity.model_validate(dict(row)) for row in rows]
+            result = []
+            for row in rows:
+                data = dict(row)
+                if isinstance(data["event"], str):
+                    data["event"] = json.loads(data["event"])
+                result.append(Activity.model_validate(data))
+            return result
 
     def apply(self, command: Command) -> Result:
         with self.transaction() as tx:
@@ -173,7 +195,16 @@ class SQLRepository:
 
     def _apply(self, tx: Transaction, cmd: Command) -> Result:
         event = (cmd.source, cmd.event_id)
-        digest = hashlib.sha256(cmd.model_dump_json().encode()).hexdigest()
+        # Keep Phase 2 fingerprints stable and exclude derived policy decisions
+        # from the identity of a captured payload.
+        capture = cmd.capture
+        payload = (
+            (capture.model_dump_json() + str(cmd.lead_id))
+            if capture
+            else cmd.model_dump_json(exclude={"capture"})
+        )
+        digest = hashlib.sha256(payload.encode()).hexdigest()
+        conversation = capture.conversation_id if capture else None
         claim = tx.execute(
             """insert into webhook_events(source,event_id,fingerprint,outcome,created_at)
             values (%s,%s,%s,'claimed',%s) on conflict (source,event_id) do nothing""",
@@ -187,10 +218,24 @@ class SQLRepository:
             ).fetchone()
             if row["fingerprint"] != digest:
                 raise ValueError("Event ID reused with different input")
-            return Result(lead_id=row["lead_id"], outcome=row["outcome"], replay=True)
+            return Result(
+                lead_id=row["lead_id"],
+                outcome=row["outcome"],
+                replay=True,
+                conversation_id=conversation if row["lead_id"] else None,
+            )
 
         candidates, old, conflict = resolve(tx, cmd)
+        if capture and cmd.reply:
+            root = tx.execute(
+                """select 1 from webhook_events w join activities a on a.id=w.activity_id
+                where w.source=%s and w.event_id=%s and w.lead_id=%s and a.kind <> 'reply'""",
+                (cmd.source, conversation, str(cmd.lead_id)),
+            ).fetchone()
+            if not root:
+                raise KeyError("Unknown conversation")
         lead = None if conflict else persist(tx, cmd, old)
+        activity_id = str(uuid4()) if lead else None
         now = datetime.now(UTC).isoformat()
         outcome = "conflict" if conflict else "applied"
         key = str(lead.id) if lead else None
@@ -199,10 +244,10 @@ class SQLRepository:
             insert(
                 tx,
                 "activities",
-                id=str(uuid4()),
+                id=activity_id,
                 lead_id=key,
                 created_at=lead.updated_at.isoformat(),
-                kind="updated" if old else "created",
+                kind="reply" if cmd.reply else "updated" if old else "created",
                 status=lead.status.value,
             )
         if conflict or cmd.sensitive or cmd.status == Status.REVIEW:
@@ -226,6 +271,12 @@ class SQLRepository:
                       where source=%s and event_id=%s""",
             (key, outcome, *event),
         )
+        if capture:
+            tx.execute(
+                """update webhook_events set normalized_event=%s, activity_id=%s
+                          where source=%s and event_id=%s""",
+                (capture.model_dump_json(), activity_id, *event),
+            )
         insert(
             tx,
             "audit_logs",
@@ -237,7 +288,9 @@ class SQLRepository:
             created_at=now,
             masked_input=json.dumps(sorted(cmd.identities())),
         )
-        return Result(lead_id=key, outcome=outcome)
+        return Result(
+            lead_id=key, outcome=outcome, conversation_id=conversation if lead else None
+        )
 
 
 class PgTransaction:
@@ -296,3 +349,6 @@ class SupabaseRepository(SQLRepository):
             if row["role"] != "leadflow_backend" or row["tables"] != 9:
                 raise RuntimeError("Unexpected CRM role or schema")
             tx.execute("select id from leads limit 0")
+            tx.execute(
+                "select activity_id, normalized_event from webhook_events limit 0"
+            )

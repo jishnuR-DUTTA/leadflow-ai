@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     )
 
     leadflow_env: Literal["local", "test", "staging", "production"] = "local"
+    leadflow_crm_key: SecretStr | None = None
+    leadflow_webhook_key: SecretStr | None = None
     leadflow_database_url: SecretStr | None = None
     leadflow_queue_key: SecretStr | None = None
     leadflow_queue_path: str = "runtime/fallback.sqlite3"

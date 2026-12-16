@@ -1,6 +1,16 @@
 # Prewise requirements traceability
 
-P1 and P2 are implemented. P2 also passed a hosted transactional smoke test with rollback. The table below this summary describes the full assignment. Later phases are planned. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
+P1–P3 are implemented. P2 also passed a hosted transactional smoke test with rollback. The table below this summary describes the full assignment. Later phases are planned. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
+
+## Verified Phase 3 coverage
+
+| Requirement | Existing implementation | Verification |
+| --- | --- | --- |
+| Two sources and normalized supplied facts | app/capture.py, app/domain.py, examples/ | test_capture.py validates both channels, timestamps, contact formats, malformed data and size bounds |
+| Restricted reads, pagination, reply and simulator permissions | app/api.py, app/config.py | test_auth_and_pagination, test_storage_error_is_redacted |
+| Claim, conflict, consent and immediate review | app/crm.py, app/capture.py | test_review_and_optout, test_malformed_and_sensitive_payloads |
+| Persist original messages and link replies without duplicate leads | supabase/migrations/*_capture_events.sql, app/crm.py | test_capture_and_reply on both repositories, test_conversation_isolation, test_concurrent_replies |
+| Durable failure handling and runnable examples | app/error_queue.py, docs/capture.md | test_outage_recovery and local HTTP walkthrough |
 
 ## Verified Phase 2 coverage
 
@@ -22,13 +32,13 @@ P2 stores supplied scores and reserves actions. Scoring, identifying sensitive m
 | --- | --- | --- | --- |
 | Local setup, typed responses, liveness and configuration | P1 complete | app/main.py, app/config.py, .env.example, requirements-dev.lock | test_service.py covers local overrides, metadata, docs, health, method rejection, OpenAPI, settings and redaction |
 | Independent repository, environment credentials and no secrets | P1, P10 | .gitignore, .env.example, app/config.py | Check Git root, ignored paths, template values, staged diff and reachable history for credentials before publishing |
-| Instagram and website simulation with one normalized schema | P3 | app/capture.py, app/schemas.py | test_capture.py validates both channels and rejects missing identifiers |
+| Instagram and website simulation with one normalized schema | P3 | app/capture.py, app/domain.py | test_capture.py validates both channels and rejects missing identifiers |
 | Structured LLM extraction of need, budget, timeline, decision-maker, company, location and contact | P4 | app/qualification.py, app/schemas.py, prompts/v1/ | test_qualification.py compares typed fields to labelled fixtures and preserves unknowns |
 | Missing critical fields, one or two questions, replies and conservative timeout | P4–5 | app/qualification.py, app/workflow.py, app/scoring.py | test_clarification.py advances a fake clock and checks merged replies and question limit |
 | CRM ID, source, contact, extracted fields, score, reason, confidence, signals, status, owner, timestamps and history | P2, P5 | supabase/migrations/, app/crm.py | test_crm.py saves, reloads and compares complete records and history |
 | Code-enforced lifecycle including opt-out | P2, P5 | app/status.py, app/workflow.py | test_status.py exercises permitted and forbidden transitions |
 | Same person across channels | P2–3 | app/identity.py, app/crm.py | test_identity.py checks shared email or phone, conflicts and concurrent inserts |
-| Replayed webhook creates no duplicate record or follow-up | P2–3, P6 | app/capture.py, app/outbox.py | test_idempotency.py repeats an event concurrently and after restart |
+| Replayed webhook creates no duplicate record or follow-up | P2–3, P6 | app/capture.py, app/crm.py, planned app/outbox.py | test_capture.py, test_postgres.py and planned test_idempotency.py repeats an event concurrently and after restart |
 | Hot, Warm or Cold with reason, confidence and supporting signals | P5 | app/scoring.py, docs/scoring_rubric.md | test_scoring.py checks every boundary and missing evidence |
 | Low confidence overrides automated routing | P5 | app/workflow.py | test_routing.py checks review ownership and blocked delivery |
 | Hot consultation conversation on simulated Google Meet | P6 | app/booking.py | test_booking.py checks proposed slot, reply and confirmed simulation |

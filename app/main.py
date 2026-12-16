@@ -3,6 +3,7 @@ from typing import Literal
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+from app import api
 from app.config import Settings
 
 
@@ -21,7 +22,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     service = FastAPI(
         title="LeadFlow AI",
         version="0.1.0",
-        description="Lead automation API. Phase 1 provides service information and liveness.",
+        description="Phase 3 simulated lead capture and private CRM. Use the appropriate X-API-Key for each route group. No scoring or outbound messages.",
     )
     service.state.settings = settings
 
@@ -34,6 +35,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         """Check process liveness without contacting external services."""
         return Health(status="ok")
 
+    api.install(service)
     return service
 
 

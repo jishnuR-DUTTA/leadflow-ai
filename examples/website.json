@@ -1,0 +1,14 @@
+{
+  "submission_id": "web-200",
+  "name": "Asha Demo",
+  "email": "shop@example.org",
+  "phone": "+1 202 555 0145",
+  "company": "Example Store",
+  "location": "Kochi",
+  "message": "We need a mobile storefront.",
+  "budget": 50000,
+  "currency": "INR",
+  "timeline": "Within one month",
+  "consent": true,
+  "timestamp": "2026-12-16T11:00:00+05:30"
+}
