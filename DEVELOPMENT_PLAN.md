@@ -15,7 +15,7 @@ Phases 1 and 2 are complete locally. Hosted deployment remains manual. Phases 3�
 | 9 · Evaluation | Validate all seven dataset minimums. Run two variants on identical isolated inputs. Recompute all metrics from case-level JSON and compare with the report. Account for Hot misses, latency, costs and fixes. |
 | 10 · Review and demo | Rehearse clean installation and walkthrough. Check every deliverable and duration against the matrix. Inspect Git history and files for private data. Obtain approval before publishing or submitting links. |
 
-Phase 2 verification on 2026-12-16 used PostgreSQL 19.0 on loopback. Both Python 3.12.16 and 3.13.5 passed 19 credential-free and 14 PostgreSQL cases with warnings treated as errors. The CLI advisors returned no findings locally. Hosted credentials, networking and migrations remain untested. See [setup and replay](docs/supabase.md).
+Phase 2 verification on 2026-12-16 used PostgreSQL 19.0 on loopback. Both Python 3.12.16 and 3.13.5 passed 19 credential-free and 14 PostgreSQL cases with warnings treated as errors. The CLI advisors returned no findings locally. Local configuration supports .env.local overrides. Hosted credentials, networking and migrations remain untested. See [setup and replay](docs/supabase.md).
 
 Safety and reliability checks ship alongside each affected feature. Phase 7 verifies the integrated behavior. No external service is required for Phase 1.
 

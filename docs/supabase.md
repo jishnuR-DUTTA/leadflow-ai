@@ -34,7 +34,7 @@ This manual installation does not write Supabase CLI migration history. Record b
 
 ## Configure and verify the backend
 
-From the repository root with the locked environment installed, run the following once. This creates an ignored .env with an encryption key generated locally. If you have an existing .env, preserve it and add missing settings manually. Keep the same key while any encrypted entries remain.
+If `.env.local` already contains a generated queue key, skip the following creation step and edit LEADFLOW_DATABASE_URL in that file. Settings in `.env.local` override `.env`. For a fresh checkout without either file, run the following once from the repository root with the locked environment installed. This creates an ignored .env with an encryption key generated locally. If you have an existing .env, preserve it and add missing settings manually. Keep the same key while any encrypted entries remain.
 
 ```powershell
 if (Test-Path .env) { throw 'Preserve the existing .env' }
@@ -44,7 +44,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Key generation failed' }
 Remove-Variable key
 ```
 
-Edit LEADFLOW_DATABASE_URL in .env locally. Use one line, the downloaded certificate's absolute path with forward slashes, the backend password and the dashboard host. This example uses libpq keyword syntax. Use a password manager to generate a long alphanumeric password to avoid quoting issues.
+Edit LEADFLOW_DATABASE_URL in the active local file. Use one line, the downloaded certificate's absolute path with forward slashes, the backend password and the dashboard host. This example uses libpq keyword syntax. Use a password manager to generate a long alphanumeric password to avoid quoting issues.
 
 ```dotenv
 LEADFLOW_DATABASE_URL="host=HOST port=5432 dbname=postgres user=leadflow_backend password=BACKEND_PASSWORD sslmode=verify-full sslrootcert='C:/Users/USERNAME/supabase-root.crt'"

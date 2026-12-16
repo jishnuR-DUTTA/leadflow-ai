@@ -20,7 +20,7 @@ P2 stores supplied scores and reserves actions. Scoring, identifying sensitive m
 
 | Requirement | Phase | Implementation or artifact | Verification |
 | --- | --- | --- | --- |
-| Local setup, typed responses, liveness and configuration | P1 complete | app/main.py, app/config.py, .env.example, requirements-dev.lock | test_service.py covers metadata, docs, health, method rejection, OpenAPI, settings and redaction |
+| Local setup, typed responses, liveness and configuration | P1 complete | app/main.py, app/config.py, .env.example, requirements-dev.lock | test_service.py covers local overrides, metadata, docs, health, method rejection, OpenAPI, settings and redaction |
 | Independent repository, environment credentials and no secrets | P1, P10 | .gitignore, .env.example, app/config.py | Check Git root, ignored paths, template values and staged diff on every release |
 | Instagram and website simulation with one normalized schema | P3 | app/capture.py, app/schemas.py | test_capture.py validates both channels and rejects missing identifiers |
 | Structured LLM extraction of need, budget, timeline, decision-maker, company, location and contact | P4 | app/qualification.py, app/schemas.py, prompts/v1/ | test_qualification.py compares typed fields to labelled fixtures and preserves unknowns |

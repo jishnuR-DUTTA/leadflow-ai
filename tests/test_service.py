@@ -51,3 +51,13 @@ def test_invalid_startup_hides_input(monkeypatch: pytest.MonkeyPatch) -> None:
     with pytest.raises(ValidationError) as error:
         create_app()
     assert "sentinel-invalid-input" not in str(error.value)
+
+
+def test_local_database_settings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("LEADFLOW_DATABASE_URL", raising=False)
+    Path(".env").write_text("LEADFLOW_DATABASE_URL=base", encoding="utf8")
+    Path(".env.local").write_text("LEADFLOW_DATABASE_URL=local", encoding="utf8")
+    assert Settings().leadflow_database_url.get_secret_value() == "local"
+    monkeypatch.setenv("LEADFLOW_DATABASE_URL", "process")
+    assert Settings().leadflow_database_url.get_secret_value() == "process"
