@@ -4,7 +4,7 @@ Phases 1–3 are implemented. Hosted migrations through capture_events are appli
 
 | Phase | Exit criteria |
 | --- | --- |
-| 1 · Foundation | Independent Git root, safe example configuration and ignore rules. Install locked packages on Python 3.12 and 3.13. Verify metadata, liveness, docs, OpenAPI, configuration precedence and redacted startup errors. Five tests pass on both interpreters. |
+| 1 · Foundation | Independent Git root, safe example configuration and ignore rules. Install locked packages on Python 3.12 and 3.13. Verify metadata, liveness, docs, OpenAPI, configuration precedence and redacted startup errors. Six service and settings tests pass on both interpreters. |
 | 2 · CRM (verified locally) | Apply Supabase PostgreSQL migrations to a disposable database. Round-trip all required fields and history. Reject illegal transitions. Exercise concurrent identity, event and action uniqueness and transaction rollback. |
 | 3 · Capture (verified) | Normalize both simulated payloads. Reject malformed input. Match shared contact across channels, flag conflicts and replay event IDs without extra records. Check suppression and immediate review before qualification. |
 | 4 · Qualification | Validate both versioned Gemini prompts against a shared schema. Test missing fields, repair, timeout, reply merge and conservative no-reply behavior with a controlled clock. Guard clarification sends. |
@@ -15,7 +15,17 @@ Phases 1–3 are implemented. Hosted migrations through capture_events are appli
 | 9 · Evaluation | Validate all seven dataset minimums. Run two variants on identical isolated inputs. Recompute all metrics from case-level JSON and compare with the report. Account for Hot misses, latency, costs and fixes. |
 | 10 · Review and demo | Rehearse clean installation and walkthrough. Check every deliverable and duration against the matrix. Inspect Git history and files for private data. Obtain approval before publishing or submitting links. |
 
-Phase 3 verification on 2026-12-16 passed 48 credential-free and 16 PostgreSQL cases on both supported Python versions. Repeated PowerShell requests against local Uvicorn returned one conversation history per lead. A hosted transactional smoke test verified capture, reply, replay and rollback. Supabase security advisors reported no findings. External channel integration, LLM extraction, requalification and scoring remain out of scope.
+## Phase 3 acceptance record for 2026-12-16
+
+| Check | Result |
+| --- | --- |
+| Regression suite | 6 service tests, 28 persistence and lifecycle tests, and 30 capture tests passed on each of Python 3.12.16 and 3.13.5. Warnings were treated as errors. |
+| Access controls | The hosted check rejected missing, invalid and swapped keys. The webhook key could neither read CRM records nor post an operator reply. |
+| Capture and replay | The hosted test matched Instagram and website submissions by normalized email. Replaying both submissions and the reply preserved one lead and three activities. Rollback was verified. |
+| Migration history | All three hosted migration versions and names matched the tracked SQL files. |
+| Configuration | Git ignores both local environment files. Only the placeholder template is tracked. |
+
+The hosted run used a local FastAPI test client and the live PostgreSQL backend. The two sources remain simulators. Qualification, requalification and scoring are pending.
 
 Phase 2 verification on 2026-12-16 used PostgreSQL 19.0 on loopback. Both Python 3.12.16 and 3.13.5 passed 20 credential-free and 14 PostgreSQL cases with warnings treated as errors. The CLI advisors returned no findings locally. Local configuration supports .env.local overrides. Hosted backend access, TLS, RLS, writes, deduplication and rollback were verified on 2026-12-16. See [setup and replay](docs/supabase.md).
 

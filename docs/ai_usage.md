@@ -10,5 +10,6 @@
 | 2026-12-16 | OpenAI Codex | Applied the CRM migrations and configured hosted PostgreSQL access. | Verified role isolation, write, replay, cross-channel deduplication and rollback. No credentials committed. |
 | 2026-12-16 | OpenAI Codex | Prepared the Phase 2 repository for GitHub and extended credential exclusions. | Checked tracked history for secrets and ran all 34 tests on Python 3.12 and 3.13 with disposable PostgreSQL. |
 | 2026-12-16 | OpenAI Codex | Implemented Phase 3 capture, protected CRM endpoints, normalized activity persistence, sample payloads and tests. Applied the approved additive migration. | Verified on both Python versions, exercised local HTTP requests and rolled back hosted synthetic writes. No model or scoring. |
+| 2026-12-16 | OpenAI Codex | Performed the final Phase 3 regression and release checks and updated verification records. | Ran 64 tests per interpreter, verified all six routes with hosted rollback and matched migration names and versions to Git. |
 
 For future entries record the date, tool, affected files, accepted or rejected suggestions, checks run and unresolved limitations. The candidate should independently review the implementation before submission.

@@ -48,6 +48,12 @@ Set LEADFLOW_WEBHOOK_KEY and LEADFLOW_CRM_KEY to distinct random secrets in .env
 | GET | /leads/{lead_id} | CRM |
 | GET | /leads/{lead_id}/activities | CRM |
 
+### Verified behavior
+
+A website submission and an Instagram message with the same normalized email resolve to one lead. A reply references the opening event on its channel. Retrying all three requests with their original IDs returns the same lead and leaves three activities. A reused ID with changed content returns HTTP 409. Conflicting identities go to human review.
+
+On 2026-12-16, a FastAPI test client exercised all six routes against hosted Supabase in a rollback-only transaction. Missing, invalid and swapped keys returned HTTP 401. The check confirmed that the synthetic lead and event rows were absent after rollback. External channel delivery remains simulated.
+
 ## Phase 2 persistence
 
 See [manual Supabase setup, migrations, integration tests and recovery](docs/supabase.md). The private schema uses a dedicated PostgreSQL login. Remote connections require TLS certificate verification. The application does not need service-role API keys.
@@ -56,7 +62,11 @@ Use app.persistence.save with a typed app.domain.Command and Settings for a dura
 
 Email is lowercased and trimmed without removing aliases. Ten-digit mobile numbers starting with 6–9 assume India (+91) for this demo. Other numbers require an explicit international prefix. Names never establish identity. Conflicts create a human review without changing either lead. Unknown fields remain null. Updates omit nulls and preserve known facts.
 
-Run credential-free tests with `.\.venv\Scripts\python.exe -m pytest -q -m "not postgres"`. The test double runs SQLite in memory. PostgreSQL tests skip without LEADFLOW_TEST_DATABASE_URL. Phase 3 passed all 64 tests on Python 3.12.16 and 3.13.5, including 48 credential-free tests and 16 integration tests against disposable local PostgreSQL 19.
+## Reproduce the Phase 3 checks
+
+Run the 48 credential-free tests with `.\.venv\Scripts\python.exe -m pytest -q -m "not postgres"`. The test repository uses in-memory SQLite. To include the 16 PostgreSQL cases, follow the [disposable database instructions](docs/supabase.md#integration-tests), set LEADFLOW_TEST_DATABASE_URL in the test process, then run `.\.venv\Scripts\python.exe -m pytest -q -W error`. Without that variable the PostgreSQL cases skip. Do not point the full suite at the hosted CRM because integration tests persist fixtures.
+
+All 64 tests passed on both Python 3.12.16 and 3.13.5 using PostgreSQL 19. The hosted rollback check was separate from these totals.
 
 ## Planned work
 

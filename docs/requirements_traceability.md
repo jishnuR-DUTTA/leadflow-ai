@@ -1,6 +1,6 @@
 # Prewise requirements traceability
 
-P1–P3 are implemented. P2 also passed a hosted transactional smoke test with rollback. The table below this summary describes the full assignment. Later phases are planned. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
+P1–P3 are implemented. P2 and P3 passed hosted transactional checks with verified rollback. The table below this summary describes the full assignment. Later phases are planned. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
 
 ## Verified Phase 3 coverage
 
@@ -11,6 +11,16 @@ P1–P3 are implemented. P2 also passed a hosted transactional smoke test with r
 | Claim, conflict, consent and immediate review | app/crm.py, app/capture.py | test_review_and_optout, test_malformed_and_sensitive_payloads |
 | Persist original messages and link replies without duplicate leads | supabase/migrations/*_capture_events.sql, app/crm.py | test_capture_and_reply on both repositories, test_conversation_isolation, test_concurrent_replies |
 | Durable failure handling and runnable examples | app/error_queue.py, docs/capture.md | test_outage_recovery and local HTTP walkthrough |
+
+### Phase 3 release evidence
+
+| Requirement | Evidence from 2026-12-16 |
+| --- | --- |
+| Webhook and CRM access separation | Hosted FastAPI client checks returned 401 for absent, invalid and cross-scope credentials. Correct keys authorized all six routes. |
+| Cross-channel identity | The two source receipts returned the same lead ID for case variants of the same email. The lead retained both sources. |
+| Stable replays | Both webhook retries and the reply retry returned 200 with replay set to true. Activity history remained at three entries. |
+| Test isolation | After rollback, a separate transaction found neither the synthetic lead nor any of the three claimed events. |
+| Migration tracking | Supabase history matched [CRM](../supabase/migrations/20261216154715_crm.sql), [backend access](../supabase/migrations/20261216154724_backend_access.sql) and [capture](../supabase/migrations/20261216160403_capture_events.sql) by version and name. |
 
 ## Verified Phase 2 coverage
 
@@ -24,7 +34,7 @@ P1–P3 are implemented. P2 also passed a hosted transactional smoke test with r
 | Encrypted local fallback and replay after ambiguous commit | app/error_queue.py, app/persistence.py | test_queue.py with fake outage and real PostgreSQL replay |
 | Credential-free repository and real DB suite | tests/sqlite_repo.py, tests/conftest.py | pytest markers and docs/supabase.md |
 
-P2 stores supplied scores and reserves actions. Scoring, identifying sensitive messages, contact verification, delivery and automatic scheduling remain future work. Meetings and the server error queue have schema only. The local outage queue is functional.
+P2 stores supplied scores and reserves actions. P3 adds basic English phrase checks for sensitive messages and opt-outs. Broader guardrail evaluation, scoring, contact verification, delivery and automatic scheduling remain future work. Meetings and the server error queue have schema only. The local outage queue is functional.
 
 ## Full assignment
 
