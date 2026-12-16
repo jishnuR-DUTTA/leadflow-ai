@@ -41,7 +41,7 @@ Use app.persistence.save with a typed app.domain.Command and Settings for a dura
 
 Email is lowercased and trimmed without removing aliases. Ten-digit mobile numbers starting with 6–9 assume India (+91) for this demo. Other numbers require an explicit international prefix. Names never establish identity. Conflicts create a human review without changing either lead. Unknown fields remain null. Updates omit nulls and preserve known facts.
 
-Run credential-free tests with `.\.venv\Scripts\python.exe -m pytest -q -m "not postgres"`. The test double runs SQLite in memory. PostgreSQL tests skip without LEADFLOW_TEST_DATABASE_URL. The local configuration update passed 20 credential-free tests. The 14 PostgreSQL tests passed during Phase 2 verification.
+Run credential-free tests with `.\.venv\Scripts\python.exe -m pytest -q -m "not postgres"`. The test double runs SQLite in memory. PostgreSQL tests skip without LEADFLOW_TEST_DATABASE_URL. The Phase 2 release passed all 34 tests on Python 3.12.16 and 3.13.5, including 20 credential-free tests and 14 integration tests against disposable local PostgreSQL 19.
 
 ## Planned work
 

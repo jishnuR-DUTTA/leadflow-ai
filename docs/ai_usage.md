@@ -8,5 +8,6 @@
 | 2026-12-16 | OpenAI Codex | Reviewed Supabase guidance and wrote the Phase 2 migrations, repository, lifecycle, recovery queue, tests and operations guide. | Verified both migrations in local PostgreSQL 19, corrected SQL formatting and timestamp ties, and tested both Python versions. No hosted project or outreach. |
 | 2026-12-16 | OpenAI Codex | Added local Supabase configuration and a settings precedence test. | Generated the queue key locally. Hosted credentials remain unset. |
 | 2026-12-16 | OpenAI Codex | Applied the CRM migrations and configured hosted PostgreSQL access. | Verified role isolation, write, replay, cross-channel deduplication and rollback. No credentials committed. |
+| 2026-12-16 | OpenAI Codex | Prepared the Phase 2 repository for GitHub and extended credential exclusions. | Checked tracked history for secrets and ran all 34 tests on Python 3.12 and 3.13 with disposable PostgreSQL. |
 
 For future entries record the date, tool, affected files, accepted or rejected suggestions, checks run and unresolved limitations. The candidate should independently review the implementation before submission.

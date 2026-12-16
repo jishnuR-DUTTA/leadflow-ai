@@ -64,3 +64,20 @@ runtime/
 *.jsonl
 !tests/fixtures/synthetic/*.jsonl
 !evaluation/fixtures/synthetic/*.jsonl
+
+# Local API credentials and database client configuration
+api_key*
+api-key*
+apikey.*
+*.credentials.json
+*.credentials.yml
+*.credentials.yaml
+database.yml
+database.yaml
+database.local.*
+.pgpass
+pgpass.conf
+.pg_service.conf
+pg_service.conf
+*.crt
+*.cer
