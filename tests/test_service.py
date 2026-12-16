@@ -44,3 +44,10 @@ def test_settings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("LEADFLOW_ENV", "unknown")
     with pytest.raises(ValidationError):
         Settings()
+
+
+def test_invalid_startup_hides_input(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LEADFLOW_ENV", "sentinel-invalid-input")
+    with pytest.raises(ValidationError) as error:
+        create_app()
+    assert "sentinel-invalid-input" not in str(error.value)
