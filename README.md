@@ -1,28 +1,42 @@
 # LeadFlow AI
 
-LeadFlow AI will help a technology services team qualify Instagram and website enquiries and decide when a person should take over. Phase 1 runs locally without credentials. It exposes service metadata, a liveness check and interactive API documentation. Lead processing and external integrations are pending.
+LeadFlow AI is a Prewise Digital take-home project for qualifying technology services enquiries. **Phase 1 is complete.** The current service exposes metadata and process health. It accepts no lead data and requires no credentials.
 
-## Run locally
+## Run the current service
 
-From this directory in PowerShell, use Python 3.12 or 3.13.
+Use PowerShell from the independent project folder. Python 3.12 and 3.13 are supported. For a fresh checkout, create an environment once with either installed Python version.
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.lock
+```
+
+With the environment prepared, run the tests and server.
+
+```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open [service information](http://127.0.0.1:8000/), [health](http://127.0.0.1:8000/health) or [Swagger UI](http://127.0.0.1:8000/docs). A healthy process returns `{"status":"ok"}`. This measures liveness only. Stop Uvicorn with Ctrl+C.
+| Endpoint | Expected result |
+| --- | --- |
+| [GET /](http://127.0.0.1:8000/) | Service name, version and documentation path |
+| [GET /health](http://127.0.0.1:8000/health) | HTTP 200 and `{"status":"ok"}` for a live process |
+| [GET /docs](http://127.0.0.1:8000/docs) | Swagger UI |
+| [GET /openapi.json](http://127.0.0.1:8000/openapi.json) | Machine-readable response schemas |
 
-Optional local configuration goes in `.env` beside this file. Copy `.env.example` once if needed. LEADFLOW_ENV defaults to local and also accepts test, staging or production. Environment variables take precedence. Leave provider values blank. Only Phase 1 dependencies are installed.
+Stop with Ctrl+C. If port 8000 is busy, change the port in the command and links.
 
-## Design and assumptions
+## Configuration and dependency maintenance
 
-[Architecture and workflow diagram](docs/architecture.md) · [Development plan](DEVELOPMENT_PLAN.md)
+FastAPI derives OpenAPI responses from Pydantic models. Pydantic Settings validates LEADFLOW_ENV at startup. The default is local. Other accepted values are test, staging and production. Process variables override an optional .env in the working directory. Leave the provider placeholders in .env.example blank. Never commit private configuration.
 
-Use synthetic data and simulated webhooks so reviewers can replay the same inputs. Log simulated follow-ups and booking requests to avoid contacting real people. The planned clarification limit is two questions per enquiry to limit friction. No reply after 24 hours triggers conservative scoring so incomplete leads do not wait indefinitely. These defaults need evaluation.
+requirements.txt pins direct runtime dependencies. requirements-dev.txt adds the test client and pytest. The development lock pins both sets and transitive packages. After an intentional dependency change, regenerate with `uv pip compile --universal --python-version 3.12 --no-header requirements-dev.txt -o requirements-dev.lock` and test both interpreters.
 
-## AI assistance
+## Planned work
 
-OpenAI Codex reviewed the assignment and planning conversation, generated the initial API, tests and documentation, and ran local checks. The candidate should review the design and update this disclosure as implementation progresses.
+Phases 2–10 cover CRM storage, simulated Instagram and website capture, Gemini extraction, scoring, outreach, reliability, an optional dashboard and evaluation. No database, model, lead routes or messaging integrations have been implemented.
+
+PostgreSQL constraints will protect against concurrent duplicates. LangGraph will coordinate replies and pauses. Python will enforce scoring and action rules. Simulated delivery keeps synthetic demonstrations repeatable and avoids contacting customers. The proposed two-question maximum limits friction. A proposed 24-hour timeout lets incomplete leads progress conservatively. Both defaults require evaluation.
+
+[Architecture and diagram](docs/architecture.md) · [Acceptance plan](DEVELOPMENT_PLAN.md) · [Requirement mapping](docs/requirements_traceability.md) · [AI assistance disclosure](docs/ai_usage.md)
