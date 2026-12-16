@@ -1,0 +1,38 @@
+"""Credential-free test double. SQLite serializes writers instead of PostgreSQL row locks."""
+
+import sqlite3
+from collections.abc import Iterator
+from contextlib import contextmanager
+from pathlib import Path
+
+from app.crm import SQLRepository
+
+
+class SQLiteRepository(SQLRepository):
+    for_update = ""
+
+    def __init__(self) -> None:
+        self.db = sqlite3.connect(":memory:")
+        self.db.row_factory = sqlite3.Row
+        self.db.execute("pragma foreign_keys=on")
+        migration = next(
+            (Path(__file__).parents[1] / "supabase/migrations").glob("*_crm.sql")
+        )
+        tables = (
+            migration.read_text()
+            .split("-- BEGIN PORTABLE TABLES")[1]
+            .split("-- END PORTABLE TABLES")[0]
+        )
+        self.db.executescript(tables.replace("budget numeric", "budget text"))
+
+    @contextmanager
+    def transaction(self) -> Iterator["SQLiteRepository"]:
+        with self.db:
+            self.db.execute("begin immediate")
+            yield self
+
+    def execute(self, query: str, params: tuple = ()) -> sqlite3.Cursor:
+        return self.db.execute(query.replace("%s", "?"), params)
+
+    def lock(self, identities: dict[str, str]) -> None:
+        pass

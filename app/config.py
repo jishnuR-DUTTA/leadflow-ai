@@ -1,5 +1,6 @@
 from typing import Literal
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,3 +13,6 @@ class Settings(BaseSettings):
     )
 
     leadflow_env: Literal["local", "test", "staging", "production"] = "local"
+    leadflow_database_url: SecretStr | None = None
+    leadflow_queue_key: SecretStr | None = None
+    leadflow_queue_path: str = "runtime/fallback.sqlite3"
