@@ -2,7 +2,31 @@
 
 ## Current service
 
-Uvicorn serves the FastAPI application in `app/main.py`. The application factory accepts validated settings for isolated tests. Pydantic defines the API responses and rejects invalid environment names at startup. The service has no database or model dependency yet.
+Uvicorn serves the FastAPI application in `app/main.py`. The application factory accepts validated settings for isolated tests. Pydantic defines the API responses and rejects invalid environment names at startup. Web startup does not open a database connection. Backend callers use the Phase 2 persistence module separately.
+
+## Phase 2 transaction
+
+```mermaid
+flowchart LR
+  A[Trusted Command] --> B[Claim source and event ID]
+  B -->|Replay| R[Return prior result]
+  B -->|New| L[Lock identities then lead]
+  L -->|Conflict| H[Review with candidate IDs]
+  L -->|Consistent| U[Check transition and update lead]
+  U --> P[Append activity and reserve or cancel action]
+  H --> C[Audit and commit]
+  P --> C
+  A -. Database unavailable .-> Q[Encrypted local SQLite]
+  Q -->|Manual replay| B
+```
+
+The backend uses psycopg for a single transaction across all affected records. The private leadflow schema grants the backend login scoped table access with RLS. The login can operate across leads, so only trusted server code may construct commands. The browser has no CRM data route. An administrative user remains responsible for migrations.
+
+At READ COMMITTED an insert on the source and event ID waits for a competing claim. A matching replay returns the original lead ID and outcome. A changed payload with the same key fails. Internal updates use a separate event namespace. Sorted transaction advisory locks protect missing identities. Row locks serialize updates to an existing lead. A unique identity belongs to one lead and a lead has at most one value per kind. Channel IDs are case-sensitive and scoped to one configured account per channel. Supplied identifiers are accepted as evidence without ownership verification. Shared mailboxes can still produce false matches. No identifiers means a new lead per distinct event.
+
+A disagreement creates a review with candidate IDs and leaves candidate records untouched. The originating event ID points to the upstream system for investigation. No raw payload is retained in audit logs. Resolution is manual, including any ambiguous opt-out. Actions have globally unique keys. Opt-out cancels pending actions and is terminal. Sensitive flags bypass ordinary state progression and open review. A reply may return scored, sent, parked or closed leads to qualification. Human review cannot be reopened by an automated reply.
+
+LocalQueue uses authenticated Fernet encryption and SQLite transactions. Replay acknowledges after commit and reuses the exact command ID. Repeated outages stop that replay pass. Invalid ciphertext and invalid commands stay blocked for inspection. Disk failures propagate to callers. This is a single-host recovery mechanism with no background worker. See [operations](supabase.md).
 
 ## Planned workflow
 

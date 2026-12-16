@@ -1,6 +1,22 @@
 # Prewise requirements traceability
 
-Only P1 is implemented. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
+P1 and P2 are implemented locally. The table below this summary describes the full assignment. Later phases are planned. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
+
+## Verified Phase 2 coverage
+
+| Requirement | Existing implementation | Existing tests or check |
+| --- | --- | --- |
+| Nine tables, nullable facts, source history, scores and owner | supabase/migrations/*_crm.sql, app/domain.py, app/crm.py | test_crm.py record round trip, test_postgres.py constraints |
+| Private backend role, scoped privileges, RLS, TLS | supabase/migrations/*_backend_access.sql, app/config.py, app/crm.py | test_postgres.py privileges, test_queue.py TLS, app.persistence verify |
+| Normalization and conservative cross-channel matching | app/identity.py, app/crm.py | test_identity.py, test_crm.py conflict and name cases |
+| Atomic event claim, outbox reservation and rollback | app/crm.py | test_postgres.py races, test_crm.py replay and rollback |
+| Lifecycle, opt-out, activity history and sensitive handover flags | app/status.py, app/crm.py | test_status.py, test_crm.py, test_postgres.py concurrent opt-out |
+| Encrypted local fallback and replay after ambiguous commit | app/error_queue.py, app/persistence.py | test_queue.py with fake outage and real PostgreSQL replay |
+| Credential-free repository and real DB suite | tests/sqlite_repo.py, tests/conftest.py | pytest markers and docs/supabase.md |
+
+P2 stores supplied scores and reserves actions. Scoring, identifying sensitive messages, contact verification, delivery and automatic scheduling remain future work. Meetings and the server error queue have schema only. The local outage queue is functional.
+
+## Full assignment
 
 | Requirement | Phase | Implementation or artifact | Verification |
 | --- | --- | --- | --- |

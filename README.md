@@ -1,6 +1,6 @@
 # LeadFlow AI
 
-LeadFlow AI is a Prewise Digital take-home project for qualifying technology services enquiries. **Phase 1 is complete.** The current service exposes metadata and process health. It accepts no lead data and requires no credentials.
+LeadFlow AI is a Prewise Digital take-home project for qualifying technology services enquiries. **Phase 2 is implemented and tested locally.** The backend can persist synthetic CRM records in Supabase PostgreSQL. The web API still exposes only service information and liveness and runs without credentials. Hosted setup is optional for local unit tests.
 
 ## Run the current service
 
@@ -29,14 +29,24 @@ Stop with Ctrl+C. If port 8000 is busy, change the port in the command and links
 
 ## Configuration and dependency maintenance
 
-FastAPI derives OpenAPI responses from Pydantic models. Pydantic Settings validates LEADFLOW_ENV at startup. The default is local. Other accepted values are test, staging and production. Process variables override an optional .env in the working directory. Leave the provider placeholders in .env.example blank. Never commit private configuration.
+FastAPI derives OpenAPI responses from Pydantic models. Pydantic Settings validates LEADFLOW_ENV at startup. The default is local. Other accepted values are test, staging and production. Process variables override an optional .env in the working directory. Leave the placeholders blank for web-only development. Never commit private configuration.
 
 requirements.txt pins direct runtime dependencies. requirements-dev.txt adds the test client and pytest. The development lock pins both sets and transitive packages. After an intentional dependency change, regenerate with `uv pip compile --universal --python-version 3.12 --no-header requirements-dev.txt -o requirements-dev.lock` and test both interpreters.
 
+## Phase 2 persistence
+
+See [manual Supabase setup, migrations, integration tests and recovery](docs/supabase.md). The private schema uses a dedicated PostgreSQL login. Remote connections require TLS certificate verification. The application does not need service-role API keys.
+
+Use app.persistence.save with a typed app.domain.Command and Settings for a durable write. Use repository(settings).get and .history for reads. The event ID must remain stable on retry. Internal changes require a lead ID and a new operation ID. No HTTP lead endpoint has been added.
+
+Email is lowercased and trimmed without removing aliases. Ten-digit mobile numbers starting with 6–9 assume India (+91) for this demo. Other numbers require an explicit international prefix. Names never establish identity. Conflicts create a human review without changing either lead. Unknown fields remain null. Updates omit nulls and preserve known facts.
+
+Run credential-free tests with `.\.venv\Scripts\python.exe -m pytest -q -m "not postgres"`. The test double runs SQLite in memory. PostgreSQL tests skip without LEADFLOW_TEST_DATABASE_URL. The last local run passed 19 credential-free and 14 real PostgreSQL tests on each supported Python version.
+
 ## Planned work
 
-Phases 2–10 cover CRM storage, simulated Instagram and website capture, Gemini extraction, scoring, outreach, reliability, an optional dashboard and evaluation. No database, model, lead routes or messaging integrations have been implemented.
+Phases 3–10 cover simulated Instagram and website capture, Gemini extraction, scoring, outreach, reliability, an optional dashboard and evaluation. No external account, model, lead route or delivery provider is configured.
 
-PostgreSQL constraints will protect against concurrent duplicates. LangGraph will coordinate replies and pauses. Python will enforce scoring and action rules. Simulated delivery keeps synthetic demonstrations repeatable and avoids contacting customers. The proposed two-question maximum limits friction. A proposed 24-hour timeout lets incomplete leads progress conservatively. Both defaults require evaluation.
+PostgreSQL constraints protect against concurrent duplicates. LangGraph will coordinate replies and pauses. Python will enforce scoring and action rules. Simulated delivery keeps synthetic demonstrations repeatable and avoids contacting customers. The proposed two-question maximum limits friction. A proposed 24-hour timeout lets incomplete leads progress conservatively. Both defaults require evaluation.
 
 [Architecture and diagram](docs/architecture.md) · [Acceptance plan](DEVELOPMENT_PLAN.md) · [Requirement mapping](docs/requirements_traceability.md) · [AI assistance disclosure](docs/ai_usage.md)

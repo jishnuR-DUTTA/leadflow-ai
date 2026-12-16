@@ -5,5 +5,6 @@
 | 2026-12-16 | ChatGPT | Interpreted the assignment and suggested a stack, phased plan and implementation prompt. | Planning only. The original assignment defines the requirements. |
 | 2026-12-16 | OpenAI Codex | Read the shared discussion and assignment, wrote the initial FastAPI service, configuration, four tests, dependency files and architecture notes. | Ran four tests on Python 3.13 and checked HTTP responses locally. |
 | 2026-12-16 | OpenAI Codex | Isolated the project, reviewed Phase 1, expanded Git exclusions, updated and locked dependencies, hid configuration inputs in formatted validation errors, added a regression test and revised project documentation. | Tested both Python versions. No lead processing, model evaluation, publication or human sign-off occurred. |
+| 2026-12-16 | OpenAI Codex | Reviewed Supabase guidance and wrote the Phase 2 migrations, repository, lifecycle, recovery queue, tests and operations guide. | Verified both migrations in local PostgreSQL 19, corrected SQL formatting and timestamp ties, and tested both Python versions. No hosted project or outreach. |
 
 For future entries record the date, tool, affected files, accepted or rejected suggestions, checks run and unresolved limitations. The candidate should independently review the implementation before submission.

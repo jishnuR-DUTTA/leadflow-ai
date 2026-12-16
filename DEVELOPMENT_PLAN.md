@@ -1,11 +1,11 @@
 # LeadFlow AI acceptance plan
 
-Phase 1 is complete. Phases 2–10 are planned. Each phase requires tests or documented manual verification, an updated [traceability matrix](docs/requirements_traceability.md) and an [AI usage entry](docs/ai_usage.md) for any assistance.
+Phases 1 and 2 are complete locally. Hosted deployment remains manual. Phases 3–10 are planned. Each phase requires tests or documented manual verification, an updated [traceability matrix](docs/requirements_traceability.md) and an [AI usage entry](docs/ai_usage.md) for any assistance.
 
 | Phase | Exit criteria |
 | --- | --- |
 | 1 · Foundation | Independent Git root, safe example configuration and ignore rules. Install locked packages on Python 3.12 and 3.13. Verify metadata, liveness, docs, OpenAPI, configuration precedence and redacted startup errors. Five tests pass on both interpreters. |
-| 2 · CRM | Apply Supabase PostgreSQL migrations to a disposable database. Round-trip all required fields and history. Reject illegal transitions. Exercise concurrent identity, event and action uniqueness and transaction rollback. |
+| 2 · CRM (verified locally) | Apply Supabase PostgreSQL migrations to a disposable database. Round-trip all required fields and history. Reject illegal transitions. Exercise concurrent identity, event and action uniqueness and transaction rollback. |
 | 3 · Capture | Normalize both simulated payloads. Reject malformed input. Match shared contact across channels, flag conflicts and replay event IDs without extra records. Check suppression and immediate review before qualification. |
 | 4 · Qualification | Validate both versioned Gemini prompts against a shared schema. Test missing fields, repair, timeout, reply merge and conservative no-reply behavior with a controlled clock. Guard clarification sends. |
 | 5 · Scoring | Run LangGraph paths with deterministic weights. Verify thresholds on both sides, reasons, evidence, confidence and human overrides. Review the one-page rubric against boundary cases. |
@@ -15,4 +15,8 @@ Phase 1 is complete. Phases 2–10 are planned. Each phase requires tests or doc
 | 9 · Evaluation | Validate all seven dataset minimums. Run two variants on identical isolated inputs. Recompute all metrics from case-level JSON and compare with the report. Account for Hot misses, latency, costs and fixes. |
 | 10 · Review and demo | Rehearse clean installation and walkthrough. Check every deliverable and duration against the matrix. Inspect Git history and files for private data. Obtain approval before publishing or submitting links. |
 
+Phase 2 verification on 2026-12-16 used PostgreSQL 19.0 on loopback. Both Python 3.12.16 and 3.13.5 passed 19 credential-free and 14 PostgreSQL cases with warnings treated as errors. The CLI advisors returned no findings locally. Hosted credentials, networking and migrations remain untested. See [setup and replay](docs/supabase.md).
+
 Safety and reliability checks ship alongside each affected feature. Phase 7 verifies the integrated behavior. No external service is required for Phase 1.
+
+Manual outage check completed against a stopped local server. One write queued, one replay succeeded after restart, and a duplicate submission returned the original result with one activity. No pending or blocked entries remained.
