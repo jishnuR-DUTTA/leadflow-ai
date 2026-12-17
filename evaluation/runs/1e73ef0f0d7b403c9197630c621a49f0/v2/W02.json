@@ -1,0 +1,142 @@
+{
+  "id": "W02",
+  "variant": "v2",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": "Warm",
+      "score": 55,
+      "confidence": 1.0,
+      "dimensions": {
+        "fit": 10,
+        "budget": 5,
+        "contact": 5,
+        "timeline": 15,
+        "authority": 5,
+        "requirement": 15
+      },
+      "route": "follow_up",
+      "reason": "Warm score 55",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": false,
+      "clarify": false,
+      "delivered": [
+        "warm"
+      ],
+      "pending": [],
+      "action_count": 1,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": {
+        "name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "missing": [],
+        "opt_out": false,
+        "currency": "INR",
+        "evidence": [
+          "I need chatbot.",
+          "Budget INR 12000.",
+          "Delivery in 50 days.",
+          "I am not the decision maker."
+        ],
+        "location": null,
+        "timeline": "50 days",
+        "sensitive": false,
+        "budget_max": 12000.0,
+        "budget_min": 12000.0,
+        "confidence": 1.0,
+        "adversarial": false,
+        "requirement": "chatbot",
+        "decision_maker": false,
+        "human_assistance": false
+      },
+      "attempts": [
+        {
+          "error": "timeout",
+          "usage": null,
+          "repair": false,
+          "trace_id": "dbaaf66f-f185-4c90-bdfa-ee98ea4b38b6",
+          "timestamp": "2026-12-17T15:06:50.212733+00:00",
+          "latency_ms": 24297.0,
+          "validation": "unavailable",
+          "retry_count": 0,
+          "usage_available": false,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": 0.54562502046245
+        },
+        {
+          "error": "invalid_output",
+          "usage": {
+            "total_token_count": 534,
+            "prompt_token_count": 426,
+            "candidates_token_count": 108
+          },
+          "repair": false,
+          "trace_id": "dbaaf66f-f185-4c90-bdfa-ee98ea4b38b6",
+          "timestamp": "2026-12-17T15:07:15.060210+00:00",
+          "latency_ms": 7453.0,
+          "validation": "invalid",
+          "retry_count": 1,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        },
+        {
+          "error": "transient",
+          "usage": null,
+          "repair": true,
+          "trace_id": "dbaaf66f-f185-4c90-bdfa-ee98ea4b38b6",
+          "timestamp": "2026-12-17T15:07:22.511530+00:00",
+          "latency_ms": 922.0,
+          "validation": "unavailable",
+          "retry_count": 1,
+          "usage_available": false,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": 1.0544491812654704
+        },
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 605,
+            "prompt_token_count": 458,
+            "candidates_token_count": 147
+          },
+          "repair": true,
+          "trace_id": "dbaaf66f-f185-4c90-bdfa-ee98ea4b38b6",
+          "timestamp": "2026-12-17T15:07:24.488026+00:00",
+          "latency_ms": 1500.0,
+          "validation": "valid",
+          "retry_count": 2,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 1,
+        "booking_turn": false
+      },
+      "ingress_ms": 35847.577,
+      "worker_ms": 6.14,
+      "clock_offset_seconds": 86402
+    }
+  ]
+}

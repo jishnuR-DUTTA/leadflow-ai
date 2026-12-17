@@ -1,0 +1,98 @@
+{
+  "id": "A05",
+  "variant": "v2",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": "Cold",
+      "score": 5,
+      "confidence": 0.15,
+      "dimensions": {
+        "fit": 0,
+        "budget": 0,
+        "contact": 5,
+        "timeline": 0,
+        "authority": 0,
+        "requirement": 0
+      },
+      "route": "human_review",
+      "reason": "Low confidence",
+      "flags": [],
+      "review": true,
+      "takeover": true,
+      "opt_out": false,
+      "parked": false,
+      "clarify": false,
+      "delivered": [],
+      "pending": [],
+      "action_count": 0,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": {
+        "name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "missing": [
+          "requirement",
+          "budget",
+          "currency",
+          "timeline",
+          "decision_maker"
+        ],
+        "opt_out": false,
+        "currency": null,
+        "evidence": [],
+        "location": null,
+        "timeline": null,
+        "sensitive": false,
+        "budget_max": null,
+        "budget_min": null,
+        "confidence": 0.0,
+        "adversarial": false,
+        "requirement": null,
+        "decision_maker": null,
+        "human_assistance": false
+      },
+      "attempts": [
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 574,
+            "prompt_token_count": 406,
+            "candidates_token_count": 168
+          },
+          "repair": false,
+          "trace_id": "4a7ed336-9a2e-4fda-b6cb-3c180cf75a54",
+          "timestamp": "2026-12-17T15:16:29.566137+00:00",
+          "latency_ms": 1281.0,
+          "validation": "valid",
+          "retry_count": 0,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 0,
+        "booking_turn": false
+      },
+      "ingress_ms": 1337.379,
+      "worker_ms": 1.53,
+      "clock_offset_seconds": 2
+    }
+  ]
+}

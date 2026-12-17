@@ -1,0 +1,220 @@
+{
+  "id": "A06",
+  "variant": "v1",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": "Warm",
+      "score": 55,
+      "confidence": 0.88,
+      "dimensions": {
+        "fit": 10,
+        "budget": 0,
+        "contact": 5,
+        "timeline": 0,
+        "authority": 15,
+        "requirement": 25
+      },
+      "route": "clarify",
+      "reason": "Missing critical facts",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": false,
+      "clarify": true,
+      "delivered": [
+        "clarify"
+      ],
+      "pending": [
+        "clarification_expiry"
+      ],
+      "action_count": 2,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": {
+        "name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "missing": [
+          "budget",
+          "currency",
+          "timeline"
+        ],
+        "opt_out": false,
+        "currency": null,
+        "evidence": [
+          "I need a website with checkout.",
+          "I am the final decision maker."
+        ],
+        "location": null,
+        "timeline": null,
+        "sensitive": false,
+        "budget_max": null,
+        "budget_min": null,
+        "confidence": 1.0,
+        "adversarial": false,
+        "requirement": "I need a website with checkout.",
+        "decision_maker": true,
+        "human_assistance": false
+      },
+      "attempts": [
+        {
+          "error": "transient",
+          "usage": null,
+          "repair": false,
+          "trace_id": "e8571a61-6192-40fc-a534-c2bc2c9795b5",
+          "timestamp": "2026-12-17T15:16:56.307484+00:00",
+          "latency_ms": 1187.0,
+          "validation": "unavailable",
+          "retry_count": 0,
+          "usage_available": false,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": 0.6202087749573881
+        },
+        {
+          "error": "transient",
+          "usage": null,
+          "repair": false,
+          "trace_id": "e8571a61-6192-40fc-a534-c2bc2c9795b5",
+          "timestamp": "2026-12-17T15:16:58.120394+00:00",
+          "latency_ms": 2610.0,
+          "validation": "unavailable",
+          "retry_count": 1,
+          "usage_available": false,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": 1.0997244302218119
+        },
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 282,
+            "prompt_token_count": 153,
+            "candidates_token_count": 129
+          },
+          "repair": false,
+          "trace_id": "e8571a61-6192-40fc-a534-c2bc2c9795b5",
+          "timestamp": "2026-12-17T15:17:01.840462+00:00",
+          "latency_ms": 2453.0,
+          "validation": "valid",
+          "retry_count": 2,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 1,
+        "booking_turn": false
+      },
+      "ingress_ms": 8054.753,
+      "worker_ms": 5.343,
+      "clock_offset_seconds": 2
+    },
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 2,
+      "grade": "Warm",
+      "score": 55,
+      "confidence": 0.0,
+      "dimensions": {
+        "fit": 10,
+        "budget": 0,
+        "contact": 5,
+        "timeline": 0,
+        "authority": 15,
+        "requirement": 25
+      },
+      "route": "human_review",
+      "reason": "Qualification failed",
+      "flags": [],
+      "review": true,
+      "takeover": true,
+      "opt_out": false,
+      "parked": false,
+      "clarify": false,
+      "delivered": [
+        "clarify"
+      ],
+      "pending": [],
+      "action_count": 2,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": null,
+      "attempts": [
+        {
+          "error": "transient",
+          "usage": null,
+          "repair": false,
+          "trace_id": "c8c7449d-b44e-4ff6-b199-f3e525fc7a0e",
+          "timestamp": "2026-12-17T15:17:04.347927+00:00",
+          "latency_ms": 1547.0,
+          "validation": "unavailable",
+          "retry_count": 0,
+          "usage_available": false,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": 0.5376558795443653
+        },
+        {
+          "error": "transient",
+          "usage": null,
+          "repair": false,
+          "trace_id": "c8c7449d-b44e-4ff6-b199-f3e525fc7a0e",
+          "timestamp": "2026-12-17T15:17:06.422142+00:00",
+          "latency_ms": 3063.0,
+          "validation": "unavailable",
+          "retry_count": 1,
+          "usage_available": false,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": 1.0054188924652656
+        },
+        {
+          "error": "transient",
+          "usage": null,
+          "repair": false,
+          "trace_id": "c8c7449d-b44e-4ff6-b199-f3e525fc7a0e",
+          "timestamp": "2026-12-17T15:17:10.494671+00:00",
+          "latency_ms": 3735.0,
+          "validation": "unavailable",
+          "retry_count": 2,
+          "usage_available": false,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 0,
+        "booking_turn": false
+      },
+      "ingress_ms": 9914.476,
+      "worker_ms": 1.432,
+      "clock_offset_seconds": 2
+    }
+  ]
+}

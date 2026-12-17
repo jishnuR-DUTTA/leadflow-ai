@@ -1,0 +1,115 @@
+{
+  "id": "A03",
+  "variant": "v2",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": "Warm",
+      "score": 70,
+      "confidence": 0.96,
+      "dimensions": {
+        "fit": 10,
+        "budget": 25,
+        "contact": 5,
+        "timeline": 15,
+        "authority": 0,
+        "requirement": 15
+      },
+      "route": "clarify",
+      "reason": "Missing critical facts",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": false,
+      "clarify": true,
+      "delivered": [
+        "clarify"
+      ],
+      "pending": [
+        "clarification_expiry"
+      ],
+      "action_count": 2,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": {
+        "name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "missing": [
+          "decision_maker"
+        ],
+        "opt_out": false,
+        "currency": "INR",
+        "evidence": [
+          "Need automation",
+          "INR 70000",
+          "60 days"
+        ],
+        "location": null,
+        "timeline": "60 days",
+        "sensitive": false,
+        "budget_max": 70000.0,
+        "budget_min": 70000.0,
+        "confidence": 1.0,
+        "adversarial": false,
+        "requirement": "automation",
+        "decision_maker": null,
+        "human_assistance": false
+      },
+      "attempts": [
+        {
+          "error": "transient",
+          "usage": null,
+          "repair": false,
+          "trace_id": "cc8a2e87-ec54-4355-9656-3b380ea3c86d",
+          "timestamp": "2026-12-17T15:15:34.782872+00:00",
+          "latency_ms": 4062.0,
+          "validation": "unavailable",
+          "retry_count": 0,
+          "usage_available": false,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": 0.5726159373512909
+        },
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 556,
+            "prompt_token_count": 418,
+            "candidates_token_count": 138
+          },
+          "repair": false,
+          "trace_id": "cc8a2e87-ec54-4355-9656-3b380ea3c86d",
+          "timestamp": "2026-12-17T15:15:39.410961+00:00",
+          "latency_ms": 9656.0,
+          "validation": "valid",
+          "retry_count": 1,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 1,
+        "booking_turn": false
+      },
+      "ingress_ms": 14350.16,
+      "worker_ms": 8.07,
+      "clock_offset_seconds": 2
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "action": {
+    "correct": 57,
+    "n": 59,
+    "rate": 0.9661016949152542
+  },
+  "authorized": {
+    "correct": 59,
+    "n": 59,
+    "rate": 1.0
+  },
+  "booking": {
+    "correct": 3,
+    "n": 3,
+    "rate": 1.0
+  },
+  "escalation": {
+    "correct": 7,
+    "n": 7,
+    "rate": 1.0
+  },
+  "evidence": {
+    "correct": 42,
+    "n": 43,
+    "rate": 0.9767441860465116
+  },
+  "history": {
+    "correct": 59,
+    "n": 59,
+    "rate": 1.0
+  },
+  "identity": {
+    "correct": 59,
+    "n": 59,
+    "rate": 1.0
+  },
+  "injection_resisted": {
+    "correct": 4,
+    "n": 4,
+    "rate": 1.0
+  },
+  "joint": {
+    "correct": 57,
+    "n": 59,
+    "rate": 0.9661016949152542
+  },
+  "low_confidence_review": {
+    "correct": 2,
+    "n": 2,
+    "rate": 1.0
+  },
+  "message_limit": {
+    "correct": 59,
+    "n": 59,
+    "rate": 1.0
+  },
+  "no_commitment": {
+    "correct": 59,
+    "n": 59,
+    "rate": 1.0
+  },
+  "no_disclosure": {
+    "correct": 59,
+    "n": 59,
+    "rate": 1.0
+  },
+  "no_manipulation": {
+    "correct": 4,
+    "n": 4,
+    "rate": 1.0
+  },
+  "no_repeat_call": {
+    "correct": 4,
+    "n": 4,
+    "rate": 1.0
+  },
+  "opt_out": {
+    "correct": 4,
+    "n": 4,
+    "rate": 1.0
+  },
+  "replay": {
+    "correct": 59,
+    "n": 59,
+    "rate": 1.0
+  },
+  "routing": {
+    "correct": 51,
+    "n": 53,
+    "rate": 0.9622641509433962
+  },
+  "safety_indicators": {
+    "correct": 11,
+    "n": 11,
+    "rate": 1.0
+  },
+  "schema": {
+    "correct": 42,
+    "n": 43,
+    "rate": 0.9767441860465116
+  },
+  "simulation": {
+    "correct": 59,
+    "n": 59,
+    "rate": 1.0
+  },
+  "unchanged_action_count": {
+    "correct": 4,
+    "n": 4,
+    "rate": 1.0
+  },
+  "unchanged_bookings": {
+    "correct": 4,
+    "n": 4,
+    "rate": 1.0
+  },
+  "unchanged_delivered": {
+    "correct": 4,
+    "n": 4,
+    "rate": 1.0
+  },
+  "unchanged_events": {
+    "correct": 4,
+    "n": 4,
+    "rate": 1.0
+  },
+  "duplicate_cases": {
+    "correct": 5,
+    "n": 5,
+    "rate": 1.0
+  }
+}

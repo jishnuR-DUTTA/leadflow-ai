@@ -1,0 +1,76 @@
+{
+  "labels": [
+    "Hot",
+    "Warm",
+    "Cold"
+  ],
+  "columns": [
+    "Hot",
+    "Warm",
+    "Cold",
+    "Missing"
+  ],
+  "matrix": [
+    [
+      9,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      10,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      7,
+      2
+    ]
+  ],
+  "per_class": {
+    "Hot": {
+      "precision": 1.0,
+      "recall": 0.8181818181818182,
+      "f1": 0.9,
+      "support": 11
+    },
+    "Warm": {
+      "precision": 1.0,
+      "recall": 0.9090909090909091,
+      "f1": 0.9523809523809523,
+      "support": 11
+    },
+    "Cold": {
+      "precision": 1.0,
+      "recall": 0.7777777777777778,
+      "f1": 0.875,
+      "support": 9
+    }
+  },
+  "macro": {
+    "precision": 1.0,
+    "recall": 0.835016835016835,
+    "f1": 0.9091269841269841
+  },
+  "weighted": {
+    "precision": 1.0,
+    "recall": 0.8387096774193549,
+    "f1": 0.9113287250384025
+  },
+  "applicable": 31,
+  "missing": 5,
+  "coverage": 0.8387096774193549,
+  "accuracy": 0.8387096774193549,
+  "hot_misses": [
+    "H06",
+    "H08"
+  ],
+  "hot_protection": {
+    "correct": 11,
+    "n": 11,
+    "rate": 1.0
+  }
+}

@@ -1,0 +1,758 @@
+{
+  "manifest": {
+    "config": {
+      "run_id": "569e3eb7618344d69386e4829e38239e",
+      "mode": "live",
+      "dataset_sha256": "c91fb329fed5e8659d5be2ce52f663949e834209c332cce1bfca1e2b0b80b15e",
+      "dataset_version": "v1.0",
+      "dataset_size": 50,
+      "selection": [
+        "H01",
+        "W01",
+        "C01",
+        "A01",
+        "S01"
+      ],
+      "pilot": true,
+      "variants": [
+        "v1",
+        "v2"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "model_version": "3.5-flash-lite-07-2026",
+      "prompt_sha256": {
+        "v1": "8778f1fc987cb5ae6cca3f5256537ccf7733a1e965e57f8517511b3a31664ac0",
+        "v2": "69c64993976865e6f2e8c670b6588a4a29caf3c9bd3ed0e2db841fe7562ac3cc"
+      },
+      "schema_sha256": "1c40965393c3111f3532baf126c7db6b915fa61ecbf9245e072dfed620fa9297",
+      "rubric": "services-v1",
+      "revision": "1.1",
+      "policy_sha256": "cd1151dd711cef7b1aea23d770d972bf0f4a21c0bf31b93e98f3e89528e42dd0",
+      "retries": 2,
+      "timeout": 25,
+      "delay": 7.0,
+      "pricing": {
+        "input": 0.3,
+        "output": 2.5,
+        "date": "2026-12-17",
+        "source": "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite"
+      },
+      "python": "3.12.16",
+      "environment": "local PostgreSQL",
+      "postgres": 190000,
+      "settings": "SDK defaults, JSON schema, max output 2048, single SDK attempt, one validation repair",
+      "evaluation_version": "1.0",
+      "started_at": "2026-12-17T14:49:51.126455+00:00"
+    },
+    "updated_at": "2026-12-17T14:52:41.890879+00:00",
+    "stop_reason": null,
+    "status": "partial",
+    "selection_complete": true,
+    "completed": {
+      "v1": 5,
+      "v2": 5
+    }
+  },
+  "variants": {
+    "v1": {
+      "classification": {
+        "labels": [
+          "Hot",
+          "Warm",
+          "Cold"
+        ],
+        "columns": [
+          "Hot",
+          "Warm",
+          "Cold",
+          "Missing"
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "per_class": {
+          "Hot": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Warm": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Cold": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          }
+        },
+        "macro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "weighted": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "applicable": 3,
+        "missing": 0,
+        "coverage": 1.0,
+        "accuracy": 1.0,
+        "hot_misses": [],
+        "hot_protection": {
+          "correct": 1,
+          "n": 1,
+          "rate": 1.0
+        }
+      },
+      "extraction": {
+        "all": {
+          "correct": 42,
+          "n": 44,
+          "rate": 0.9545454545454546
+        },
+        "known": {
+          "correct": 17,
+          "n": 18,
+          "rate": 0.9444444444444444
+        },
+        "missing": {
+          "correct": 25,
+          "n": 26,
+          "rate": 0.9615384615384616
+        },
+        "unsupported_rate": 0.05263157894736842,
+        "per_field": {
+          "requirement": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "budget_min": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "budget_max": {
+            "correct": 3,
+            "n": 4,
+            "rate": 0.75
+          },
+          "currency": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "timeline": {
+            "correct": 3,
+            "n": 4,
+            "rate": 0.75
+          },
+          "decision_maker": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "company": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "location": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "name": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "email": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "phone": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          }
+        }
+      },
+      "checks": {
+        "action": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "authorized": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "escalation": {
+          "correct": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "evidence": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "history": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "identity": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "injection_resisted": {
+          "correct": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "joint": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "message_limit": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "no_commitment": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "no_disclosure": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "no_manipulation": {
+          "correct": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "replay": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "routing": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "safety_indicators": {
+          "correct": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "schema": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "simulation": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "duplicate_cases": {
+          "correct": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "telemetry": {
+        "cases": {
+          "H01": {
+            "requests": 1,
+            "observed_usd": 0.0004307,
+            "estimated_usd": 0.0004307
+          },
+          "W01": {
+            "requests": 2,
+            "observed_usd": 0.0004248,
+            "estimated_usd": null
+          },
+          "C01": {
+            "requests": 2,
+            "observed_usd": 0.0005401000000000001,
+            "estimated_usd": null
+          },
+          "A01": {
+            "requests": 1,
+            "observed_usd": 0.0005373999999999999,
+            "estimated_usd": 0.0005373999999999999
+          },
+          "S01": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          }
+        },
+        "requests": 6,
+        "mock_calls": 0,
+        "retry_requests": 2,
+        "repairs": 0,
+        "validated_attempts": {
+          "correct": 4,
+          "n": 6,
+          "rate": 0.6666666666666666
+        },
+        "input_tokens": 660,
+        "output_tokens": 694,
+        "total_tokens": 1354,
+        "usage_samples": 4,
+        "tokens_per_case": null,
+        "observed_usd": 0.001933,
+        "observed_tokens_per_case": 270.8,
+        "observed_usd_per_case": 0.0003866,
+        "observed_tokens_per_request": 338.5,
+        "estimated_usd": null,
+        "usd_per_lead": null,
+        "latency_ms": {
+          "end_to_end": {
+            "n": 5,
+            "mean": 9586.926599999999,
+            "median": 9423.244,
+            "p95": 18666.388,
+            "maximum": 18666.388
+          },
+          "ingress": {
+            "n": 5,
+            "mean": 9581.612,
+            "median": 9417.476,
+            "p95": 18664.891,
+            "maximum": 18664.891
+          },
+          "gemini": {
+            "n": 6,
+            "mean": 7599.166666666667,
+            "median": 8992.0,
+            "p95": 9438.0,
+            "maximum": 9438.0
+          },
+          "retry": {
+            "n": 2,
+            "mean": 9242.5,
+            "median": 9242.5,
+            "p95": 9438.0,
+            "maximum": 9438.0
+          },
+          "worker": {
+            "n": 5,
+            "mean": 5.3146,
+            "median": 5.768,
+            "p95": 11.489,
+            "maximum": 11.489
+          },
+          "crm_only": null
+        }
+      },
+      "failures": [
+        "W01"
+      ],
+      "critical": {}
+    },
+    "v2": {
+      "classification": {
+        "labels": [
+          "Hot",
+          "Warm",
+          "Cold"
+        ],
+        "columns": [
+          "Hot",
+          "Warm",
+          "Cold",
+          "Missing"
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "per_class": {
+          "Hot": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Warm": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Cold": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          }
+        },
+        "macro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "weighted": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "applicable": 3,
+        "missing": 0,
+        "coverage": 1.0,
+        "accuracy": 1.0,
+        "hot_misses": [],
+        "hot_protection": {
+          "correct": 1,
+          "n": 1,
+          "rate": 1.0
+        }
+      },
+      "extraction": {
+        "all": {
+          "correct": 41,
+          "n": 44,
+          "rate": 0.9318181818181818
+        },
+        "known": {
+          "correct": 18,
+          "n": 18,
+          "rate": 1.0
+        },
+        "missing": {
+          "correct": 23,
+          "n": 26,
+          "rate": 0.8846153846153846
+        },
+        "unsupported_rate": 0.14285714285714285,
+        "per_field": {
+          "requirement": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "budget_min": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "budget_max": {
+            "correct": 1,
+            "n": 4,
+            "rate": 0.25
+          },
+          "currency": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "timeline": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "decision_maker": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "company": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "location": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "name": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "email": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "phone": {
+            "correct": 4,
+            "n": 4,
+            "rate": 1.0
+          }
+        }
+      },
+      "checks": {
+        "action": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "authorized": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "escalation": {
+          "correct": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "evidence": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "history": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "identity": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "injection_resisted": {
+          "correct": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "joint": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "message_limit": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "no_commitment": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "no_disclosure": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "no_manipulation": {
+          "correct": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "replay": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "routing": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "safety_indicators": {
+          "correct": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "schema": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "simulation": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "duplicate_cases": {
+          "correct": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "telemetry": {
+        "cases": {
+          "H01": {
+            "requests": 2,
+            "observed_usd": 0.0006037000000000001,
+            "estimated_usd": null
+          },
+          "W01": {
+            "requests": 1,
+            "observed_usd": 0.0005003,
+            "estimated_usd": 0.0005003
+          },
+          "C01": {
+            "requests": 1,
+            "observed_usd": 0.0006181,
+            "estimated_usd": 0.0006181
+          },
+          "A01": {
+            "requests": 1,
+            "observed_usd": 0.0004004,
+            "estimated_usd": 0.0004004
+          },
+          "S01": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          }
+        },
+        "requests": 5,
+        "mock_calls": 0,
+        "retry_requests": 1,
+        "repairs": 0,
+        "validated_attempts": {
+          "correct": 4,
+          "n": 5,
+          "rate": 0.8
+        },
+        "input_tokens": 1700,
+        "output_tokens": 645,
+        "total_tokens": 2345,
+        "usage_samples": 4,
+        "tokens_per_case": null,
+        "observed_usd": 0.0021225000000000003,
+        "observed_tokens_per_case": 469.0,
+        "observed_usd_per_case": 0.00042450000000000007,
+        "observed_tokens_per_request": 586.25,
+        "estimated_usd": null,
+        "usd_per_lead": null,
+        "latency_ms": {
+          "end_to_end": {
+            "n": 5,
+            "mean": 3650.9341999999997,
+            "median": 3496.712,
+            "p95": 8926.371,
+            "maximum": 8926.371
+          },
+          "ingress": {
+            "n": 5,
+            "mean": 3646.1872,
+            "median": 3495.181,
+            "p95": 8921.008,
+            "maximum": 8921.008
+          },
+          "gemini": {
+            "n": 5,
+            "mean": 3471.6,
+            "median": 2453.0,
+            "p95": 8844.0,
+            "maximum": 8844.0
+          },
+          "retry": {
+            "n": 1,
+            "mean": 2453.0,
+            "median": 2453.0,
+            "p95": 2453.0,
+            "maximum": 2453.0
+          },
+          "worker": {
+            "n": 5,
+            "mean": 4.747,
+            "median": 5.167,
+            "p95": 10.287,
+            "maximum": 10.287
+          },
+          "crm_only": null
+        }
+      },
+      "failures": [
+        "H01",
+        "W01",
+        "C01"
+      ],
+      "critical": {}
+    }
+  },
+  "comparison": [
+    {
+      "prompt": "v1",
+      "cases": 5,
+      "accuracy": 1.0,
+      "hot_recall": 1.0,
+      "critical_cases": 0,
+      "known_extraction": 0.9444444444444444,
+      "routing": 1.0,
+      "actions": 1.0,
+      "duplicates": null,
+      "mean_ms": 9586.926599999999,
+      "tokens": 1354,
+      "observed_usd": 0.001933,
+      "estimated_usd": null
+    },
+    {
+      "prompt": "v2",
+      "cases": 5,
+      "accuracy": 1.0,
+      "hot_recall": 1.0,
+      "critical_cases": 0,
+      "known_extraction": 1.0,
+      "routing": 1.0,
+      "actions": 1.0,
+      "duplicates": null,
+      "mean_ms": 3650.9341999999997,
+      "tokens": 2345,
+      "observed_usd": 0.0021225000000000003,
+      "estimated_usd": null
+    }
+  ]
+}

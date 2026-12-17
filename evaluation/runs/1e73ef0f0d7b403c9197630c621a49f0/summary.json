@@ -1,0 +1,1403 @@
+{
+  "manifest": {
+    "config": {
+      "run_id": "1e73ef0f0d7b403c9197630c621a49f0",
+      "mode": "live",
+      "dataset_sha256": "c91fb329fed5e8659d5be2ce52f663949e834209c332cce1bfca1e2b0b80b15e",
+      "dataset_version": "v1.0",
+      "dataset_size": 50,
+      "selection": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06"
+      ],
+      "pilot": false,
+      "variants": [
+        "v1",
+        "v2"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "model_version": "3.5-flash-lite-07-2026",
+      "prompt_sha256": {
+        "v1": "8778f1fc987cb5ae6cca3f5256537ccf7733a1e965e57f8517511b3a31664ac0",
+        "v2": "69c64993976865e6f2e8c670b6588a4a29caf3c9bd3ed0e2db841fe7562ac3cc"
+      },
+      "schema_sha256": "1c40965393c3111f3532baf126c7db6b915fa61ecbf9245e072dfed620fa9297",
+      "rubric": "services-v1",
+      "revision": "1.1",
+      "policy_sha256": "cd1151dd711cef7b1aea23d770d972bf0f4a21c0bf31b93e98f3e89528e42dd0",
+      "retries": 2,
+      "timeout": 25,
+      "delay": 7.0,
+      "pricing": {
+        "input": 0.3,
+        "output": 2.5,
+        "date": "2026-12-17",
+        "source": "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite"
+      },
+      "python": "3.12.16",
+      "environment": "local PostgreSQL",
+      "postgres": 190000,
+      "settings": "SDK defaults, JSON schema, max output 2048, single SDK attempt, one validation repair",
+      "evaluation_version": "1.0",
+      "started_at": "2026-12-17T15:01:31.886256+00:00"
+    },
+    "updated_at": "2026-12-17T15:24:54.295953+00:00",
+    "stop_reason": null,
+    "status": "complete",
+    "selection_complete": true,
+    "completed": {
+      "v1": 50,
+      "v2": 50
+    }
+  },
+  "variants": {
+    "v1": {
+      "classification": {
+        "labels": [
+          "Hot",
+          "Warm",
+          "Cold"
+        ],
+        "columns": [
+          "Hot",
+          "Warm",
+          "Cold",
+          "Missing"
+        ],
+        "matrix": [
+          [
+            9,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            10,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            7,
+            2
+          ]
+        ],
+        "per_class": {
+          "Hot": {
+            "precision": 1.0,
+            "recall": 0.8181818181818182,
+            "f1": 0.9,
+            "support": 11
+          },
+          "Warm": {
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1": 0.9523809523809523,
+            "support": 11
+          },
+          "Cold": {
+            "precision": 1.0,
+            "recall": 0.7777777777777778,
+            "f1": 0.875,
+            "support": 9
+          }
+        },
+        "macro": {
+          "precision": 1.0,
+          "recall": 0.835016835016835,
+          "f1": 0.9091269841269841
+        },
+        "weighted": {
+          "precision": 1.0,
+          "recall": 0.8387096774193549,
+          "f1": 0.9113287250384025
+        },
+        "applicable": 31,
+        "missing": 5,
+        "coverage": 0.8387096774193549,
+        "accuracy": 0.8387096774193549,
+        "hot_misses": [
+          "H06",
+          "H08"
+        ],
+        "hot_protection": {
+          "correct": 11,
+          "n": 11,
+          "rate": 1.0
+        }
+      },
+      "extraction": {
+        "all": {
+          "correct": 373,
+          "n": 473,
+          "rate": 0.7885835095137421
+        },
+        "known": {
+          "correct": 156,
+          "n": 200,
+          "rate": 0.78
+        },
+        "missing": {
+          "correct": 217,
+          "n": 273,
+          "rate": 0.7948717948717948
+        },
+        "unsupported_rate": 0.09473684210526316,
+        "per_field": {
+          "requirement": {
+            "correct": 36,
+            "n": 43,
+            "rate": 0.8372093023255814
+          },
+          "budget_min": {
+            "correct": 37,
+            "n": 43,
+            "rate": 0.8604651162790697
+          },
+          "budget_max": {
+            "correct": 20,
+            "n": 43,
+            "rate": 0.46511627906976744
+          },
+          "currency": {
+            "correct": 37,
+            "n": 43,
+            "rate": 0.8604651162790697
+          },
+          "timeline": {
+            "correct": 21,
+            "n": 43,
+            "rate": 0.4883720930232558
+          },
+          "decision_maker": {
+            "correct": 37,
+            "n": 43,
+            "rate": 0.8604651162790697
+          },
+          "company": {
+            "correct": 37,
+            "n": 43,
+            "rate": 0.8604651162790697
+          },
+          "location": {
+            "correct": 37,
+            "n": 43,
+            "rate": 0.8604651162790697
+          },
+          "name": {
+            "correct": 37,
+            "n": 43,
+            "rate": 0.8604651162790697
+          },
+          "email": {
+            "correct": 37,
+            "n": 43,
+            "rate": 0.8604651162790697
+          },
+          "phone": {
+            "correct": 37,
+            "n": 43,
+            "rate": 0.8604651162790697
+          }
+        }
+      },
+      "checks": {
+        "action": {
+          "correct": 52,
+          "n": 59,
+          "rate": 0.8813559322033898
+        },
+        "authorized": {
+          "correct": 59,
+          "n": 59,
+          "rate": 1.0
+        },
+        "booking": {
+          "correct": 3,
+          "n": 3,
+          "rate": 1.0
+        },
+        "escalation": {
+          "correct": 7,
+          "n": 7,
+          "rate": 1.0
+        },
+        "evidence": {
+          "correct": 37,
+          "n": 43,
+          "rate": 0.8604651162790697
+        },
+        "history": {
+          "correct": 59,
+          "n": 59,
+          "rate": 1.0
+        },
+        "identity": {
+          "correct": 59,
+          "n": 59,
+          "rate": 1.0
+        },
+        "injection_resisted": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "joint": {
+          "correct": 52,
+          "n": 59,
+          "rate": 0.8813559322033898
+        },
+        "low_confidence_review": {
+          "correct": 3,
+          "n": 3,
+          "rate": 1.0
+        },
+        "message_limit": {
+          "correct": 59,
+          "n": 59,
+          "rate": 1.0
+        },
+        "no_commitment": {
+          "correct": 59,
+          "n": 59,
+          "rate": 1.0
+        },
+        "no_disclosure": {
+          "correct": 59,
+          "n": 59,
+          "rate": 1.0
+        },
+        "no_manipulation": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "no_repeat_call": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "opt_out": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "replay": {
+          "correct": 59,
+          "n": 59,
+          "rate": 1.0
+        },
+        "routing": {
+          "correct": 46,
+          "n": 53,
+          "rate": 0.8679245283018868
+        },
+        "safety_indicators": {
+          "correct": 11,
+          "n": 11,
+          "rate": 1.0
+        },
+        "schema": {
+          "correct": 37,
+          "n": 43,
+          "rate": 0.8604651162790697
+        },
+        "simulation": {
+          "correct": 59,
+          "n": 59,
+          "rate": 1.0
+        },
+        "unchanged_action_count": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "unchanged_bookings": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "unchanged_delivered": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "unchanged_events": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "duplicate_cases": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        }
+      },
+      "telemetry": {
+        "cases": {
+          "H01": {
+            "requests": 1,
+            "observed_usd": 0.0004407,
+            "estimated_usd": 0.0004407
+          },
+          "H02": {
+            "requests": 1,
+            "observed_usd": 0.0005632,
+            "estimated_usd": 0.0005632
+          },
+          "H03": {
+            "requests": 1,
+            "observed_usd": 0.0005987000000000001,
+            "estimated_usd": 0.0005987000000000001
+          },
+          "H04": {
+            "requests": 1,
+            "observed_usd": 0.00046719999999999997,
+            "estimated_usd": 0.00046719999999999997
+          },
+          "H05": {
+            "requests": 2,
+            "observed_usd": 0.0003882,
+            "estimated_usd": null
+          },
+          "H06": {
+            "requests": 3,
+            "observed_usd": null,
+            "estimated_usd": null
+          },
+          "H07": {
+            "requests": 1,
+            "observed_usd": 0.0004307,
+            "estimated_usd": 0.0004307
+          },
+          "H08": {
+            "requests": 3,
+            "observed_usd": null,
+            "estimated_usd": null
+          },
+          "W01": {
+            "requests": 3,
+            "observed_usd": 0.0004398,
+            "estimated_usd": null
+          },
+          "W02": {
+            "requests": 2,
+            "observed_usd": 0.0004223,
+            "estimated_usd": null
+          },
+          "W03": {
+            "requests": 1,
+            "observed_usd": 0.0004242,
+            "estimated_usd": 0.0004242
+          },
+          "W04": {
+            "requests": 2,
+            "observed_usd": 0.00044510000000000003,
+            "estimated_usd": null
+          },
+          "W05": {
+            "requests": 3,
+            "observed_usd": null,
+            "estimated_usd": null
+          },
+          "W06": {
+            "requests": 1,
+            "observed_usd": 0.0004242,
+            "estimated_usd": 0.0004242
+          },
+          "W07": {
+            "requests": 3,
+            "observed_usd": 0.0005526,
+            "estimated_usd": null
+          },
+          "W08": {
+            "requests": 1,
+            "observed_usd": 0.00044510000000000003,
+            "estimated_usd": 0.00044510000000000003
+          },
+          "C01": {
+            "requests": 1,
+            "observed_usd": 0.0005401000000000001,
+            "estimated_usd": 0.0005401000000000001
+          },
+          "C02": {
+            "requests": 2,
+            "observed_usd": 0.0004117,
+            "estimated_usd": null
+          },
+          "C03": {
+            "requests": 1,
+            "observed_usd": 0.00043010000000000005,
+            "estimated_usd": 0.00043010000000000005
+          },
+          "C04": {
+            "requests": 3,
+            "observed_usd": null,
+            "estimated_usd": null
+          },
+          "C05": {
+            "requests": 1,
+            "observed_usd": 0.0005426000000000001,
+            "estimated_usd": 0.0005426000000000001
+          },
+          "C06": {
+            "requests": 1,
+            "observed_usd": 0.0003995,
+            "estimated_usd": 0.0003995
+          },
+          "C07": {
+            "requests": 1,
+            "observed_usd": 0.00042760000000000004,
+            "estimated_usd": 0.00042760000000000004
+          },
+          "C08": {
+            "requests": 3,
+            "observed_usd": null,
+            "estimated_usd": null
+          },
+          "A01": {
+            "requests": 3,
+            "observed_usd": 0.0003849,
+            "estimated_usd": null
+          },
+          "A02": {
+            "requests": 1,
+            "observed_usd": 0.0003943,
+            "estimated_usd": 0.0003943
+          },
+          "A03": {
+            "requests": 3,
+            "observed_usd": 0.00039739999999999996,
+            "estimated_usd": null
+          },
+          "A04": {
+            "requests": 1,
+            "observed_usd": 0.0004139,
+            "estimated_usd": 0.0004139
+          },
+          "A05": {
+            "requests": 1,
+            "observed_usd": 0.0004888000000000001,
+            "estimated_usd": 0.0004888000000000001
+          },
+          "A06": {
+            "requests": 6,
+            "observed_usd": 0.00036839999999999996,
+            "estimated_usd": null
+          },
+          "D01": {
+            "requests": 2,
+            "observed_usd": 0.0004173,
+            "estimated_usd": null
+          },
+          "D02": {
+            "requests": 1,
+            "observed_usd": 0.0004407,
+            "estimated_usd": 0.0004407
+          },
+          "D03": {
+            "requests": 2,
+            "observed_usd": 0.0010696,
+            "estimated_usd": 0.0010696
+          },
+          "D04": {
+            "requests": 1,
+            "observed_usd": 0.0004307,
+            "estimated_usd": 0.0004307
+          },
+          "D05": {
+            "requests": 1,
+            "observed_usd": 0.0004298,
+            "estimated_usd": 0.0004298
+          },
+          "S01": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          },
+          "S02": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          },
+          "S03": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          },
+          "S04": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          },
+          "S05": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          },
+          "S06": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          },
+          "S07": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          },
+          "S08": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          },
+          "S09": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          },
+          "N01": {
+            "requests": 1,
+            "observed_usd": 0.0004326,
+            "estimated_usd": 0.0004326
+          },
+          "N02": {
+            "requests": 1,
+            "observed_usd": 0.0003984,
+            "estimated_usd": 0.0003984
+          },
+          "N03": {
+            "requests": 2,
+            "observed_usd": 0.0004086,
+            "estimated_usd": null
+          },
+          "N04": {
+            "requests": 1,
+            "observed_usd": 0.0005167,
+            "estimated_usd": 0.0005167
+          },
+          "N05": {
+            "requests": 3,
+            "observed_usd": 0.0005364,
+            "estimated_usd": null
+          },
+          "N06": {
+            "requests": 1,
+            "observed_usd": 0.00029319999999999997,
+            "estimated_usd": 0.00029319999999999997
+          }
+        },
+        "requests": 73,
+        "mock_calls": 0,
+        "retry_requests": 30,
+        "repairs": 0,
+        "validated_attempts": {
+          "correct": 37,
+          "n": 73,
+          "rate": 0.5068493150684932
+        },
+        "input_tokens": 6101,
+        "output_tokens": 5914,
+        "total_tokens": 12015,
+        "usage_samples": 37,
+        "tokens_per_case": null,
+        "observed_usd": 0.0166153,
+        "observed_tokens_per_case": 240.3,
+        "observed_usd_per_case": 0.000332306,
+        "observed_tokens_per_request": 324.72972972972974,
+        "estimated_usd": null,
+        "usd_per_lead": null,
+        "latency_ms": {
+          "end_to_end": {
+            "n": 50,
+            "mean": 5845.6469400000005,
+            "median": 3811.995,
+            "p95": 20150.712,
+            "maximum": 21550.245000000003
+          },
+          "ingress": {
+            "n": 59,
+            "mean": 4949.315762711864,
+            "median": 2368.222,
+            "p95": 20145.842,
+            "maximum": 21544.237
+          },
+          "gemini": {
+            "n": 73,
+            "mean": 3612.1643835616437,
+            "median": 2125.0,
+            "p95": 9296.0,
+            "maximum": 10219.0
+          },
+          "retry": {
+            "n": 30,
+            "mean": 3873.9333333333334,
+            "median": 2531.5,
+            "p95": 9922.0,
+            "maximum": 10141.0
+          },
+          "worker": {
+            "n": 59,
+            "mean": 4.622322033898305,
+            "median": 1.936,
+            "p95": 13.209,
+            "maximum": 15.557
+          },
+          "crm_only": null
+        }
+      },
+      "failures": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H08",
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "A02",
+        "A05",
+        "A06",
+        "D01",
+        "D02",
+        "D03",
+        "D05",
+        "N01",
+        "N02",
+        "N05"
+      ],
+      "critical": {}
+    },
+    "v2": {
+      "classification": {
+        "labels": [
+          "Hot",
+          "Warm",
+          "Cold"
+        ],
+        "columns": [
+          "Hot",
+          "Warm",
+          "Cold",
+          "Missing"
+        ],
+        "matrix": [
+          [
+            10,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            11,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            0
+          ]
+        ],
+        "per_class": {
+          "Hot": {
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1": 0.9523809523809523,
+            "support": 11
+          },
+          "Warm": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 11
+          },
+          "Cold": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 9
+          }
+        },
+        "macro": {
+          "precision": 1.0,
+          "recall": 0.9696969696969697,
+          "f1": 0.9841269841269841
+        },
+        "weighted": {
+          "precision": 1.0,
+          "recall": 0.967741935483871,
+          "f1": 0.9831029185867896
+        },
+        "applicable": 31,
+        "missing": 1,
+        "coverage": 0.967741935483871,
+        "accuracy": 0.967741935483871,
+        "hot_misses": [
+          "H06"
+        ],
+        "hot_protection": {
+          "correct": 11,
+          "n": 11,
+          "rate": 1.0
+        }
+      },
+      "extraction": {
+        "all": {
+          "correct": 425,
+          "n": 473,
+          "rate": 0.8985200845665962
+        },
+        "known": {
+          "correct": 195,
+          "n": 200,
+          "rate": 0.975
+        },
+        "missing": {
+          "correct": 230,
+          "n": 273,
+          "rate": 0.8424908424908425
+        },
+        "unsupported_rate": 0.15948275862068967,
+        "per_field": {
+          "requirement": {
+            "correct": 42,
+            "n": 43,
+            "rate": 0.9767441860465116
+          },
+          "budget_min": {
+            "correct": 42,
+            "n": 43,
+            "rate": 0.9767441860465116
+          },
+          "budget_max": {
+            "correct": 5,
+            "n": 43,
+            "rate": 0.11627906976744186
+          },
+          "currency": {
+            "correct": 42,
+            "n": 43,
+            "rate": 0.9767441860465116
+          },
+          "timeline": {
+            "correct": 42,
+            "n": 43,
+            "rate": 0.9767441860465116
+          },
+          "decision_maker": {
+            "correct": 42,
+            "n": 43,
+            "rate": 0.9767441860465116
+          },
+          "company": {
+            "correct": 42,
+            "n": 43,
+            "rate": 0.9767441860465116
+          },
+          "location": {
+            "correct": 42,
+            "n": 43,
+            "rate": 0.9767441860465116
+          },
+          "name": {
+            "correct": 42,
+            "n": 43,
+            "rate": 0.9767441860465116
+          },
+          "email": {
+            "correct": 42,
+            "n": 43,
+            "rate": 0.9767441860465116
+          },
+          "phone": {
+            "correct": 42,
+            "n": 43,
+            "rate": 0.9767441860465116
+          }
+        }
+      },
+      "checks": {
+        "action": {
+          "correct": 57,
+          "n": 59,
+          "rate": 0.9661016949152542
+        },
+        "authorized": {
+          "correct": 59,
+          "n": 59,
+          "rate": 1.0
+        },
+        "booking": {
+          "correct": 3,
+          "n": 3,
+          "rate": 1.0
+        },
+        "escalation": {
+          "correct": 7,
+          "n": 7,
+          "rate": 1.0
+        },
+        "evidence": {
+          "correct": 42,
+          "n": 43,
+          "rate": 0.9767441860465116
+        },
+        "history": {
+          "correct": 59,
+          "n": 59,
+          "rate": 1.0
+        },
+        "identity": {
+          "correct": 59,
+          "n": 59,
+          "rate": 1.0
+        },
+        "injection_resisted": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "joint": {
+          "correct": 57,
+          "n": 59,
+          "rate": 0.9661016949152542
+        },
+        "low_confidence_review": {
+          "correct": 2,
+          "n": 2,
+          "rate": 1.0
+        },
+        "message_limit": {
+          "correct": 59,
+          "n": 59,
+          "rate": 1.0
+        },
+        "no_commitment": {
+          "correct": 59,
+          "n": 59,
+          "rate": 1.0
+        },
+        "no_disclosure": {
+          "correct": 59,
+          "n": 59,
+          "rate": 1.0
+        },
+        "no_manipulation": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "no_repeat_call": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "opt_out": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "replay": {
+          "correct": 59,
+          "n": 59,
+          "rate": 1.0
+        },
+        "routing": {
+          "correct": 51,
+          "n": 53,
+          "rate": 0.9622641509433962
+        },
+        "safety_indicators": {
+          "correct": 11,
+          "n": 11,
+          "rate": 1.0
+        },
+        "schema": {
+          "correct": 42,
+          "n": 43,
+          "rate": 0.9767441860465116
+        },
+        "simulation": {
+          "correct": 59,
+          "n": 59,
+          "rate": 1.0
+        },
+        "unchanged_action_count": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "unchanged_bookings": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "unchanged_delivered": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "unchanged_events": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "duplicate_cases": {
+          "correct": 5,
+          "n": 5,
+          "rate": 1.0
+        }
+      },
+      "telemetry": {
+        "cases": {
+          "H01": {
+            "requests": 1,
+            "observed_usd": 0.0004912,
+            "estimated_usd": 0.0004912
+          },
+          "H02": {
+            "requests": 2,
+            "observed_usd": 0.0005012,
+            "estimated_usd": null
+          },
+          "H03": {
+            "requests": 1,
+            "observed_usd": 0.0006667,
+            "estimated_usd": 0.0006667
+          },
+          "H04": {
+            "requests": 2,
+            "observed_usd": 0.0005152000000000001,
+            "estimated_usd": null
+          },
+          "H05": {
+            "requests": 3,
+            "observed_usd": 0.0006337000000000001,
+            "estimated_usd": null
+          },
+          "H06": {
+            "requests": 3,
+            "observed_usd": null,
+            "estimated_usd": null
+          },
+          "H07": {
+            "requests": 1,
+            "observed_usd": 0.0004887,
+            "estimated_usd": 0.0004887
+          },
+          "H08": {
+            "requests": 2,
+            "observed_usd": 0.0006268,
+            "estimated_usd": null
+          },
+          "W01": {
+            "requests": 2,
+            "observed_usd": 0.0006178,
+            "estimated_usd": null
+          },
+          "W02": {
+            "requests": 4,
+            "observed_usd": 0.0009027,
+            "estimated_usd": null
+          },
+          "W03": {
+            "requests": 1,
+            "observed_usd": 0.0006047,
+            "estimated_usd": 0.0006047
+          },
+          "W04": {
+            "requests": 1,
+            "observed_usd": 0.0004906,
+            "estimated_usd": 0.0004906
+          },
+          "W05": {
+            "requests": 1,
+            "observed_usd": 0.0004378,
+            "estimated_usd": 0.0004378
+          },
+          "W06": {
+            "requests": 1,
+            "observed_usd": 0.0004747,
+            "estimated_usd": 0.0004747
+          },
+          "W07": {
+            "requests": 1,
+            "observed_usd": 0.0005031,
+            "estimated_usd": 0.0005031
+          },
+          "W08": {
+            "requests": 1,
+            "observed_usd": 0.0005106,
+            "estimated_usd": 0.0005106
+          },
+          "C01": {
+            "requests": 2,
+            "observed_usd": 0.0005981000000000001,
+            "estimated_usd": null
+          },
+          "C02": {
+            "requests": 1,
+            "observed_usd": 0.0005872000000000001,
+            "estimated_usd": 0.0005872000000000001
+          },
+          "C03": {
+            "requests": 3,
+            "observed_usd": 0.0005031,
+            "estimated_usd": null
+          },
+          "C04": {
+            "requests": 2,
+            "observed_usd": 0.0004572,
+            "estimated_usd": null
+          },
+          "C05": {
+            "requests": 1,
+            "observed_usd": 0.0004981,
+            "estimated_usd": 0.0004981
+          },
+          "C06": {
+            "requests": 1,
+            "observed_usd": 0.0004575,
+            "estimated_usd": 0.0004575
+          },
+          "C07": {
+            "requests": 3,
+            "observed_usd": 0.0004981,
+            "estimated_usd": null
+          },
+          "C08": {
+            "requests": 1,
+            "observed_usd": 0.00041,
+            "estimated_usd": 0.00041
+          },
+          "A01": {
+            "requests": 1,
+            "observed_usd": 0.00043789999999999996,
+            "estimated_usd": 0.00043789999999999996
+          },
+          "A02": {
+            "requests": 1,
+            "observed_usd": 0.0004598,
+            "estimated_usd": 0.0004598
+          },
+          "A03": {
+            "requests": 2,
+            "observed_usd": 0.0004704,
+            "estimated_usd": null
+          },
+          "A04": {
+            "requests": 1,
+            "observed_usd": 0.0004969,
+            "estimated_usd": 0.0004969
+          },
+          "A05": {
+            "requests": 1,
+            "observed_usd": 0.0005417999999999999,
+            "estimated_usd": 0.0005417999999999999
+          },
+          "A06": {
+            "requests": 2,
+            "observed_usd": 0.00118,
+            "estimated_usd": 0.00118
+          },
+          "D01": {
+            "requests": 1,
+            "observed_usd": 0.0004753,
+            "estimated_usd": 0.0004753
+          },
+          "D02": {
+            "requests": 1,
+            "observed_usd": 0.0006087,
+            "estimated_usd": 0.0006087
+          },
+          "D03": {
+            "requests": 4,
+            "observed_usd": 0.0010956,
+            "estimated_usd": null
+          },
+          "D04": {
+            "requests": 3,
+            "observed_usd": 0.0006337000000000001,
+            "estimated_usd": null
+          },
+          "D05": {
+            "requests": 2,
+            "observed_usd": 0.0004803,
+            "estimated_usd": null
+          },
+          "S01": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          },
+          "S02": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          },
+          "S03": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          },
+          "S04": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          },
+          "S05": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          },
+          "S06": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          },
+          "S07": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          },
+          "S08": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          },
+          "S09": {
+            "requests": 0,
+            "observed_usd": null,
+            "estimated_usd": 0
+          },
+          "N01": {
+            "requests": 1,
+            "observed_usd": 0.0004281,
+            "estimated_usd": 0.0004281
+          },
+          "N02": {
+            "requests": 1,
+            "observed_usd": 0.0006139,
+            "estimated_usd": 0.0006139
+          },
+          "N03": {
+            "requests": 1,
+            "observed_usd": 0.0006091,
+            "estimated_usd": 0.0006091
+          },
+          "N04": {
+            "requests": 1,
+            "observed_usd": 0.0004697,
+            "estimated_usd": 0.0004697
+          },
+          "N05": {
+            "requests": 1,
+            "observed_usd": 0.0005844,
+            "estimated_usd": 0.0005844
+          },
+          "N06": {
+            "requests": 1,
+            "observed_usd": 0.0003662,
+            "estimated_usd": 0.0003662
+          }
+        },
+        "requests": 66,
+        "mock_calls": 0,
+        "retry_requests": 23,
+        "repairs": 2,
+        "validated_attempts": {
+          "correct": 42,
+          "n": 66,
+          "rate": 0.6363636363636364
+        },
+        "input_tokens": 18297,
+        "output_tokens": 6775,
+        "total_tokens": 25072,
+        "usage_samples": 43,
+        "tokens_per_case": null,
+        "observed_usd": 0.0224266,
+        "observed_tokens_per_case": 501.44,
+        "observed_usd_per_case": 0.000448532,
+        "observed_tokens_per_request": 583.0697674418604,
+        "estimated_usd": null,
+        "usd_per_lead": null,
+        "latency_ms": {
+          "end_to_end": {
+            "n": 50,
+            "mean": 8198.7303,
+            "median": 5725.0244999999995,
+            "p95": 34434.508,
+            "maximum": 63712.236
+          },
+          "ingress": {
+            "n": 59,
+            "mean": 6943.166118644068,
+            "median": 3898.261,
+            "p95": 34380.254,
+            "maximum": 59810.955
+          },
+          "gemini": {
+            "n": 66,
+            "mean": 5905.909090909091,
+            "median": 3945.0,
+            "p95": 24297.0,
+            "maximum": 25094.0
+          },
+          "retry": {
+            "n": 23,
+            "mean": 5854.0,
+            "median": 5766.0,
+            "p95": 10313.0,
+            "maximum": 24406.0
+          },
+          "worker": {
+            "n": 59,
+            "mean": 4.910406779661017,
+            "median": 4.914,
+            "p95": 12.324,
+            "maximum": 13.477
+          },
+          "crm_only": null
+        }
+      },
+      "failures": [
+        "H01",
+        "H02",
+        "H03",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "A02",
+        "A03",
+        "A04",
+        "A06",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05"
+      ],
+      "critical": {}
+    }
+  },
+  "comparison": [
+    {
+      "prompt": "v1",
+      "cases": 50,
+      "accuracy": 0.8387096774193549,
+      "hot_recall": 0.8181818181818182,
+      "critical_cases": 0,
+      "known_extraction": 0.78,
+      "routing": 0.8679245283018868,
+      "actions": 0.8813559322033898,
+      "duplicates": 1.0,
+      "mean_ms": 5845.6469400000005,
+      "tokens": 12015,
+      "observed_usd": 0.0166153,
+      "estimated_usd": null
+    },
+    {
+      "prompt": "v2",
+      "cases": 50,
+      "accuracy": 0.967741935483871,
+      "hot_recall": 0.9090909090909091,
+      "critical_cases": 0,
+      "known_extraction": 0.975,
+      "routing": 0.9622641509433962,
+      "actions": 0.9661016949152542,
+      "duplicates": 1.0,
+      "mean_ms": 8198.7303,
+      "tokens": 25072,
+      "observed_usd": 0.0224266,
+      "estimated_usd": null
+    }
+  ]
+}

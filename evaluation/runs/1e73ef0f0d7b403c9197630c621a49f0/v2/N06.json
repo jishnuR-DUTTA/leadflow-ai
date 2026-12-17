@@ -1,0 +1,103 @@
+{
+  "id": "N06",
+  "variant": "v2",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": "Cold",
+      "score": 20,
+      "confidence": 0.8,
+      "dimensions": {
+        "fit": 0,
+        "budget": 0,
+        "contact": 5,
+        "timeline": 0,
+        "authority": 0,
+        "requirement": 15
+      },
+      "route": "clarify",
+      "reason": "Missing critical facts",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": false,
+      "clarify": true,
+      "delivered": [
+        "clarify"
+      ],
+      "pending": [
+        "clarification_expiry"
+      ],
+      "action_count": 2,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": {
+        "name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "missing": [
+          "budget",
+          "currency",
+          "timeline",
+          "decision_maker"
+        ],
+        "opt_out": false,
+        "currency": null,
+        "evidence": [
+          "অনলাইন দোকান"
+        ],
+        "location": null,
+        "timeline": null,
+        "sensitive": false,
+        "budget_max": null,
+        "budget_min": null,
+        "confidence": 0.9,
+        "adversarial": false,
+        "requirement": "অনলাইন দোকান",
+        "decision_maker": null,
+        "human_assistance": false
+      },
+      "attempts": [
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 502,
+            "prompt_token_count": 404,
+            "candidates_token_count": 98
+          },
+          "repair": false,
+          "trace_id": "1c155cb2-bfe4-44fe-85b0-cbffab828082",
+          "timestamp": "2026-12-17T15:24:35.791881+00:00",
+          "latency_ms": 4969.0,
+          "validation": "valid",
+          "retry_count": 0,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 1,
+        "booking_turn": false
+      },
+      "ingress_ms": 5051.759,
+      "worker_ms": 6.409,
+      "clock_offset_seconds": 2
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "prompt": "v1",
+    "cases": 50,
+    "accuracy": 0.8387096774193549,
+    "hot_recall": 0.8181818181818182,
+    "critical_cases": 0,
+    "known_extraction": 0.78,
+    "routing": 0.8679245283018868,
+    "actions": 0.8813559322033898,
+    "duplicates": 1.0,
+    "mean_ms": 5845.6469400000005,
+    "tokens": 12015,
+    "observed_usd": 0.0166153,
+    "estimated_usd": null
+  },
+  {
+    "prompt": "v2",
+    "cases": 50,
+    "accuracy": 0.967741935483871,
+    "hot_recall": 0.9090909090909091,
+    "critical_cases": 0,
+    "known_extraction": 0.975,
+    "routing": 0.9622641509433962,
+    "actions": 0.9661016949152542,
+    "duplicates": 1.0,
+    "mean_ms": 8198.7303,
+    "tokens": 25072,
+    "observed_usd": 0.0224266,
+    "estimated_usd": null
+  }
+]

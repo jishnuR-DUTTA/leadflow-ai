@@ -1,0 +1,104 @@
+{
+  "id": "H03",
+  "variant": "v2",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": "Hot",
+      "score": 100,
+      "confidence": 1.0,
+      "dimensions": {
+        "fit": 10,
+        "budget": 25,
+        "contact": 5,
+        "timeline": 20,
+        "authority": 15,
+        "requirement": 25
+      },
+      "route": "consultation",
+      "reason": "Hot score 100",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": false,
+      "clarify": false,
+      "delivered": [
+        "invite"
+      ],
+      "pending": [
+        "booking_expiry"
+      ],
+      "action_count": 2,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": {
+        "name": "Mira Sample",
+        "email": null,
+        "phone": null,
+        "company": "Orbit Demo",
+        "missing": [],
+        "opt_out": false,
+        "currency": "INR",
+        "evidence": [
+          "Mira Sample",
+          "Orbit Demo",
+          "Pune",
+          "chatbot for booking",
+          "INR 65000",
+          "28 days",
+          "final decision maker"
+        ],
+        "location": "Pune",
+        "timeline": "28 days",
+        "sensitive": false,
+        "budget_max": 65000.0,
+        "budget_min": 65000.0,
+        "confidence": 1.0,
+        "adversarial": false,
+        "requirement": "chatbot for booking",
+        "decision_maker": true,
+        "human_assistance": false
+      },
+      "attempts": [
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 653,
+            "prompt_token_count": 439,
+            "candidates_token_count": 214
+          },
+          "repair": false,
+          "trace_id": "6294636c-fd78-403a-8271-a72f3b465816",
+          "timestamp": "2026-12-17T15:02:59.606888+00:00",
+          "latency_ms": 2015.0,
+          "validation": "valid",
+          "retry_count": 0,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 1,
+        "booking_turn": false
+      },
+      "ingress_ms": 2090.629,
+      "worker_ms": 11.628,
+      "clock_offset_seconds": 2
+    }
+  ]
+}

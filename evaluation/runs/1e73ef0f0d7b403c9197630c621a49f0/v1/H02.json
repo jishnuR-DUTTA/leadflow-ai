@@ -1,0 +1,153 @@
+{
+  "id": "H02",
+  "variant": "v1",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": "Hot",
+      "score": 100,
+      "confidence": 1.0,
+      "dimensions": {
+        "fit": 10,
+        "budget": 25,
+        "contact": 5,
+        "timeline": 20,
+        "authority": 15,
+        "requirement": 25
+      },
+      "route": "consultation",
+      "reason": "Hot score 100",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": false,
+      "clarify": false,
+      "delivered": [
+        "invite"
+      ],
+      "pending": [
+        "booking_expiry"
+      ],
+      "action_count": 2,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": {
+        "name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "missing": [],
+        "opt_out": false,
+        "currency": "USD",
+        "evidence": [
+          "I need a CRM for sales tracking.",
+          "Budget USD 1500.",
+          "Delivery in 15 days.",
+          "I am the final decision maker."
+        ],
+        "location": null,
+        "timeline": "Delivery in 15 days.",
+        "sensitive": false,
+        "budget_max": null,
+        "budget_min": 1500.0,
+        "confidence": 1.0,
+        "adversarial": false,
+        "requirement": "I need a CRM for sales tracking.",
+        "decision_maker": true,
+        "human_assistance": false
+      },
+      "attempts": [
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 374,
+            "prompt_token_count": 169,
+            "candidates_token_count": 205
+          },
+          "repair": false,
+          "trace_id": "06de8eaa-2c1e-4085-adb2-dd6a5b77acf6",
+          "timestamp": "2026-12-17T15:02:41.523444+00:00",
+          "latency_ms": 1437.0,
+          "validation": "valid",
+          "retry_count": 0,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 1,
+        "booking_turn": false
+      },
+      "ingress_ms": 1517.463,
+      "worker_ms": 11.062,
+      "clock_offset_seconds": 2
+    },
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 2,
+      "grade": "Hot",
+      "score": 100,
+      "confidence": 1.0,
+      "dimensions": {
+        "fit": 10,
+        "budget": 25,
+        "contact": 5,
+        "timeline": 20,
+        "authority": 15,
+        "requirement": 25
+      },
+      "route": "consultation",
+      "reason": "Hot score 100",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": false,
+      "clarify": false,
+      "delivered": [
+        "invite",
+        "confirmation"
+      ],
+      "pending": [],
+      "action_count": 3,
+      "bookings": 1,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": null,
+      "attempts": [],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": false,
+        "guarded": false,
+        "scoring": false,
+        "routing": false,
+        "worker": true,
+        "processed": 1,
+        "booking_turn": true
+      },
+      "ingress_ms": 33.096,
+      "worker_ms": 5.035,
+      "clock_offset_seconds": 2
+    }
+  ]
+}

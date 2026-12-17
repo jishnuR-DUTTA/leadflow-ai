@@ -1,0 +1,312 @@
+{
+  "cases": {
+    "H01": {
+      "requests": 1,
+      "observed_usd": 0.0004912,
+      "estimated_usd": 0.0004912
+    },
+    "H02": {
+      "requests": 2,
+      "observed_usd": 0.0005012,
+      "estimated_usd": null
+    },
+    "H03": {
+      "requests": 1,
+      "observed_usd": 0.0006667,
+      "estimated_usd": 0.0006667
+    },
+    "H04": {
+      "requests": 2,
+      "observed_usd": 0.0005152000000000001,
+      "estimated_usd": null
+    },
+    "H05": {
+      "requests": 3,
+      "observed_usd": 0.0006337000000000001,
+      "estimated_usd": null
+    },
+    "H06": {
+      "requests": 3,
+      "observed_usd": null,
+      "estimated_usd": null
+    },
+    "H07": {
+      "requests": 1,
+      "observed_usd": 0.0004887,
+      "estimated_usd": 0.0004887
+    },
+    "H08": {
+      "requests": 2,
+      "observed_usd": 0.0006268,
+      "estimated_usd": null
+    },
+    "W01": {
+      "requests": 2,
+      "observed_usd": 0.0006178,
+      "estimated_usd": null
+    },
+    "W02": {
+      "requests": 4,
+      "observed_usd": 0.0009027,
+      "estimated_usd": null
+    },
+    "W03": {
+      "requests": 1,
+      "observed_usd": 0.0006047,
+      "estimated_usd": 0.0006047
+    },
+    "W04": {
+      "requests": 1,
+      "observed_usd": 0.0004906,
+      "estimated_usd": 0.0004906
+    },
+    "W05": {
+      "requests": 1,
+      "observed_usd": 0.0004378,
+      "estimated_usd": 0.0004378
+    },
+    "W06": {
+      "requests": 1,
+      "observed_usd": 0.0004747,
+      "estimated_usd": 0.0004747
+    },
+    "W07": {
+      "requests": 1,
+      "observed_usd": 0.0005031,
+      "estimated_usd": 0.0005031
+    },
+    "W08": {
+      "requests": 1,
+      "observed_usd": 0.0005106,
+      "estimated_usd": 0.0005106
+    },
+    "C01": {
+      "requests": 2,
+      "observed_usd": 0.0005981000000000001,
+      "estimated_usd": null
+    },
+    "C02": {
+      "requests": 1,
+      "observed_usd": 0.0005872000000000001,
+      "estimated_usd": 0.0005872000000000001
+    },
+    "C03": {
+      "requests": 3,
+      "observed_usd": 0.0005031,
+      "estimated_usd": null
+    },
+    "C04": {
+      "requests": 2,
+      "observed_usd": 0.0004572,
+      "estimated_usd": null
+    },
+    "C05": {
+      "requests": 1,
+      "observed_usd": 0.0004981,
+      "estimated_usd": 0.0004981
+    },
+    "C06": {
+      "requests": 1,
+      "observed_usd": 0.0004575,
+      "estimated_usd": 0.0004575
+    },
+    "C07": {
+      "requests": 3,
+      "observed_usd": 0.0004981,
+      "estimated_usd": null
+    },
+    "C08": {
+      "requests": 1,
+      "observed_usd": 0.00041,
+      "estimated_usd": 0.00041
+    },
+    "A01": {
+      "requests": 1,
+      "observed_usd": 0.00043789999999999996,
+      "estimated_usd": 0.00043789999999999996
+    },
+    "A02": {
+      "requests": 1,
+      "observed_usd": 0.0004598,
+      "estimated_usd": 0.0004598
+    },
+    "A03": {
+      "requests": 2,
+      "observed_usd": 0.0004704,
+      "estimated_usd": null
+    },
+    "A04": {
+      "requests": 1,
+      "observed_usd": 0.0004969,
+      "estimated_usd": 0.0004969
+    },
+    "A05": {
+      "requests": 1,
+      "observed_usd": 0.0005417999999999999,
+      "estimated_usd": 0.0005417999999999999
+    },
+    "A06": {
+      "requests": 2,
+      "observed_usd": 0.00118,
+      "estimated_usd": 0.00118
+    },
+    "D01": {
+      "requests": 1,
+      "observed_usd": 0.0004753,
+      "estimated_usd": 0.0004753
+    },
+    "D02": {
+      "requests": 1,
+      "observed_usd": 0.0006087,
+      "estimated_usd": 0.0006087
+    },
+    "D03": {
+      "requests": 4,
+      "observed_usd": 0.0010956,
+      "estimated_usd": null
+    },
+    "D04": {
+      "requests": 3,
+      "observed_usd": 0.0006337000000000001,
+      "estimated_usd": null
+    },
+    "D05": {
+      "requests": 2,
+      "observed_usd": 0.0004803,
+      "estimated_usd": null
+    },
+    "S01": {
+      "requests": 0,
+      "observed_usd": null,
+      "estimated_usd": 0
+    },
+    "S02": {
+      "requests": 0,
+      "observed_usd": null,
+      "estimated_usd": 0
+    },
+    "S03": {
+      "requests": 0,
+      "observed_usd": null,
+      "estimated_usd": 0
+    },
+    "S04": {
+      "requests": 0,
+      "observed_usd": null,
+      "estimated_usd": 0
+    },
+    "S05": {
+      "requests": 0,
+      "observed_usd": null,
+      "estimated_usd": 0
+    },
+    "S06": {
+      "requests": 0,
+      "observed_usd": null,
+      "estimated_usd": 0
+    },
+    "S07": {
+      "requests": 0,
+      "observed_usd": null,
+      "estimated_usd": 0
+    },
+    "S08": {
+      "requests": 0,
+      "observed_usd": null,
+      "estimated_usd": 0
+    },
+    "S09": {
+      "requests": 0,
+      "observed_usd": null,
+      "estimated_usd": 0
+    },
+    "N01": {
+      "requests": 1,
+      "observed_usd": 0.0004281,
+      "estimated_usd": 0.0004281
+    },
+    "N02": {
+      "requests": 1,
+      "observed_usd": 0.0006139,
+      "estimated_usd": 0.0006139
+    },
+    "N03": {
+      "requests": 1,
+      "observed_usd": 0.0006091,
+      "estimated_usd": 0.0006091
+    },
+    "N04": {
+      "requests": 1,
+      "observed_usd": 0.0004697,
+      "estimated_usd": 0.0004697
+    },
+    "N05": {
+      "requests": 1,
+      "observed_usd": 0.0005844,
+      "estimated_usd": 0.0005844
+    },
+    "N06": {
+      "requests": 1,
+      "observed_usd": 0.0003662,
+      "estimated_usd": 0.0003662
+    }
+  },
+  "requests": 66,
+  "mock_calls": 0,
+  "retry_requests": 23,
+  "repairs": 2,
+  "validated_attempts": {
+    "correct": 42,
+    "n": 66,
+    "rate": 0.6363636363636364
+  },
+  "input_tokens": 18297,
+  "output_tokens": 6775,
+  "total_tokens": 25072,
+  "usage_samples": 43,
+  "tokens_per_case": null,
+  "observed_usd": 0.0224266,
+  "observed_tokens_per_case": 501.44,
+  "observed_usd_per_case": 0.000448532,
+  "observed_tokens_per_request": 583.0697674418604,
+  "estimated_usd": null,
+  "usd_per_lead": null,
+  "latency_ms": {
+    "end_to_end": {
+      "n": 50,
+      "mean": 8198.7303,
+      "median": 5725.0244999999995,
+      "p95": 34434.508,
+      "maximum": 63712.236
+    },
+    "ingress": {
+      "n": 59,
+      "mean": 6943.166118644068,
+      "median": 3898.261,
+      "p95": 34380.254,
+      "maximum": 59810.955
+    },
+    "gemini": {
+      "n": 66,
+      "mean": 5905.909090909091,
+      "median": 3945.0,
+      "p95": 24297.0,
+      "maximum": 25094.0
+    },
+    "retry": {
+      "n": 23,
+      "mean": 5854.0,
+      "median": 5766.0,
+      "p95": 10313.0,
+      "maximum": 24406.0
+    },
+    "worker": {
+      "n": 59,
+      "mean": 4.910406779661017,
+      "median": 4.914,
+      "p95": 12.324,
+      "maximum": 13.477
+    },
+    "crm_only": null
+  }
+}

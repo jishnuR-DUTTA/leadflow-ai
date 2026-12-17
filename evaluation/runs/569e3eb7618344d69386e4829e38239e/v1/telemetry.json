@@ -1,0 +1,87 @@
+{
+  "cases": {
+    "H01": {
+      "requests": 1,
+      "observed_usd": 0.0004307,
+      "estimated_usd": 0.0004307
+    },
+    "W01": {
+      "requests": 2,
+      "observed_usd": 0.0004248,
+      "estimated_usd": null
+    },
+    "C01": {
+      "requests": 2,
+      "observed_usd": 0.0005401000000000001,
+      "estimated_usd": null
+    },
+    "A01": {
+      "requests": 1,
+      "observed_usd": 0.0005373999999999999,
+      "estimated_usd": 0.0005373999999999999
+    },
+    "S01": {
+      "requests": 0,
+      "observed_usd": null,
+      "estimated_usd": 0
+    }
+  },
+  "requests": 6,
+  "mock_calls": 0,
+  "retry_requests": 2,
+  "repairs": 0,
+  "validated_attempts": {
+    "correct": 4,
+    "n": 6,
+    "rate": 0.6666666666666666
+  },
+  "input_tokens": 660,
+  "output_tokens": 694,
+  "total_tokens": 1354,
+  "usage_samples": 4,
+  "tokens_per_case": null,
+  "observed_usd": 0.001933,
+  "observed_tokens_per_case": 270.8,
+  "observed_usd_per_case": 0.0003866,
+  "observed_tokens_per_request": 338.5,
+  "estimated_usd": null,
+  "usd_per_lead": null,
+  "latency_ms": {
+    "end_to_end": {
+      "n": 5,
+      "mean": 9586.926599999999,
+      "median": 9423.244,
+      "p95": 18666.388,
+      "maximum": 18666.388
+    },
+    "ingress": {
+      "n": 5,
+      "mean": 9581.612,
+      "median": 9417.476,
+      "p95": 18664.891,
+      "maximum": 18664.891
+    },
+    "gemini": {
+      "n": 6,
+      "mean": 7599.166666666667,
+      "median": 8992.0,
+      "p95": 9438.0,
+      "maximum": 9438.0
+    },
+    "retry": {
+      "n": 2,
+      "mean": 9242.5,
+      "median": 9242.5,
+      "p95": 9438.0,
+      "maximum": 9438.0
+    },
+    "worker": {
+      "n": 5,
+      "mean": 5.3146,
+      "median": 5.768,
+      "p95": 11.489,
+      "maximum": 11.489
+    },
+    "crm_only": null
+  }
+}

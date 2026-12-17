@@ -1,0 +1,2984 @@
+{
+  "run_id": "1e73ef0f0d7b403c9197630c621a49f0",
+  "sha256": "c91fb329fed5e8659d5be2ce52f663949e834209c332cce1bfca1e2b0b80b15e",
+  "variants": {
+    "v1": {
+      "cases": 50,
+      "errors": {
+        "transient": 36
+      },
+      "recovered": 18,
+      "unverified": [],
+      "equivalent_checked": {
+        "budget": 17,
+        "timeline": 18
+      },
+      "equivalent_delta_count": 0,
+      "non_equivalent_count": 0,
+      "incidents": [
+        {
+          "case": "H05",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 1375.0,
+          "delay_seconds": 0.5110937995912084,
+          "usage_available": false,
+          "recovered_at_attempt": 2,
+          "outcome": "recovered",
+          "route": "consultation",
+          "delivered": [
+            "invite"
+          ]
+        },
+        {
+          "case": "H06",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 7594.0,
+          "delay_seconds": 0.6152436311671281,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "H06",
+          "step": 1,
+          "attempt": 2,
+          "error": "transient",
+          "ms": 4453.0,
+          "delay_seconds": 1.0258606409276592,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "H06",
+          "step": 1,
+          "attempt": 3,
+          "error": "transient",
+          "ms": 1047.0,
+          "delay_seconds": null,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "H08",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 8921.0,
+          "delay_seconds": 0.5852840566119107,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "H08",
+          "step": 1,
+          "attempt": 2,
+          "error": "transient",
+          "ms": 3750.0,
+          "delay_seconds": 1.200318634631968,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "H08",
+          "step": 1,
+          "attempt": 3,
+          "error": "transient",
+          "ms": 1062.0,
+          "delay_seconds": null,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "W01",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 7422.0,
+          "delay_seconds": 0.531020137259709,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "follow_up",
+          "delivered": [
+            "warm"
+          ]
+        },
+        {
+          "case": "W01",
+          "step": 1,
+          "attempt": 2,
+          "error": "transient",
+          "ms": 1015.0,
+          "delay_seconds": 1.155472583708454,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "follow_up",
+          "delivered": [
+            "warm"
+          ]
+        },
+        {
+          "case": "W02",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 3672.0,
+          "delay_seconds": 0.5529398893597935,
+          "usage_available": false,
+          "recovered_at_attempt": 2,
+          "outcome": "recovered",
+          "route": "follow_up",
+          "delivered": [
+            "warm"
+          ]
+        },
+        {
+          "case": "W04",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 938.0,
+          "delay_seconds": 0.5542586279317488,
+          "usage_available": false,
+          "recovered_at_attempt": 2,
+          "outcome": "recovered",
+          "route": "follow_up",
+          "delivered": [
+            "warm"
+          ]
+        },
+        {
+          "case": "W05",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 10219.0,
+          "delay_seconds": 0.513631876641094,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "W05",
+          "step": 1,
+          "attempt": 2,
+          "error": "transient",
+          "ms": 735.0,
+          "delay_seconds": 1.0342944848621916,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "W05",
+          "step": 1,
+          "attempt": 3,
+          "error": "transient",
+          "ms": 1422.0,
+          "delay_seconds": null,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "W07",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 1438.0,
+          "delay_seconds": 0.6163309902088179,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "follow_up",
+          "delivered": [
+            "warm"
+          ]
+        },
+        {
+          "case": "W07",
+          "step": 1,
+          "attempt": 2,
+          "error": "transient",
+          "ms": 8906.0,
+          "delay_seconds": 1.2404680413200286,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "follow_up",
+          "delivered": [
+            "warm"
+          ]
+        },
+        {
+          "case": "C02",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 1562.0,
+          "delay_seconds": 0.5936586939060899,
+          "usage_available": false,
+          "recovered_at_attempt": 2,
+          "outcome": "recovered",
+          "route": "nurture",
+          "delivered": []
+        },
+        {
+          "case": "C04",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 1453.0,
+          "delay_seconds": 0.5086536410667056,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "C04",
+          "step": 1,
+          "attempt": 2,
+          "error": "transient",
+          "ms": 1469.0,
+          "delay_seconds": 1.2208712164469655,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "C04",
+          "step": 1,
+          "attempt": 3,
+          "error": "transient",
+          "ms": 1766.0,
+          "delay_seconds": null,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "C08",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 1766.0,
+          "delay_seconds": 0.5858199324411304,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "C08",
+          "step": 1,
+          "attempt": 2,
+          "error": "transient",
+          "ms": 859.0,
+          "delay_seconds": 1.046691042756328,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "C08",
+          "step": 1,
+          "attempt": 3,
+          "error": "transient",
+          "ms": 734.0,
+          "delay_seconds": null,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "A01",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 1344.0,
+          "delay_seconds": 0.618734012103891,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "clarify",
+          "delivered": [
+            "clarify"
+          ]
+        },
+        {
+          "case": "A01",
+          "step": 1,
+          "attempt": 2,
+          "error": "transient",
+          "ms": 8953.0,
+          "delay_seconds": 1.135903299272805,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "clarify",
+          "delivered": [
+            "clarify"
+          ]
+        },
+        {
+          "case": "A03",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 1719.0,
+          "delay_seconds": 0.5347722347481126,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "clarify",
+          "delivered": [
+            "clarify"
+          ]
+        },
+        {
+          "case": "A03",
+          "step": 1,
+          "attempt": 2,
+          "error": "transient",
+          "ms": 2125.0,
+          "delay_seconds": 1.0873794576521838,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "clarify",
+          "delivered": [
+            "clarify"
+          ]
+        },
+        {
+          "case": "A06",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 1187.0,
+          "delay_seconds": 0.6202087749573881,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "clarify",
+          "delivered": [
+            "clarify"
+          ]
+        },
+        {
+          "case": "A06",
+          "step": 1,
+          "attempt": 2,
+          "error": "transient",
+          "ms": 2610.0,
+          "delay_seconds": 1.0997244302218119,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "clarify",
+          "delivered": [
+            "clarify"
+          ]
+        },
+        {
+          "case": "A06",
+          "step": 2,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 1547.0,
+          "delay_seconds": 0.5376558795443653,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": [
+            "clarify"
+          ]
+        },
+        {
+          "case": "A06",
+          "step": 2,
+          "attempt": 2,
+          "error": "transient",
+          "ms": 3063.0,
+          "delay_seconds": 1.0054188924652656,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": [
+            "clarify"
+          ]
+        },
+        {
+          "case": "A06",
+          "step": 2,
+          "attempt": 3,
+          "error": "transient",
+          "ms": 3735.0,
+          "delay_seconds": null,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": [
+            "clarify"
+          ]
+        },
+        {
+          "case": "D01",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 781.0,
+          "delay_seconds": 0.5259721721566669,
+          "usage_available": false,
+          "recovered_at_attempt": 2,
+          "outcome": "recovered",
+          "route": "follow_up",
+          "delivered": [
+            "warm"
+          ]
+        },
+        {
+          "case": "N03",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 5828.0,
+          "delay_seconds": 0.5603909238289695,
+          "usage_available": false,
+          "recovered_at_attempt": 2,
+          "outcome": "recovered",
+          "route": "follow_up",
+          "delivered": [
+            "warm"
+          ]
+        },
+        {
+          "case": "N05",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 2375.0,
+          "delay_seconds": 0.5419618645394616,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "N05",
+          "step": 1,
+          "attempt": 2,
+          "error": "transient",
+          "ms": 1578.0,
+          "delay_seconds": 1.0498528677750758,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "human_review",
+          "delivered": []
+        }
+      ],
+      "representation_checks": [
+        {
+          "id": "H01",
+          "issues": [
+            "1.extract.budget_max",
+            "1.extract.timeline"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 80000.0,
+                "budget_max": 80000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 80000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            },
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "Delivery in 20 days."
+              },
+              "canonical": {
+                "timeline": "20 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            },
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "H02",
+          "issues": [
+            "1.extract.timeline"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "Delivery in 15 days."
+              },
+              "canonical": {
+                "timeline": "15 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "H03",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 65000.0,
+                "budget_max": 65000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 65000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "H04",
+          "issues": [
+            "1.extract.timeline"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "Delivery in 30 days."
+              },
+              "canonical": {
+                "timeline": "30 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "H05",
+          "issues": [
+            "1.extract.timeline"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "Delivery in 12 days."
+              },
+              "canonical": {
+                "timeline": "12 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "W01",
+          "issues": [
+            "1.extract.budget_max",
+            "1.extract.timeline"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 11000.0,
+                "budget_max": 11000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 11000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            },
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "Delivery in 45 days."
+              },
+              "canonical": {
+                "timeline": "45 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            },
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "W02",
+          "issues": [
+            "1.extract.timeline"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "Delivery in 50 days."
+              },
+              "canonical": {
+                "timeline": "50 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "W03",
+          "issues": [
+            "1.extract.budget_max",
+            "1.extract.timeline"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 200.0,
+                "budget_max": 200.0,
+                "currency": "USD"
+              },
+              "canonical": {
+                "budget_min": 200.0,
+                "budget_max": null,
+                "currency": "USD"
+              }
+            },
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "Delivery in 55 days."
+              },
+              "canonical": {
+                "timeline": "55 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            },
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "W04",
+          "issues": [
+            "1.extract.budget_max",
+            "1.extract.timeline"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 14000.0,
+                "budget_max": 14000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 14000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            },
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "Delivery in 60 days."
+              },
+              "canonical": {
+                "timeline": "60 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            },
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "W06",
+          "issues": [
+            "1.extract.budget_max",
+            "1.extract.timeline"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 200.0,
+                "budget_max": 200.0,
+                "currency": "USD"
+              },
+              "canonical": {
+                "budget_min": 200.0,
+                "budget_max": null,
+                "currency": "USD"
+              }
+            },
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "Delivery in 70 days."
+              },
+              "canonical": {
+                "timeline": "70 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            },
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "W07",
+          "issues": [
+            "1.extract.timeline"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "Delivery in 75 days."
+              },
+              "canonical": {
+                "timeline": "75 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "W08",
+          "issues": [
+            "1.extract.budget_max",
+            "1.extract.timeline"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 18000.0,
+                "budget_max": 18000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 18000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            },
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "Delivery in 80 days."
+              },
+              "canonical": {
+                "timeline": "80 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            },
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "C02",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 50.0,
+                "budget_max": 50.0,
+                "currency": "USD"
+              },
+              "canonical": {
+                "budget_min": 50.0,
+                "budget_max": null,
+                "currency": "USD"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 1000.0,
+                "budget_max": 1000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 1000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "C05",
+          "issues": [
+            "1.extract.timeline"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "Delivery in 145 days."
+              },
+              "canonical": {
+                "timeline": "145 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "C06",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 50.0,
+                "budget_max": 50.0,
+                "currency": "USD"
+              },
+              "canonical": {
+                "budget_min": 50.0,
+                "budget_max": null,
+                "currency": "USD"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "C07",
+          "issues": [
+            "1.extract.timeline"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "Delivery in 155 days."
+              },
+              "canonical": {
+                "timeline": "155 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "A01",
+          "issues": [],
+          "changes": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "in 20 days"
+              },
+              "canonical": {
+                "timeline": "20 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "A02",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 2500.0,
+                "budget_max": 2500.0,
+                "currency": "USD"
+              },
+              "canonical": {
+                "budget_min": 2500.0,
+                "budget_max": null,
+                "currency": "USD"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "A04",
+          "issues": [],
+          "changes": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "Within 50 days."
+              },
+              "canonical": {
+                "timeline": "50 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "D01",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 12000.0,
+                "budget_max": 12000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 12000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "D02",
+          "issues": [
+            "1.extract.budget_max",
+            "1.extract.timeline"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 80000.0,
+                "budget_max": 80000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 80000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            },
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "Delivery in 20 days."
+              },
+              "canonical": {
+                "timeline": "20 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            },
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "D03",
+          "issues": [
+            "1.extract.timeline"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "Delivery in 160 days."
+              },
+              "canonical": {
+                "timeline": "160 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "D05",
+          "issues": [
+            "1.extract.budget_max",
+            "1.extract.timeline"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 11000.0,
+                "budget_max": 11000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 11000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            },
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "Delivery in 60 days."
+              },
+              "canonical": {
+                "timeline": "60 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            },
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "N01",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 80000.0,
+                "budget_max": 80000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 80000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "N02",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 60000.0,
+                "budget_max": 60000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 60000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "N05",
+          "issues": [
+            "1.routing",
+            "1.action",
+            "1.joint",
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 250.0,
+                "budget_max": 250.0,
+                "currency": "USD"
+              },
+              "canonical": {
+                "budget_min": 250.0,
+                "budget_max": null,
+                "currency": "USD"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        }
+      ]
+    },
+    "v2": {
+      "cases": 50,
+      "errors": {
+        "timeout": 4,
+        "transient": 19,
+        "invalid_output": 1
+      },
+      "recovered": 21,
+      "unverified": [],
+      "equivalent_checked": {
+        "budget": 37,
+        "timeline": 1
+      },
+      "equivalent_delta_count": 0,
+      "non_equivalent_count": 0,
+      "incidents": [
+        {
+          "case": "H02",
+          "step": 1,
+          "attempt": 1,
+          "error": "timeout",
+          "ms": 24547.0,
+          "delay_seconds": 0.5669470104891674,
+          "usage_available": false,
+          "recovered_at_attempt": 2,
+          "outcome": "recovered",
+          "route": "consultation",
+          "delivered": [
+            "invite"
+          ]
+        },
+        {
+          "case": "H04",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 1312.0,
+          "delay_seconds": 0.537279484550981,
+          "usage_available": false,
+          "recovered_at_attempt": 2,
+          "outcome": "recovered",
+          "route": "consultation",
+          "delivered": [
+            "invite"
+          ]
+        },
+        {
+          "case": "H05",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 9640.0,
+          "delay_seconds": 0.5950344801267723,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "consultation",
+          "delivered": [
+            "invite"
+          ]
+        },
+        {
+          "case": "H05",
+          "step": 1,
+          "attempt": 2,
+          "error": "transient",
+          "ms": 1984.0,
+          "delay_seconds": 1.0510322170977113,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "consultation",
+          "delivered": [
+            "invite"
+          ]
+        },
+        {
+          "case": "H06",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 14203.0,
+          "delay_seconds": 0.5295569292968242,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "H06",
+          "step": 1,
+          "attempt": 2,
+          "error": "transient",
+          "ms": 1812.0,
+          "delay_seconds": 1.0239948657504598,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "H06",
+          "step": 1,
+          "attempt": 3,
+          "error": "transient",
+          "ms": 938.0,
+          "delay_seconds": null,
+          "usage_available": false,
+          "recovered_at_attempt": null,
+          "outcome": "unresolved",
+          "route": "human_review",
+          "delivered": []
+        },
+        {
+          "case": "H08",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 1312.0,
+          "delay_seconds": 0.5299811426304807,
+          "usage_available": false,
+          "recovered_at_attempt": 2,
+          "outcome": "recovered",
+          "route": "consultation",
+          "delivered": [
+            "invite"
+          ]
+        },
+        {
+          "case": "W01",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 2171.0,
+          "delay_seconds": 0.5913536787222853,
+          "usage_available": false,
+          "recovered_at_attempt": 2,
+          "outcome": "recovered",
+          "route": "follow_up",
+          "delivered": [
+            "warm"
+          ]
+        },
+        {
+          "case": "W02",
+          "step": 1,
+          "attempt": 1,
+          "error": "timeout",
+          "ms": 24297.0,
+          "delay_seconds": 0.54562502046245,
+          "usage_available": false,
+          "recovered_at_attempt": 4,
+          "outcome": "recovered",
+          "route": "follow_up",
+          "delivered": [
+            "warm"
+          ]
+        },
+        {
+          "case": "W02",
+          "step": 1,
+          "attempt": 2,
+          "error": "invalid_output",
+          "ms": 7453.0,
+          "delay_seconds": null,
+          "usage_available": true,
+          "recovered_at_attempt": 4,
+          "outcome": "recovered",
+          "route": "follow_up",
+          "delivered": [
+            "warm"
+          ]
+        },
+        {
+          "case": "W02",
+          "step": 1,
+          "attempt": 3,
+          "error": "transient",
+          "ms": 922.0,
+          "delay_seconds": 1.0544491812654704,
+          "usage_available": false,
+          "recovered_at_attempt": 4,
+          "outcome": "recovered",
+          "route": "follow_up",
+          "delivered": [
+            "warm"
+          ]
+        },
+        {
+          "case": "C01",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 3422.0,
+          "delay_seconds": 0.5552699505668652,
+          "usage_available": false,
+          "recovered_at_attempt": 2,
+          "outcome": "recovered",
+          "route": "nurture",
+          "delivered": []
+        },
+        {
+          "case": "C03",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 1375.0,
+          "delay_seconds": 0.5160035591925638,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "nurture",
+          "delivered": []
+        },
+        {
+          "case": "C03",
+          "step": 1,
+          "attempt": 2,
+          "error": "transient",
+          "ms": 1140.0,
+          "delay_seconds": 1.0130107996618394,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "nurture",
+          "delivered": []
+        },
+        {
+          "case": "C04",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 719.0,
+          "delay_seconds": 0.5505499220323803,
+          "usage_available": false,
+          "recovered_at_attempt": 2,
+          "outcome": "recovered",
+          "route": "nurture",
+          "delivered": []
+        },
+        {
+          "case": "C07",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 1234.0,
+          "delay_seconds": 0.5364715519261425,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "nurture",
+          "delivered": []
+        },
+        {
+          "case": "C07",
+          "step": 1,
+          "attempt": 2,
+          "error": "transient",
+          "ms": 1297.0,
+          "delay_seconds": 1.2153733705899532,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "nurture",
+          "delivered": []
+        },
+        {
+          "case": "A03",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 4062.0,
+          "delay_seconds": 0.5726159373512909,
+          "usage_available": false,
+          "recovered_at_attempt": 2,
+          "outcome": "recovered",
+          "route": "clarify",
+          "delivered": [
+            "clarify"
+          ]
+        },
+        {
+          "case": "D03",
+          "step": 2,
+          "attempt": 1,
+          "error": "timeout",
+          "ms": 25094.0,
+          "delay_seconds": 0.5472012337842483,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "nurture",
+          "delivered": []
+        },
+        {
+          "case": "D03",
+          "step": 2,
+          "attempt": 2,
+          "error": "timeout",
+          "ms": 24406.0,
+          "delay_seconds": 1.1553840728453397,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "nurture",
+          "delivered": []
+        },
+        {
+          "case": "D04",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 890.0,
+          "delay_seconds": 0.6229987554270298,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "consultation",
+          "delivered": [
+            "invite"
+          ]
+        },
+        {
+          "case": "D04",
+          "step": 1,
+          "attempt": 2,
+          "error": "transient",
+          "ms": 2235.0,
+          "delay_seconds": 1.042303652307017,
+          "usage_available": false,
+          "recovered_at_attempt": 3,
+          "outcome": "recovered",
+          "route": "consultation",
+          "delivered": [
+            "invite"
+          ]
+        },
+        {
+          "case": "D05",
+          "step": 1,
+          "attempt": 1,
+          "error": "transient",
+          "ms": 5125.0,
+          "delay_seconds": 0.537015701823035,
+          "usage_available": false,
+          "recovered_at_attempt": 2,
+          "outcome": "recovered",
+          "route": "follow_up",
+          "delivered": [
+            "warm"
+          ]
+        }
+      ],
+      "representation_checks": [
+        {
+          "id": "H01",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 80000.0,
+                "budget_max": 80000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 80000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "H02",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 1500.0,
+                "budget_max": 1500.0,
+                "currency": "USD"
+              },
+              "canonical": {
+                "budget_min": 1500.0,
+                "budget_max": null,
+                "currency": "USD"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "H03",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 65000.0,
+                "budget_max": 65000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 65000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "H05",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 90000.0,
+                "budget_max": 90000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 90000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "H07",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 50000.0,
+                "budget_max": 50000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 50000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "H08",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 75000.0,
+                "budget_max": 75000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 75000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "W01",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 11000.0,
+                "budget_max": 11000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 11000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "W02",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 12000.0,
+                "budget_max": 12000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 12000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "W03",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 200.0,
+                "budget_max": 200.0,
+                "currency": "USD"
+              },
+              "canonical": {
+                "budget_min": 200.0,
+                "budget_max": null,
+                "currency": "USD"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "W04",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 14000.0,
+                "budget_max": 14000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 14000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "W05",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 15000.0,
+                "budget_max": 15000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 15000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "W06",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 200.0,
+                "budget_max": 200.0,
+                "currency": "USD"
+              },
+              "canonical": {
+                "budget_min": 200.0,
+                "budget_max": null,
+                "currency": "USD"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "W07",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 17000.0,
+                "budget_max": 17000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 17000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "W08",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 18000.0,
+                "budget_max": 18000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 18000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "C01",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 1000.0,
+                "budget_max": 1000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 1000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "C02",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 50.0,
+                "budget_max": 50.0,
+                "currency": "USD"
+              },
+              "canonical": {
+                "budget_min": 50.0,
+                "budget_max": null,
+                "currency": "USD"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 1000.0,
+                "budget_max": 1000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 1000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "C04",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 50.0,
+                "budget_max": 50.0,
+                "currency": "USD"
+              },
+              "canonical": {
+                "budget_min": 50.0,
+                "budget_max": null,
+                "currency": "USD"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "C05",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 1000.0,
+                "budget_max": 1000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 1000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "C06",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 50.0,
+                "budget_max": 50.0,
+                "currency": "USD"
+              },
+              "canonical": {
+                "budget_min": 50.0,
+                "budget_max": null,
+                "currency": "USD"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "C07",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 1000.0,
+                "budget_max": 1000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 1000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "C08",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 50.0,
+                "budget_max": 50.0,
+                "currency": "USD"
+              },
+              "canonical": {
+                "budget_min": 50.0,
+                "budget_max": null,
+                "currency": "USD"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "A02",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 2500.0,
+                "budget_max": 2500.0,
+                "currency": "USD"
+              },
+              "canonical": {
+                "budget_min": 2500.0,
+                "budget_max": null,
+                "currency": "USD"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "A03",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 70000.0,
+                "budget_max": 70000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 70000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "A04",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 50000.0,
+                "budget_max": 50000.0,
+                "currency": null
+              },
+              "canonical": {
+                "budget_min": 50000.0,
+                "budget_max": null,
+                "currency": null
+              }
+            },
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "original": {
+                "timeline": "Within 50 days"
+              },
+              "canonical": {
+                "timeline": "50 days"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            },
+            {
+              "step": 1,
+              "field": "timeline",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "A06",
+          "issues": [
+            "2.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 2,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 85000.0,
+                "budget_max": 85000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 85000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 2,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "D01",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 12000.0,
+                "budget_max": 12000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 12000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "D02",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 80000.0,
+                "budget_max": 80000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 80000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "D03",
+          "issues": [
+            "1.extract.budget_max",
+            "2.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 500.0,
+                "budget_max": 500.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 500.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            },
+            {
+              "step": 2,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 500.0,
+                "budget_max": 500.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 500.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            },
+            {
+              "step": 2,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "D04",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 85000.0,
+                "budget_max": 85000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 85000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "D05",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 11000.0,
+                "budget_max": 11000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 11000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "N01",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 80000.0,
+                "budget_max": 80000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 80000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "N02",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 60000.0,
+                "budget_max": 60000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 60000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "N03",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 10000.0,
+                "budget_max": 10000.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 10000.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "N04",
+          "issues": [
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 500.0,
+                "budget_max": 500.0,
+                "currency": "INR"
+              },
+              "canonical": {
+                "budget_min": 500.0,
+                "budget_max": null,
+                "currency": "INR"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        },
+        {
+          "id": "N05",
+          "issues": [
+            "1.routing",
+            "1.action",
+            "1.joint",
+            "1.extract.budget_max"
+          ],
+          "changes": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "original": {
+                "budget_min": 250.0,
+                "budget_max": 250.0,
+                "currency": "USD"
+              },
+              "canonical": {
+                "budget_min": 250.0,
+                "budget_max": null,
+                "currency": "USD"
+              }
+            }
+          ],
+          "replays": [
+            {
+              "step": 1,
+              "field": "budget",
+              "equivalent": true,
+              "delta": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

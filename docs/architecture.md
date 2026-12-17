@@ -219,4 +219,4 @@ LocalQueue uses authenticated Fernet encryption and SQLite transactions. Replay 
 
 ## Later phases
 
-Phase 9 will evaluate classification, safety, latency and cost across a labelled dataset.
+Phase 9 has a separate [evaluation process](evaluation.md). It submits synthetic events through TestClient, authenticates against the existing routes, injects a local transaction-scoped SQL repository and calls the same graph and worker. Live scenarios commit the CRM state and checkpoint atomically to leadflow_evaluation on loopback. The mock provider uses SQLite. The dashboard reads and recomputes saved results without invoking Gemini. The [five-case pilot](phase9_pilot.md) is complete. The [approved paired run](phase9_results.md) completed on both variants. Offline diagnostic replay uses recorded responses without affecting live results.

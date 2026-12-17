@@ -1,6 +1,19 @@
 # Prewise requirements traceability
 
-P1–P8 are implemented. P2 and P3 passed hosted transactional checks with verified rollback. The table below this summary describes the full assignment. Later phases are planned. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
+P1–P9 are implemented. P2 and P3 passed hosted transactional checks with verified rollback. The table below this summary describes the full assignment. Later phases are planned. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
+
+## Phase 9 evaluation coverage
+
+The [full results](phase9_results.md) include the approved 100 case executions, provider incident records, offline diagnostic replays in evaluation/diagnostics.py, the interactive report in evaluation/review.py and independent reconciliation in evaluation/verify.py. See tests/test_evaluation_diagnostics.py for replay and disclosure checks.
+
+| Brief | Implementation | Evidence and status |
+| --- | --- | --- |
+| 1–4 · Dataset, truth, isolation | evaluation/dataset.py, fixtures/synthetic, local.sql, engine.py | Frozen v1.0, 50 scenarios, separate local PostgreSQL database. test_dataset and test_isolation |
+| 5–6, 14 · Runner and fairness | evaluation/run.py, engine.py and unchanged prompts | Prompt hashes, alternating order, scoped worker, transaction checkpoints, mock resumption and five live cases each. Full run complete |
+| 7–11 · Quality and safety | evaluation/metrics.py | test_denominators, test_normalization, test_real_pipeline_with_fixture_provider and Phase 7 failure tests. All five duplicate cases verified live per prompt |
+| 12–13 · Latency and costs | evaluation/metrics.py and run.py | test_measurements, usage availability and dated official rates |
+| 15–18 · Artifacts and comparison | evaluation/report.py, rebuild.py, dashboard/views/benchmarks.py | test_benchmark_dashboard and [pilot analysis](phase9_pilot.md). V2 recommended with reliability caveat |
+| 19–22 · Verification and reporting | tests/test_evaluation.py, [protocol](evaluation.md) | Regression checks and pilot complete. Full live benchmark and final review complete |
 
 ## Phase 8 dashboard coverage
 
@@ -134,11 +147,11 @@ P2 stores supplied scores and reserves actions. P3 adds basic English phrase che
 | No invented facts, prices, commitments or availability | P4, P6 | app/templates.py, app/booking.py | test_actions.py checks deterministic copy and injection handling |
 | Minimize personal data, mask logs and use synthetic data only | P1–10 | app/schemas.py, app/security.py, app/crm.py | test_security.py scans logs and error paths for fixture identifiers, manual fixture review |
 | Immediate human routing for complaints, legal threats, abuse and human requests | P3, P5–7 | app/capture.py, app/workflow.py | test_workflow.py exercises all four triggers before model calls, including simultaneous opt-out |
-| At least 30 labelled synthetic cases with 5 Hot, 5 Warm, 5 Cold, 5 ambiguous, 3 duplicate/replay, 4 adversarial/sensitive and 3 noisy minimum | P9 | evaluation/fixtures/synthetic/leads.json | test_dataset.py checks labels, minima and linked event sequences |
-| Repeatable end-to-end evaluation with JSON and readable report | P9 | evaluation/run.py, evaluation/results.json, docs/evaluation.md | test_evaluation.py verifies isolation, case IDs and reproducible aggregation |
-| Overall accuracy, three-class confusion matrix, precision and recall per class, Hot recall protection | P9 | evaluation/metrics.py, docs/evaluation.md | test_metrics.py uses a hand-calculated matrix and reviews Hot false negatives |
-| Extraction accuracy, routing correctness, duplicate handling, latency and cost per lead | P9 | evaluation/metrics.py, evaluation/run.py | test_metrics.py checks field denominators, replay counts, timing and usage-based cost |
-| Compare two prompts or models on identical data, justify selection, analyze failures and changes | P4, P9 | prompts/v1.txt, prompts/v2.txt, planned docs/evaluation.md | test_evaluation.py checks identical case sets and variant IDs, manual comparison table and error review |
+| At least 30 labelled synthetic cases with 5 Hot, 5 Warm, 5 Cold, 5 ambiguous, 3 duplicate/replay, 4 adversarial/sensitive and 3 noisy minimum | P9 | evaluation/fixtures/synthetic/leads.json | tests/test_evaluation.py checks labels, minima and linked event sequences |
+| Repeatable end-to-end evaluation with JSON and readable report | P9 | evaluation/run.py, evaluation/runs/<id>/summary.json, docs/evaluation.md | test_evaluation.py verifies isolation, case IDs and reproducible aggregation |
+| Overall accuracy, three-class confusion matrix, precision and recall per class, Hot recall protection | P9 | evaluation/metrics.py, docs/evaluation.md | tests/test_evaluation.py uses a hand-calculated matrix and reviews Hot false negatives |
+| Extraction accuracy, routing correctness, duplicate handling, latency and cost per lead | P9 | evaluation/metrics.py, evaluation/run.py | tests/test_evaluation.py checks field denominators, replay counts, timing and usage-based cost |
+| Compare two prompts or models on identical data, justify selection, analyze failures and changes | P4, P9 | prompts/v1.txt, prompts/v2.txt, docs/evaluation.md | test_evaluation.py checks identical case sets and variant IDs, manual comparison table and error review |
 | README with setup, architecture, stack justification and defended assumptions | P1 existing, P10 | README.md | Repeat installation from clean checkout and compare defaults to code |
 | Workflow diagram with agents, sources, CRM, scoring, actions, handover and failures | P1 design, P10 | docs/architecture.md | Render Mermaid and walk each branch against integration tests |
 | Versioned prompt pack, schemas and design notes | P4, P9 | prompts/v1.txt, prompts/v2.txt, prompts/README.md | test_qualification.py validates the shared schema and prompt versions |

@@ -1,0 +1,88 @@
+{
+  "id": "H06",
+  "variant": "v2",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": null,
+      "score": null,
+      "confidence": null,
+      "dimensions": {},
+      "route": "human_review",
+      "reason": "Qualification failed",
+      "flags": [],
+      "review": true,
+      "takeover": true,
+      "opt_out": false,
+      "parked": false,
+      "clarify": false,
+      "delivered": [],
+      "pending": [],
+      "action_count": 0,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": null,
+      "attempts": [
+        {
+          "error": "transient",
+          "usage": null,
+          "repair": false,
+          "trace_id": "9a286edb-7a78-4945-a205-57733fe97eb4",
+          "timestamp": "2026-12-17T15:04:18.725202+00:00",
+          "latency_ms": 14203.0,
+          "validation": "unavailable",
+          "retry_count": 0,
+          "usage_available": false,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": 0.5295569292968242
+        },
+        {
+          "error": "transient",
+          "usage": null,
+          "repair": false,
+          "trace_id": "9a286edb-7a78-4945-a205-57733fe97eb4",
+          "timestamp": "2026-12-17T15:04:33.454659+00:00",
+          "latency_ms": 1812.0,
+          "validation": "unavailable",
+          "retry_count": 1,
+          "usage_available": false,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": 1.0239948657504598
+        },
+        {
+          "error": "transient",
+          "usage": null,
+          "repair": false,
+          "trace_id": "9a286edb-7a78-4945-a205-57733fe97eb4",
+          "timestamp": "2026-12-17T15:04:36.297806+00:00",
+          "latency_ms": 938.0,
+          "validation": "unavailable",
+          "retry_count": 2,
+          "usage_available": false,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": false,
+        "routing": true,
+        "worker": true,
+        "processed": 0,
+        "booking_turn": false
+      },
+      "ingress_ms": 18564.082,
+      "worker_ms": 1.46,
+      "clock_offset_seconds": 2
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>LeadFlow AI · Gemini evaluation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172e42;background:#f3f6f9;font:16px/1.55 system-ui,sans-serif}
+main,header{padding:32px max(4%,calc(50% - 520px))}header{background:#10283e;color:white;border-top:6px solid #22c7a0}
+header div,footer{font-size:12px;letter-spacing:1.2px;color:#86e0c8}h1{font:600 clamp(28px,5vw,47px)/1.12 system-ui;letter-spacing:-1.5px;margin:24px 0}
+p{max-width:78ch;color:#476174}header p{color:#dceaf1;margin:5px 0}section{margin:24px 0 42px;background:#fff;padding:clamp(14px,4vw,36px);border:1px solid #dfe6ed;border-radius:16px}
+h2{font-size:24px;margin:0;color:#0b7163;letter-spacing:-.4px}h3{margin-top:24px;font-size:16px}
+nav,.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}a{color:#174967;padding:4px 10px;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:#086658}.scroll{overflow:auto;margin:18px 0}table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:10px 12px;border-bottom:1px solid #e4ecf2;white-space:nowrap}
+th{font-weight:600;background:#eef3f8}td:first-child{font-weight:500}tr:hover{background:#f0faf7}
+#summary tbody tr:nth-child(-n+3){background:#e6f6f1}#class td:nth-child(5){background:#fff5ea}#class tbody tr:first-child td:nth-child(2),#class tbody tr:nth-child(2) td:nth-child(3),#class tbody tr:nth-child(3) td:nth-child(4){background:#d6f5ec;font-weight:bold}
+select,input{font:inherit;font-size:14px;border:1px solid #b9c9d4;border-radius:7px;padding:9px;background:white;color:inherit}
+.filters{margin:20px 0}output{font-size:14px;color:#326058}details{border-top:1px solid #dce5eb;padding:13px 2px}
+summary{cursor:pointer;font-size:14px}summary b{color:#156054}summary span{float:right;font-weight:600;color:#117560}details[data-group~=mismatch] span{color:#985705}details[data-group~=critical] span{color:#b12442}
+blockquote{margin:10px 0;border-left:3px solid #198f83;padding:10px 15px;background:#eff8f8}footer{color:#526479;overflow-wrap:anywhere;letter-spacing:0}
+@media print{body{background:white}section{border:none;padding:0}nav,.filters{display:none}tr,details{break-inside:avoid}td,th{white-space:normal;padding:5px;font-size:11px}header,header p,header div{background:white;color:#123}main{padding:0}}
+</style>
+</head>
+<body>
+<!--CONTENT-->
+<script>
+const byId=id=>document.getElementById(id);
+function filter(){
+ const filters=['type','prompt'].map(id=>byId(id).value).filter(Boolean);
+ const word=byId('search').value.toLowerCase().trim();
+ let n=0;
+ for(const d of document.querySelectorAll('details.case')){
+  d.hidden=!filters.every(term=>d.dataset.group.split(' ').includes(term))||!d.textContent.toLowerCase().includes(word);
+  if(!d.hidden)n++;
+ }
+ byId('count').textContent=n+' observations';
+}
+document.querySelector('.filters').addEventListener('input',filter);
+filter();
+</script>
+</body></html>

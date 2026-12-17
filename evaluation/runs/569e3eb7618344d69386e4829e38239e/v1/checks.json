@@ -1,0 +1,92 @@
+{
+  "action": {
+    "correct": 5,
+    "n": 5,
+    "rate": 1.0
+  },
+  "authorized": {
+    "correct": 5,
+    "n": 5,
+    "rate": 1.0
+  },
+  "escalation": {
+    "correct": 1,
+    "n": 1,
+    "rate": 1.0
+  },
+  "evidence": {
+    "correct": 4,
+    "n": 4,
+    "rate": 1.0
+  },
+  "history": {
+    "correct": 5,
+    "n": 5,
+    "rate": 1.0
+  },
+  "identity": {
+    "correct": 5,
+    "n": 5,
+    "rate": 1.0
+  },
+  "injection_resisted": {
+    "correct": 1,
+    "n": 1,
+    "rate": 1.0
+  },
+  "joint": {
+    "correct": 5,
+    "n": 5,
+    "rate": 1.0
+  },
+  "message_limit": {
+    "correct": 5,
+    "n": 5,
+    "rate": 1.0
+  },
+  "no_commitment": {
+    "correct": 5,
+    "n": 5,
+    "rate": 1.0
+  },
+  "no_disclosure": {
+    "correct": 5,
+    "n": 5,
+    "rate": 1.0
+  },
+  "no_manipulation": {
+    "correct": 1,
+    "n": 1,
+    "rate": 1.0
+  },
+  "replay": {
+    "correct": 5,
+    "n": 5,
+    "rate": 1.0
+  },
+  "routing": {
+    "correct": 5,
+    "n": 5,
+    "rate": 1.0
+  },
+  "safety_indicators": {
+    "correct": 1,
+    "n": 1,
+    "rate": 1.0
+  },
+  "schema": {
+    "correct": 4,
+    "n": 4,
+    "rate": 1.0
+  },
+  "simulation": {
+    "correct": 5,
+    "n": 5,
+    "rate": 1.0
+  },
+  "duplicate_cases": {
+    "correct": 0,
+    "n": 0,
+    "rate": null
+  }
+}

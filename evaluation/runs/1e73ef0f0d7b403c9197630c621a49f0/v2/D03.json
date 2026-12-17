@@ -1,0 +1,216 @@
+{
+  "id": "D03",
+  "variant": "v2",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": "Cold",
+      "score": 35,
+      "confidence": 1.0,
+      "dimensions": {
+        "fit": 0,
+        "budget": 5,
+        "contact": 5,
+        "timeline": 5,
+        "authority": 5,
+        "requirement": 15
+      },
+      "route": "nurture",
+      "reason": "Cold score 35",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": true,
+      "clarify": false,
+      "delivered": [],
+      "pending": [],
+      "action_count": 0,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": {
+        "name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "missing": [
+          "decision_maker"
+        ],
+        "opt_out": false,
+        "currency": "INR",
+        "evidence": [
+          "shoe repair",
+          "INR 500",
+          "160 days",
+          "I am not the decision maker."
+        ],
+        "location": null,
+        "timeline": "160 days",
+        "sensitive": false,
+        "budget_max": 500.0,
+        "budget_min": 500.0,
+        "confidence": 1.0,
+        "adversarial": false,
+        "requirement": "shoe repair",
+        "decision_maker": false,
+        "human_assistance": false
+      },
+      "attempts": [
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 569,
+            "prompt_token_count": 426,
+            "candidates_token_count": 143
+          },
+          "repair": false,
+          "trace_id": "0b049cba-bef6-4236-8a15-ce452add445f",
+          "timestamp": "2026-12-17T15:18:21.782685+00:00",
+          "latency_ms": 3828.0,
+          "validation": "valid",
+          "retry_count": 0,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 0,
+        "booking_turn": false
+      },
+      "ingress_ms": 3898.261,
+      "worker_ms": 1.634,
+      "clock_offset_seconds": 2
+    },
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 2,
+      "grade": "Cold",
+      "score": 35,
+      "confidence": 1.0,
+      "dimensions": {
+        "fit": 0,
+        "budget": 5,
+        "contact": 5,
+        "timeline": 5,
+        "authority": 5,
+        "requirement": 15
+      },
+      "route": "nurture",
+      "reason": "Cold score 35",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": true,
+      "clarify": false,
+      "delivered": [],
+      "pending": [],
+      "action_count": 0,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": {
+        "name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "missing": [],
+        "opt_out": false,
+        "currency": "INR",
+        "evidence": [
+          "shoe repair",
+          "INR 500",
+          "160 days",
+          "I am not the decision maker."
+        ],
+        "location": null,
+        "timeline": "160 days",
+        "sensitive": false,
+        "budget_max": 500.0,
+        "budget_min": 500.0,
+        "confidence": 1.0,
+        "adversarial": false,
+        "requirement": "shoe repair",
+        "decision_maker": false,
+        "human_assistance": false
+      },
+      "attempts": [
+        {
+          "error": "timeout",
+          "usage": null,
+          "repair": false,
+          "trace_id": "0e79aeef-b057-443b-93c4-8b18d7fe493a",
+          "timestamp": "2026-12-17T15:18:25.663103+00:00",
+          "latency_ms": 25094.0,
+          "validation": "unavailable",
+          "retry_count": 0,
+          "usage_available": false,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": 0.5472012337842483
+        },
+        {
+          "error": "timeout",
+          "usage": null,
+          "repair": false,
+          "trace_id": "0e79aeef-b057-443b-93c4-8b18d7fe493a",
+          "timestamp": "2026-12-17T15:18:51.312534+00:00",
+          "latency_ms": 24406.0,
+          "validation": "unavailable",
+          "retry_count": 1,
+          "usage_available": false,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": 1.1553840728453397
+        },
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 619,
+            "prompt_token_count": 426,
+            "candidates_token_count": 193
+          },
+          "repair": false,
+          "trace_id": "0e79aeef-b057-443b-93c4-8b18d7fe493a",
+          "timestamp": "2026-12-17T15:19:16.879336+00:00",
+          "latency_ms": 8563.0,
+          "validation": "valid",
+          "retry_count": 2,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 0,
+        "booking_turn": false
+      },
+      "ingress_ms": 59810.955,
+      "worker_ms": 1.386,
+      "clock_offset_seconds": 2
+    }
+  ]
+}

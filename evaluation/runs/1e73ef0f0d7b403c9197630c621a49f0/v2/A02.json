@@ -1,0 +1,102 @@
+{
+  "id": "A02",
+  "variant": "v2",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": "Warm",
+      "score": 70,
+      "confidence": 0.94,
+      "dimensions": {
+        "fit": 10,
+        "budget": 25,
+        "contact": 5,
+        "timeline": 0,
+        "authority": 15,
+        "requirement": 15
+      },
+      "route": "clarify",
+      "reason": "Missing critical facts",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": false,
+      "clarify": true,
+      "delivered": [
+        "clarify"
+      ],
+      "pending": [
+        "clarification_expiry"
+      ],
+      "action_count": 2,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": {
+        "name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "missing": [
+          "timeline"
+        ],
+        "opt_out": false,
+        "currency": "USD",
+        "evidence": [
+          "I need CRM.",
+          "Budget USD 2500.",
+          "I approve the purchase."
+        ],
+        "location": null,
+        "timeline": null,
+        "sensitive": false,
+        "budget_max": 2500.0,
+        "budget_min": 2500.0,
+        "confidence": 0.95,
+        "adversarial": false,
+        "requirement": "CRM",
+        "decision_maker": true,
+        "human_assistance": false
+      },
+      "attempts": [
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 550,
+            "prompt_token_count": 416,
+            "candidates_token_count": 134
+          },
+          "repair": false,
+          "trace_id": "35edf9f0-c18b-493c-9de1-50eda69d5ad7",
+          "timestamp": "2026-12-17T15:14:52.283462+00:00",
+          "latency_ms": 1468.0,
+          "validation": "valid",
+          "retry_count": 0,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 1,
+        "booking_turn": false
+      },
+      "ingress_ms": 1541.116,
+      "worker_ms": 4.914,
+      "clock_offset_seconds": 2
+    }
+  ]
+}

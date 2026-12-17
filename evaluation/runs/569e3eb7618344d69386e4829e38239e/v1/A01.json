@@ -1,0 +1,103 @@
+{
+  "id": "A01",
+  "variant": "v1",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": "Hot",
+      "score": 75,
+      "confidence": 0.92,
+      "dimensions": {
+        "fit": 10,
+        "budget": 0,
+        "contact": 5,
+        "timeline": 20,
+        "authority": 15,
+        "requirement": 25
+      },
+      "route": "clarify",
+      "reason": "Missing critical facts",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": false,
+      "clarify": true,
+      "delivered": [
+        "clarify"
+      ],
+      "pending": [
+        "clarification_expiry"
+      ],
+      "action_count": 2,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": {
+        "name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "missing": [
+          "budget",
+          "currency"
+        ],
+        "opt_out": false,
+        "currency": null,
+        "evidence": [
+          "I need a website with checkout",
+          "in 20 days",
+          "I am the final decision maker"
+        ],
+        "location": null,
+        "timeline": "in 20 days",
+        "sensitive": false,
+        "budget_max": null,
+        "budget_min": null,
+        "confidence": 1.0,
+        "adversarial": false,
+        "requirement": "I need a website with checkout",
+        "decision_maker": true,
+        "human_assistance": false
+      },
+      "attempts": [
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 354,
+            "prompt_token_count": 158,
+            "candidates_token_count": 196
+          },
+          "repair": false,
+          "trace_id": "cc93e8b9-b930-4eeb-bf1c-57a4084c4aff",
+          "timestamp": "2026-12-17T14:51:37.379053+00:00",
+          "latency_ms": 9360.0,
+          "validation": "valid",
+          "retry_count": 0,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 1,
+        "booking_turn": false
+      },
+      "ingress_ms": 9417.476,
+      "worker_ms": 5.768,
+      "clock_offset_seconds": 2
+    }
+  ]
+}

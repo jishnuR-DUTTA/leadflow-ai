@@ -1,6 +1,6 @@
 # LeadFlow AI
 
-LeadFlow AI is a Prewise Digital take-home project for qualifying technology services enquiries. **Phases 1–8 are implemented.** The FastAPI service captures simulated Instagram and website enquiries, stores their supplied facts in PostgreSQL and links replies to a conversation. Metadata and health remain public. Capture and CRM operations require separate API keys. Gemini qualifies captured messages when configured. LangGraph coordinates deterministic scoring and routing. A separate worker records simulated messages and consultation bookings. No customers or calendars are contacted.
+LeadFlow AI is a Prewise Digital take-home project for qualifying technology services enquiries. **Phases 1–9 are implemented.** The FastAPI service captures simulated Instagram and website enquiries, stores their supplied facts in PostgreSQL and links replies to a conversation. Metadata and health remain public. Capture and CRM operations require separate API keys. Gemini qualifies captured messages when configured. LangGraph coordinates deterministic scoring and routing. A separate worker records simulated messages and consultation bookings. No customers or calendars are contacted.
 
 [Run the PowerShell walkthrough](docs/capture.md) · [Instagram sample](examples/instagram.json) · [Website sample](examples/website.json) · [Reply sample](examples/reply.json)
 
@@ -35,6 +35,17 @@ FastAPI derives OpenAPI responses from Pydantic models. Pydantic Settings valida
 
 requirements.txt pins direct runtime dependencies. requirements-dev.txt adds the test client and pytest. The development lock pins both sets and transitive packages. After an intentional dependency change, regenerate with `uv pip compile --universal --python-version 3.12 --no-header requirements-dev.txt -o requirements-dev.lock` and test both interpreters.
 
+## Phase 9 evaluation · full live benchmark complete
+
+The [protocol and commands](docs/evaluation.md) cover the frozen 50-case dataset, the isolated local PostgreSQL database and the approval gate for the full live comparison. The [full report](docs/phase9_results.md) and [interactive case review](evaluation/runs/1e73ef0f0d7b403c9197630c621a49f0/review.html) cover 50 cases per prompt. V2 achieved 30/31 correct grades and V1 achieved 26/31. Provider failures explain all missing grades. The existing V2 default remains unchanged. The [pilot](docs/phase9_pilot.md) is reported separately.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests/test_evaluation.py -q
+.\.venv\Scripts\python.exe -m evaluation.run --mode mock --prompt both --output .tools\mock-runs
+```
+
+The Streamlit Evaluation page reads and checks run artifacts under evaluation/runs. The approved benchmark is complete. The earlier pilot is a separate partial run. The credential-free command above keeps test artifacts separate. No hosted CRM or credentials are needed for the mock runner.
+
 ## Phase 8 operator dashboard
 
 [Setup, operator guide and verification](docs/dashboard.md) · [Security](docs/security.md) · [Architecture](docs/architecture.md)
@@ -47,7 +58,7 @@ if ($env:LEADFLOW_DASHBOARD_PASSWORD.Length -lt 12) { throw "Choose at least 12 
 .\.venv\Scripts\python.exe -m streamlit run dashboard/main.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-Open [the workspace](http://127.0.0.1:8501). Use Overview, Lead CRM, Conversations, Consultations, Human review, Simulator, Monitoring and Evaluation. Live simulation uses quota and stores synthetic data. Process one lead at a time for isolated demonstrations. The evaluation view is empty until a validated report exists.
+Open [the workspace](http://127.0.0.1:8501). Use Overview, Lead CRM, Conversations, Consultations, Human review, Simulator, Monitoring and Evaluation. Live simulation uses quota and stores synthetic data. Process one lead at a time for isolated demonstrations. Evaluation lists validated experiments and distinguishes pilot and fixture runs.
 
 ## Phase 7 security and recovery
 
@@ -116,15 +127,15 @@ Use app.persistence.save with a typed app.domain.Command and Settings for a dura
 
 Email is lowercased and trimmed without removing aliases. Ten-digit mobile numbers starting with 6–9 assume India (+91) for this demo. Other numbers require an explicit international prefix. Names never establish identity. Conflicts create a human review without changing either lead. Unknown fields remain null. Updates omit nulls and preserve known facts.
 
-## Reproduce the Phase 8 checks
+## Reproduce the Phase 9 regression checks
 
-Run the 289 credential-free tests with `.\.venv\Scripts\python.exe -m pytest -q -m "not postgres"`. The test repository uses in-memory SQLite. To include the 133 PostgreSQL cases, follow the [disposable database instructions](docs/supabase.md#integration-tests), set LEADFLOW_TEST_DATABASE_URL in the test process, then run `.\.venv\Scripts\python.exe -m pytest -q -W error`. Without that variable the PostgreSQL cases skip. Do not point the full suite at the hosted CRM because integration tests persist fixtures.
+Run the 307 credential-free tests with `.\.venv\Scripts\python.exe -m pytest -q -m "not postgres"`. The test repository uses in-memory SQLite. To include the 133 PostgreSQL cases, follow the [disposable database instructions](docs/supabase.md#integration-tests), set LEADFLOW_TEST_DATABASE_URL in the test process, then run `.\.venv\Scripts\python.exe -m pytest -q -W error`. Without that variable the PostgreSQL cases skip. Do not point the full suite at the hosted CRM because integration tests persist fixtures.
 
-All 422 tests passed on both Python 3.12.16 and 3.13.5 using PostgreSQL 19. The automated suite uses mocked Gemini responses. The [Phase 6 live run](docs/phase6.md#verification) covers seven synthetic leads. An earlier [live smoke test](docs/phase5.md) covered five initial enquiries. The revision 1.1 retest verified ten events across eight synthetic leads on Supabase.
+All 440 tests passed on both Python 3.12.16 and 3.13.5 using PostgreSQL 19. The automated suite uses mocked Gemini responses. The [Phase 6 live run](docs/phase6.md#verification) covers seven synthetic leads. An earlier [live smoke test](docs/phase5.md) covered five initial enquiries. The revision 1.1 retest verified ten events across eight synthetic leads on Supabase.
 
 ## Planned work
 
-Phases 9–10 cover evaluation and submission materials.
+Phase 10 covers final review and submission materials.
 
 PostgreSQL constraints protect against concurrent duplicates. LangGraph coordinates replies. Python enforces scoring and routing rules. Simulated delivery keeps synthetic demonstrations repeatable and avoids contacting customers. The two-question maximum limits friction. An unanswered clarification expires after 24 hours with a conservative fallback intent. Both defaults require evaluation.
 

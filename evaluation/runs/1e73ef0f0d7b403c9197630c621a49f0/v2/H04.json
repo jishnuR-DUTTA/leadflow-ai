@@ -1,0 +1,114 @@
+{
+  "id": "H04",
+  "variant": "v2",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": "Hot",
+      "score": 100,
+      "confidence": 1.0,
+      "dimensions": {
+        "fit": 10,
+        "budget": 25,
+        "contact": 5,
+        "timeline": 20,
+        "authority": 15,
+        "requirement": 25
+      },
+      "route": "consultation",
+      "reason": "Hot score 100",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": false,
+      "clarify": false,
+      "delivered": [
+        "invite"
+      ],
+      "pending": [
+        "booking_expiry"
+      ],
+      "action_count": 2,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": {
+        "name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "missing": [],
+        "opt_out": false,
+        "currency": "USD",
+        "evidence": [
+          "I need a mobile app with payments.",
+          "Budget USD 2000-3000.",
+          "Delivery in 30 days.",
+          "I am the final decision maker."
+        ],
+        "location": null,
+        "timeline": "30 days",
+        "sensitive": false,
+        "budget_max": 3000.0,
+        "budget_min": 2000.0,
+        "confidence": 1.0,
+        "adversarial": false,
+        "requirement": "mobile app with payments",
+        "decision_maker": true,
+        "human_assistance": false
+      },
+      "attempts": [
+        {
+          "error": "transient",
+          "usage": null,
+          "repair": false,
+          "trace_id": "72a90b40-b6c9-4813-b0c9-c7adaf46252f",
+          "timestamp": "2026-12-17T15:03:08.778591+00:00",
+          "latency_ms": 1312.0,
+          "validation": "unavailable",
+          "retry_count": 0,
+          "usage_available": false,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": 0.537279484550981
+        },
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 588,
+            "prompt_token_count": 434,
+            "candidates_token_count": 154
+          },
+          "repair": false,
+          "trace_id": "72a90b40-b6c9-4813-b0c9-c7adaf46252f",
+          "timestamp": "2026-12-17T15:03:10.633702+00:00",
+          "latency_ms": 10313.0,
+          "validation": "valid",
+          "retry_count": 1,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 1,
+        "booking_turn": false
+      },
+      "ingress_ms": 12240.485,
+      "worker_ms": 12.324,
+      "clock_offset_seconds": 2
+    }
+  ]
+}

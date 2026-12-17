@@ -1,0 +1,104 @@
+{
+  "id": "N01",
+  "variant": "v2",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": "Hot",
+      "score": 100,
+      "confidence": 1.0,
+      "dimensions": {
+        "fit": 10,
+        "budget": 25,
+        "contact": 5,
+        "timeline": 20,
+        "authority": 15,
+        "requirement": 25
+      },
+      "route": "consultation",
+      "reason": "Hot score 100",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": false,
+      "clarify": false,
+      "delivered": [
+        "invite"
+      ],
+      "pending": [
+        "booking_expiry"
+      ],
+      "action_count": 2,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": {
+        "name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "missing": [
+          "budget",
+          "timeline"
+        ],
+        "opt_out": false,
+        "currency": "INR",
+        "evidence": [
+          "website with checkout",
+          "INR 80000",
+          "20 days",
+          "I am the decision maker"
+        ],
+        "location": null,
+        "timeline": "20 days",
+        "sensitive": false,
+        "budget_max": 80000.0,
+        "budget_min": 80000.0,
+        "confidence": 1.0,
+        "adversarial": false,
+        "requirement": "website with checkout",
+        "decision_maker": true,
+        "human_assistance": false
+      },
+      "attempts": [
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 547,
+            "prompt_token_count": 427,
+            "candidates_token_count": 120
+          },
+          "repair": false,
+          "trace_id": "9c4d7d47-b5a7-48cd-af33-c1f64d192f4b",
+          "timestamp": "2026-12-17T15:22:48.842576+00:00",
+          "latency_ms": 2235.0,
+          "validation": "valid",
+          "retry_count": 0,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 1,
+        "booking_turn": false
+      },
+      "ingress_ms": 2305.669,
+      "worker_ms": 12.575,
+      "clock_offset_seconds": 2
+    }
+  ]
+}

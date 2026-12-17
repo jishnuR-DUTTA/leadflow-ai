@@ -1,0 +1,101 @@
+{
+  "id": "W04",
+  "variant": "v2",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": "Warm",
+      "score": 55,
+      "confidence": 1.0,
+      "dimensions": {
+        "fit": 10,
+        "budget": 5,
+        "contact": 5,
+        "timeline": 15,
+        "authority": 5,
+        "requirement": 15
+      },
+      "route": "follow_up",
+      "reason": "Warm score 55",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": false,
+      "clarify": false,
+      "delivered": [
+        "warm"
+      ],
+      "pending": [],
+      "action_count": 1,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": {
+        "name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "missing": [
+          "budget"
+        ],
+        "opt_out": false,
+        "currency": "INR",
+        "evidence": [
+          "online store",
+          "INR 14000",
+          "60 days",
+          "I am not the decision maker"
+        ],
+        "location": null,
+        "timeline": "60 days",
+        "sensitive": false,
+        "budget_max": 14000.0,
+        "budget_min": 14000.0,
+        "confidence": 1.0,
+        "adversarial": false,
+        "requirement": "online store",
+        "decision_maker": false,
+        "human_assistance": false
+      },
+      "attempts": [
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 572,
+            "prompt_token_count": 427,
+            "candidates_token_count": 145
+          },
+          "repair": false,
+          "trace_id": "d60312c8-cc9a-479b-85d7-d7e33383a5d7",
+          "timestamp": "2026-12-17T15:08:20.776017+00:00",
+          "latency_ms": 9218.0,
+          "validation": "valid",
+          "retry_count": 0,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 1,
+        "booking_turn": false
+      },
+      "ingress_ms": 9298.457,
+      "worker_ms": 7.748,
+      "clock_offset_seconds": 86402
+    }
+  ]
+}

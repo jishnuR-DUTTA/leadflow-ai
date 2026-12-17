@@ -61,6 +61,10 @@ def load(path):
 
 
 def run(api):
+    from dashboard.views.benchmarks import panel
+
+    if panel():
+        return
     try:
         report = load(ARTIFACT)
     except (ValueError, ValidationError, OSError):
@@ -70,7 +74,9 @@ def run(api):
         return
     if not report:
         st.info("Phase 9 evaluation has not been completed. No results are available.")
-        st.caption("Expected file · evaluation/results.json")
+        st.caption(
+            "Expected · evaluation/runs/<id>/summary.json or evaluation/results.json"
+        )
         st.text(
             "Classification and Hot recall · Extraction and routing · Duplicate handling\nLatency, tokens and cost · Prompt comparison · Failure analysis"
         )

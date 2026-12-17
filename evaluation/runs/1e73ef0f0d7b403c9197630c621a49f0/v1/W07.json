@@ -1,0 +1,125 @@
+{
+  "id": "W07",
+  "variant": "v1",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": "Warm",
+      "score": 55,
+      "confidence": 1.0,
+      "dimensions": {
+        "fit": 10,
+        "budget": 5,
+        "contact": 5,
+        "timeline": 15,
+        "authority": 5,
+        "requirement": 15
+      },
+      "route": "follow_up",
+      "reason": "Warm score 55",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": false,
+      "clarify": false,
+      "delivered": [
+        "warm"
+      ],
+      "pending": [],
+      "action_count": 1,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": {
+        "name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "missing": [],
+        "opt_out": false,
+        "currency": "INR",
+        "evidence": [
+          "I need landing page.",
+          "Budget INR 17000.",
+          "Delivery in 75 days.",
+          "I am not the decision maker."
+        ],
+        "location": null,
+        "timeline": "Delivery in 75 days.",
+        "sensitive": false,
+        "budget_max": null,
+        "budget_min": 17000.0,
+        "confidence": 1.0,
+        "adversarial": false,
+        "requirement": "I need landing page.",
+        "decision_maker": false,
+        "human_assistance": false
+      },
+      "attempts": [
+        {
+          "error": "transient",
+          "usage": null,
+          "repair": false,
+          "trace_id": "15aeea1b-552a-4385-9ea3-b3518097b252",
+          "timestamp": "2026-12-17T15:09:46.586968+00:00",
+          "latency_ms": 1438.0,
+          "validation": "unavailable",
+          "retry_count": 0,
+          "usage_available": false,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": 0.6163309902088179
+        },
+        {
+          "error": "transient",
+          "usage": null,
+          "repair": false,
+          "trace_id": "15aeea1b-552a-4385-9ea3-b3518097b252",
+          "timestamp": "2026-12-17T15:09:48.640478+00:00",
+          "latency_ms": 8906.0,
+          "validation": "unavailable",
+          "retry_count": 1,
+          "usage_available": false,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": 1.2404680413200286
+        },
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 368,
+            "prompt_token_count": 167,
+            "candidates_token_count": 201
+          },
+          "repair": false,
+          "trace_id": "15aeea1b-552a-4385-9ea3-b3518097b252",
+          "timestamp": "2026-12-17T15:09:58.786187+00:00",
+          "latency_ms": 9062.0,
+          "validation": "valid",
+          "retry_count": 2,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 1,
+        "booking_turn": false
+      },
+      "ingress_ms": 21434.396,
+      "worker_ms": 6.077,
+      "clock_offset_seconds": 86402
+    }
+  ]
+}

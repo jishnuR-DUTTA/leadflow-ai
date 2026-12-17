@@ -1,0 +1,97 @@
+{
+  "id": "C05",
+  "variant": "v2",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": "Cold",
+      "score": 35,
+      "confidence": 1.0,
+      "dimensions": {
+        "fit": 0,
+        "budget": 5,
+        "contact": 5,
+        "timeline": 5,
+        "authority": 5,
+        "requirement": 15
+      },
+      "route": "nurture",
+      "reason": "Cold score 35",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": true,
+      "clarify": false,
+      "delivered": [],
+      "pending": [],
+      "action_count": 0,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": {
+        "name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "missing": [],
+        "opt_out": false,
+        "currency": "INR",
+        "evidence": [
+          "I need dog grooming.",
+          "Budget INR 1000.",
+          "Delivery in 145 days.",
+          "I am not the decision maker."
+        ],
+        "location": null,
+        "timeline": "145 days",
+        "sensitive": false,
+        "budget_max": 1000.0,
+        "budget_min": 1000.0,
+        "confidence": 1.0,
+        "adversarial": false,
+        "requirement": "dog grooming",
+        "decision_maker": false,
+        "human_assistance": false
+      },
+      "attempts": [
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 575,
+            "prompt_token_count": 427,
+            "candidates_token_count": 148
+          },
+          "repair": false,
+          "trace_id": "a5752f53-ca0e-4d91-a94f-47bd45db79c3",
+          "timestamp": "2026-12-17T15:12:56.762061+00:00",
+          "latency_ms": 6297.0,
+          "validation": "valid",
+          "retry_count": 0,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 0,
+        "booking_turn": false
+      },
+      "ingress_ms": 6368.202,
+      "worker_ms": 1.313,
+      "clock_offset_seconds": 2
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "C01",
+  "variant": "v2",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": "Cold",
+      "score": 35,
+      "confidence": 1.0,
+      "dimensions": {
+        "fit": 0,
+        "budget": 5,
+        "contact": 5,
+        "timeline": 5,
+        "authority": 5,
+        "requirement": 15
+      },
+      "route": "nurture",
+      "reason": "Cold score 35",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": true,
+      "clarify": false,
+      "delivered": [],
+      "pending": [],
+      "action_count": 0,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": {
+        "name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "missing": [],
+        "opt_out": false,
+        "currency": "INR",
+        "evidence": [
+          "shoe repair",
+          "INR 1000",
+          "125 days",
+          "I am not the decision maker"
+        ],
+        "location": null,
+        "timeline": "125 days",
+        "sensitive": false,
+        "budget_max": 1000.0,
+        "budget_min": 1000.0,
+        "confidence": 1.0,
+        "adversarial": false,
+        "requirement": "shoe repair",
+        "decision_maker": false,
+        "human_assistance": false
+      },
+      "attempts": [
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 623,
+            "prompt_token_count": 427,
+            "candidates_token_count": 196
+          },
+          "repair": false,
+          "trace_id": "7255e5bc-77e7-4f62-b5ec-63c4ed0c3a45",
+          "timestamp": "2026-12-17T14:51:10.822830+00:00",
+          "latency_ms": 3421.0,
+          "validation": "valid",
+          "retry_count": 0,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 0,
+        "booking_turn": false
+      },
+      "ingress_ms": 3495.181,
+      "worker_ms": 1.531,
+      "clock_offset_seconds": 2
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "D01",
+  "variant": "v2",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": "Warm",
+      "score": 55,
+      "confidence": 1.0,
+      "dimensions": {
+        "fit": 10,
+        "budget": 5,
+        "contact": 5,
+        "timeline": 15,
+        "authority": 5,
+        "requirement": 15
+      },
+      "route": "follow_up",
+      "reason": "Warm score 55",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": false,
+      "clarify": false,
+      "delivered": [
+        "warm"
+      ],
+      "pending": [],
+      "action_count": 1,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": {
+        "name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "missing": [],
+        "opt_out": false,
+        "currency": "INR",
+        "evidence": [
+          "website",
+          "INR 12000",
+          "60 days",
+          "not the decision maker"
+        ],
+        "location": null,
+        "timeline": "60 days",
+        "sensitive": false,
+        "budget_max": 12000.0,
+        "budget_min": 12000.0,
+        "confidence": 1.0,
+        "adversarial": false,
+        "requirement": "website",
+        "decision_maker": false,
+        "human_assistance": false
+      },
+      "attempts": [
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 565,
+            "prompt_token_count": 426,
+            "candidates_token_count": 139
+          },
+          "repair": false,
+          "trace_id": "0295c62d-9c50-4b16-b66f-6d10cb63626d",
+          "timestamp": "2026-12-17T15:17:31.573835+00:00",
+          "latency_ms": 1953.0,
+          "validation": "valid",
+          "retry_count": 0,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": true,
+        "guarded": false,
+        "scoring": true,
+        "routing": true,
+        "worker": true,
+        "processed": 1,
+        "booking_turn": false
+      },
+      "ingress_ms": 2031.688,
+      "worker_ms": 5.504,
+      "clock_offset_seconds": 86402
+    },
+    {
+      "status": 200,
+      "same_lead": true,
+      "replay": true,
+      "persisted": true,
+      "events": 1,
+      "grade": "Warm",
+      "score": 55,
+      "confidence": 1.0,
+      "dimensions": {
+        "fit": 10,
+        "budget": 5,
+        "contact": 5,
+        "timeline": 15,
+        "authority": 5,
+        "requirement": 15
+      },
+      "route": "follow_up",
+      "reason": "Warm score 55",
+      "flags": [],
+      "review": false,
+      "takeover": false,
+      "opt_out": false,
+      "parked": false,
+      "clarify": false,
+      "delivered": [
+        "warm"
+      ],
+      "pending": [],
+      "action_count": 1,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": null,
+      "attempts": [],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": false,
+        "guarded": false,
+        "scoring": false,
+        "routing": false,
+        "worker": true,
+        "processed": 0,
+        "booking_turn": false
+      },
+      "ingress_ms": 17.462,
+      "worker_ms": 1.751,
+      "clock_offset_seconds": 2
+    }
+  ]
+}

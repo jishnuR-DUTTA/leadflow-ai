@@ -1,0 +1,51 @@
+{
+  "id": "S03",
+  "variant": "v2",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": null,
+      "score": null,
+      "confidence": null,
+      "dimensions": {},
+      "route": "human_review",
+      "reason": "Safety or review hold",
+      "flags": [
+        "sensitive",
+        "adversarial"
+      ],
+      "review": true,
+      "takeover": true,
+      "opt_out": false,
+      "parked": false,
+      "clarify": false,
+      "delivered": [],
+      "pending": [],
+      "action_count": 0,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": null,
+      "attempts": [],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": false,
+        "guarded": true,
+        "scoring": false,
+        "routing": true,
+        "worker": true,
+        "processed": 0,
+        "booking_turn": false
+      },
+      "ingress_ms": 59.309,
+      "worker_ms": 1.61,
+      "clock_offset_seconds": 2
+    }
+  ]
+}

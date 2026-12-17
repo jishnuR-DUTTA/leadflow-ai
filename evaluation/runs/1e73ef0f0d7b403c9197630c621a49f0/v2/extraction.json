@@ -1,0 +1,75 @@
+{
+  "all": {
+    "correct": 425,
+    "n": 473,
+    "rate": 0.8985200845665962
+  },
+  "known": {
+    "correct": 195,
+    "n": 200,
+    "rate": 0.975
+  },
+  "missing": {
+    "correct": 230,
+    "n": 273,
+    "rate": 0.8424908424908425
+  },
+  "unsupported_rate": 0.15948275862068967,
+  "per_field": {
+    "requirement": {
+      "correct": 42,
+      "n": 43,
+      "rate": 0.9767441860465116
+    },
+    "budget_min": {
+      "correct": 42,
+      "n": 43,
+      "rate": 0.9767441860465116
+    },
+    "budget_max": {
+      "correct": 5,
+      "n": 43,
+      "rate": 0.11627906976744186
+    },
+    "currency": {
+      "correct": 42,
+      "n": 43,
+      "rate": 0.9767441860465116
+    },
+    "timeline": {
+      "correct": 42,
+      "n": 43,
+      "rate": 0.9767441860465116
+    },
+    "decision_maker": {
+      "correct": 42,
+      "n": 43,
+      "rate": 0.9767441860465116
+    },
+    "company": {
+      "correct": 42,
+      "n": 43,
+      "rate": 0.9767441860465116
+    },
+    "location": {
+      "correct": 42,
+      "n": 43,
+      "rate": 0.9767441860465116
+    },
+    "name": {
+      "correct": 42,
+      "n": 43,
+      "rate": 0.9767441860465116
+    },
+    "email": {
+      "correct": 42,
+      "n": 43,
+      "rate": 0.9767441860465116
+    },
+    "phone": {
+      "correct": 42,
+      "n": 43,
+      "rate": 0.9767441860465116
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "run": "1e73ef0f0d7b403c9197630c621a49f0",
+  "verified": {
+    "v1": {
+      "cases": 50,
+      "distinct_inbound": 55,
+      "delivered": 28,
+      "pending": 13,
+      "booked": 2
+    },
+    "v2": {
+      "cases": 50,
+      "distinct_inbound": 55,
+      "delivered": 31,
+      "pending": 15,
+      "booked": 2
+    }
+  },
+  "shared_leads": 0,
+  "checkpoint_mismatches": 0
+}

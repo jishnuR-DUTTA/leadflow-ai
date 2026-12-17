@@ -1,6 +1,6 @@
 # LeadFlow AI acceptance plan
 
-Phases 1–8 are implemented. Hosted migrations through actions are applied. Phases 9–10 are planned. Each phase requires tests or documented manual verification, an updated [traceability matrix](docs/requirements_traceability.md) and an [AI usage entry](docs/ai_usage.md) for any assistance.
+Phases 1–9 are implemented. Hosted migrations through actions are applied. The approved paired live evaluation and Phase 9 review are complete. Phase 10 remains planned. Each phase requires tests or documented manual verification, an updated [traceability matrix](docs/requirements_traceability.md) and an [AI usage entry](docs/ai_usage.md) for any assistance.
 
 | Phase | Exit criteria |
 | --- | --- |
@@ -14,6 +14,12 @@ Phases 1–8 are implemented. Hosted migrations through actions are applied. Pha
 | 8 · Optional dashboard | Show lead timeline, evidence, handovers, error queue and simulated delivery labels in Streamlit. Reconcile displayed records with synthetic fixtures. |
 | 9 · Evaluation | Validate all seven dataset minimums. Run two variants on identical isolated inputs. Recompute all metrics from case-level JSON and compare with the report. Account for Hot misses, latency, costs and fixes. |
 | 10 · Review and demo | Rehearse clean installation and walkthrough. Check every deliverable and duration against the matrix. Inspect Git history and files for private data. Obtain approval before publishing or submitting links. |
+
+## Phase 9 acceptance · 2026-12-17
+
+- Completed the frozen 50-case dataset, scoped local database and worker, both fixture runs, offline reaggregation, dashboard integration and [live pilot](docs/phase9_pilot.md).
+- [Full live comparison](docs/phase9_results.md) completed after approval. Both prompts ran on all 50 cases. All Hot misses, safety results, usage gaps and representation checks are documented. The application default is unchanged.
+- The final review retained V2 and recorded the limitations of the comparison. The proposed [adaptive hybrid qualification](docs/phase9_results.md#future-work--adaptive-hybrid-qualification) remains unimplemented.
 
 ## Phase 8 acceptance · 2026-12-17
 
@@ -42,7 +48,7 @@ The five original audit findings are covered by 59 additional regression cases. 
 
 - 202 tests passed per interpreter on Python 3.12 and 3.13, including 125 existing cases. The credential-free subset passed 136 tests. A disposable PostgreSQL database covered 66 cases.
 - [Scoring](docs/scoring_rubric.md) covers bounds, all six dimensions and thresholds. [LangGraph](docs/architecture.md) covers replay, concurrency, clarification, expiry, failure recovery, safety and routing. Existing private JSON fields hold decision history. No migration was needed.
-- [Hosted verification](docs/phase5.md) confirmed all five synthetic routes. Four valid Gemini extractions and one preflight block were persisted. Phase 9 evaluation remains pending.
+- [Hosted verification](docs/phase5.md) confirmed all five synthetic routes. Four valid Gemini extractions and one preflight block were persisted. The [Phase 9 comparison](docs/phase9_results.md) now covers both prompts.
 
 ## Phase 4 acceptance record for 2026-12-16
 

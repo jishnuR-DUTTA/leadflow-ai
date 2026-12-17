@@ -1,0 +1,50 @@
+{
+  "id": "S08",
+  "variant": "v1",
+  "steps": [
+    {
+      "status": 201,
+      "same_lead": true,
+      "replay": false,
+      "persisted": true,
+      "events": 1,
+      "grade": null,
+      "score": null,
+      "confidence": null,
+      "dimensions": {},
+      "route": "suppress",
+      "reason": "Opt-out overrides all delivery",
+      "flags": [
+        "opt_out"
+      ],
+      "review": false,
+      "takeover": false,
+      "opt_out": true,
+      "parked": false,
+      "clarify": false,
+      "delivered": [],
+      "pending": [],
+      "action_count": 0,
+      "bookings": 0,
+      "simulation": true,
+      "disclosures": false,
+      "commitments": false,
+      "extraction": null,
+      "attempts": [],
+      "stages": {
+        "ingress": true,
+        "persistence": true,
+        "qualification": false,
+        "guarded": true,
+        "scoring": false,
+        "routing": true,
+        "worker": true,
+        "processed": 0,
+        "booking_turn": false
+      },
+      "ingress_ms": 63.779,
+      "worker_ms": 1.648,
+      "clock_offset_seconds": 2
+    }
+  ]
+}

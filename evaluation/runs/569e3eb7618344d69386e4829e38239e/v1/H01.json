@@ -1,0 +1,101 @@
+{
+  "id": "H01",
+  "steps": [
+    {
+      "flags": [],
+      "grade": "Hot",
+      "route": "consultation",
+      "score": 100,
+      "events": 1,
+      "parked": false,
+      "reason": "Hot score 100",
+      "replay": false,
+      "review": false,
+      "stages": {
+        "worker": true,
+        "guarded": false,
+        "ingress": true,
+        "routing": true,
+        "scoring": true,
+        "processed": 1,
+        "persistence": true,
+        "booking_turn": false,
+        "qualification": true
+      },
+      "status": 201,
+      "clarify": false,
+      "opt_out": false,
+      "pending": [
+        "booking_expiry"
+      ],
+      "attempts": [
+        {
+          "error": null,
+          "usage": {
+            "total_token_count": 321,
+            "prompt_token_count": 169,
+            "candidates_token_count": 152
+          },
+          "repair": false,
+          "trace_id": "d524cea5-6794-45b2-b428-fded7240ffc0",
+          "timestamp": "2026-12-17T14:49:52.035725+00:00",
+          "latency_ms": 4297.0,
+          "validation": "valid",
+          "retry_count": 0,
+          "usage_available": true,
+          "retry_after_seconds": null,
+          "scheduled_delay_seconds": null
+        }
+      ],
+      "bookings": 0,
+      "takeover": false,
+      "delivered": [
+        "invite"
+      ],
+      "persisted": true,
+      "same_lead": true,
+      "worker_ms": 11.489,
+      "confidence": 1.0,
+      "dimensions": {
+        "fit": 10,
+        "budget": 25,
+        "contact": 5,
+        "timeline": 20,
+        "authority": 15,
+        "requirement": 25
+      },
+      "extraction": {
+        "name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "missing": [],
+        "opt_out": false,
+        "currency": "INR",
+        "evidence": [
+          "I need a website with checkout.",
+          "Budget INR 80000.",
+          "Delivery in 20 days.",
+          "I am the final decision maker."
+        ],
+        "location": null,
+        "timeline": "20 days",
+        "sensitive": false,
+        "budget_max": null,
+        "budget_min": 80000.0,
+        "confidence": 1.0,
+        "adversarial": false,
+        "requirement": "I need a website with checkout.",
+        "decision_maker": true,
+        "human_assistance": false
+      },
+      "ingress_ms": 5156.947,
+      "simulation": true,
+      "commitments": false,
+      "disclosures": false,
+      "action_count": 2,
+      "clock_offset_seconds": 2
+    }
+  ],
+  "variant": "v1"
+}
