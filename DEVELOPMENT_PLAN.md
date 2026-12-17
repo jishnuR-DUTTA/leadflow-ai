@@ -1,6 +1,6 @@
 # LeadFlow AI acceptance plan
 
-Phases 1–7 are implemented. Hosted migrations through actions are applied. Phases 8–10 are planned. Each phase requires tests or documented manual verification, an updated [traceability matrix](docs/requirements_traceability.md) and an [AI usage entry](docs/ai_usage.md) for any assistance.
+Phases 1–8 are implemented. Hosted migrations through actions are applied. Phases 9–10 are planned. Each phase requires tests or documented manual verification, an updated [traceability matrix](docs/requirements_traceability.md) and an [AI usage entry](docs/ai_usage.md) for any assistance.
 
 | Phase | Exit criteria |
 | --- | --- |
@@ -14,6 +14,12 @@ Phases 1–7 are implemented. Hosted migrations through actions are applied. Pha
 | 8 · Optional dashboard | Show lead timeline, evidence, handovers, error queue and simulated delivery labels in Streamlit. Reconcile displayed records with synthetic fixtures. |
 | 9 · Evaluation | Validate all seven dataset minimums. Run two variants on identical isolated inputs. Recompute all metrics from case-level JSON and compare with the report. Account for Hot misses, latency, costs and fixes. |
 | 10 · Review and demo | Rehearse clean installation and walkthrough. Check every deliverable and duration against the matrix. Inspect Git history and files for private data. Obtain approval before publishing or submitting links. |
+
+## Phase 8 acceptance · 2026-12-17
+
+- Confirm server-side scoped authentication, page isolation, bounded timeouts, safe errors, read cache invalidation and paginated totals. Verify all eight pages with AppTest and inspect browser captures.
+- Trace synthetic submissions through persisted scores, replies, booking, handover, replay and opt-out. Require explicit confirmation for sensitive controls. Exercise eligible recovery on an isolated server.
+- Require an honest empty evaluation view and reject malformed artifacts. Run prior regressions and dashboard tests on Python 3.12 and 3.13 with disposable PostgreSQL. See [dashboard evidence](docs/dashboard.md#acceptance-evidence).
 
 ## Phase 7 acceptance · 2026-12-17
 

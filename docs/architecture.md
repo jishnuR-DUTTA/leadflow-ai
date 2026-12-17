@@ -4,6 +4,28 @@
 
 Uvicorn serves the FastAPI application in `app/main.py`. The application factory accepts validated settings for isolated tests. Pydantic defines the API responses and rejects invalid environment names at startup. Web startup does not open a database connection. The Phase 3 routes use the Phase 2 transaction and encrypted outage queue.
 
+## Phase 8 operator workspace
+
+```mermaid
+flowchart LR
+  U[Local operator] --> S[Streamlit session and passphrase gate]
+  S --> H[Server-side HTTPX client]
+  S --> E[Validated local evaluation report when present]
+  H -->|Webhook key| W[Website and Instagram simulators]
+  H -->|CRM key| R[Private reads and projections]
+  H -->|CRM key and operator confirmation| C[Replies, reviews and recovery]
+  W --> F[FastAPI policy and workflow]
+  C --> F
+  R --> D[(Private CRM)]
+  F --> D
+  F --> Q[(Encrypted local queue)]
+  D --> B[Worker with safety checks]
+  B --> A[Simulated receipts and bookings]
+  H -. Failure .-> X[Sanitized status and manual refresh]
+```
+
+The dashboard uses [session-local read caching](dashboard.md#data-and-api-boundaries). The local gate verifies the CRM credential against the backend before showing records. All state changes use existing endpoints. The three new read-only projections return per-lead aggregates, simulated meetings and allowlisted trace metadata. They share CRM authentication, rate limits and private response headers. The UI does not load the database DSN, run scoring or trigger a background polling loop.
+
 ## Phase 7 trust boundaries
 
 ```mermaid

@@ -216,6 +216,9 @@ def activities(lead_id: UUID, repo: Repo) -> list[Activity]:
 
 def install(service: FastAPI) -> None:
     from app.action_api import router
+    from app.dashboard_api import router as reporting
+
+    service.include_router(reporting)
 
     service.include_router(router)
     service.include_router(hooks)
@@ -225,7 +228,7 @@ def install(service: FastAPI) -> None:
     async def private_responses(request: Request, call_next):
         response = await call_next(request)
         if request.url.path.startswith(
-            ("/leads", "/webhooks", "/reviews", "/actions", "/errors")
+            ("/leads", "/webhooks", "/reviews", "/actions", "/errors", "/crm")
         ):
             response.headers["Cache-Control"] = "no-store"
         return response

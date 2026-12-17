@@ -1,6 +1,6 @@
 # LeadFlow AI
 
-LeadFlow AI is a Prewise Digital take-home project for qualifying technology services enquiries. **Phases 1–7 are implemented.** The FastAPI service captures simulated Instagram and website enquiries, stores their supplied facts in PostgreSQL and links replies to a conversation. Metadata and health remain public. Capture and CRM operations require separate API keys. Gemini qualifies captured messages when configured. LangGraph coordinates deterministic scoring and routing. A separate worker records simulated messages and consultation bookings. No customers or calendars are contacted.
+LeadFlow AI is a Prewise Digital take-home project for qualifying technology services enquiries. **Phases 1–8 are implemented.** The FastAPI service captures simulated Instagram and website enquiries, stores their supplied facts in PostgreSQL and links replies to a conversation. Metadata and health remain public. Capture and CRM operations require separate API keys. Gemini qualifies captured messages when configured. LangGraph coordinates deterministic scoring and routing. A separate worker records simulated messages and consultation bookings. No customers or calendars are contacted.
 
 [Run the PowerShell walkthrough](docs/capture.md) · [Instagram sample](examples/instagram.json) · [Website sample](examples/website.json) · [Reply sample](examples/reply.json)
 
@@ -34,6 +34,20 @@ Stop with Ctrl+C. If port 8000 is busy, change the port in the command and links
 FastAPI derives OpenAPI responses from Pydantic models. Pydantic Settings validates LEADFLOW_ENV at startup. The default is local. Other accepted values are test, staging and production. Start from the project root. Settings load from `.env`, then `.env.local`, then process variables. Later values take precedence. Leave the placeholders blank for web-only development. Never commit private configuration.
 
 requirements.txt pins direct runtime dependencies. requirements-dev.txt adds the test client and pytest. The development lock pins both sets and transitive packages. After an intentional dependency change, regenerate with `uv pip compile --universal --python-version 3.12 --no-header requirements-dev.txt -o requirements-dev.lock` and test both interpreters.
+
+## Phase 8 operator dashboard
+
+[Setup, operator guide and verification](docs/dashboard.md) · [Security](docs/security.md) · [Architecture](docs/architecture.md)
+
+After installing the updated requirements-dev.lock and starting FastAPI, open a second PowerShell terminal in the project root. Choose a separate passphrase of at least 12 characters. The application validates CRM access with FastAPI. The browser never needs either API key.
+
+```powershell
+$env:LEADFLOW_DASHBOARD_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host 'Choose dashboard passphrase' -AsSecureString)).Password
+if ($env:LEADFLOW_DASHBOARD_PASSWORD.Length -lt 12) { throw "Choose at least 12 characters before starting Streamlit." }
+.\.venv\Scripts\python.exe -m streamlit run dashboard/main.py --server.address 127.0.0.1 --server.port 8501
+```
+
+Open [the workspace](http://127.0.0.1:8501). Use Overview, Lead CRM, Conversations, Consultations, Human review, Simulator, Monitoring and Evaluation. Live simulation uses quota and stores synthetic data. Process one lead at a time for isolated demonstrations. The evaluation view is empty until a validated report exists.
 
 ## Phase 7 security and recovery
 
@@ -102,15 +116,15 @@ Use app.persistence.save with a typed app.domain.Command and Settings for a dura
 
 Email is lowercased and trimmed without removing aliases. Ten-digit mobile numbers starting with 6–9 assume India (+91) for this demo. Other numbers require an explicit international prefix. Names never establish identity. Conflicts create a human review without changing either lead. Unknown fields remain null. Updates omit nulls and preserve known facts.
 
-## Reproduce the Phase 7 checks
+## Reproduce the Phase 8 checks
 
-Run the 261 credential-free tests with `.\.venv\Scripts\python.exe -m pytest -q -m "not postgres"`. The test repository uses in-memory SQLite. To include the 132 PostgreSQL cases, follow the [disposable database instructions](docs/supabase.md#integration-tests), set LEADFLOW_TEST_DATABASE_URL in the test process, then run `.\.venv\Scripts\python.exe -m pytest -q -W error`. Without that variable the PostgreSQL cases skip. Do not point the full suite at the hosted CRM because integration tests persist fixtures.
+Run the 289 credential-free tests with `.\.venv\Scripts\python.exe -m pytest -q -m "not postgres"`. The test repository uses in-memory SQLite. To include the 133 PostgreSQL cases, follow the [disposable database instructions](docs/supabase.md#integration-tests), set LEADFLOW_TEST_DATABASE_URL in the test process, then run `.\.venv\Scripts\python.exe -m pytest -q -W error`. Without that variable the PostgreSQL cases skip. Do not point the full suite at the hosted CRM because integration tests persist fixtures.
 
-All 393 tests passed on both Python 3.12.16 and 3.13.5 using PostgreSQL 19. The automated suite uses mocked Gemini responses. The [Phase 6 live run](docs/phase6.md#verification) covers seven synthetic leads. An earlier [live smoke test](docs/phase5.md) covered five initial enquiries. The revision 1.1 retest verified ten events across eight synthetic leads on Supabase.
+All 422 tests passed on both Python 3.12.16 and 3.13.5 using PostgreSQL 19. The automated suite uses mocked Gemini responses. The [Phase 6 live run](docs/phase6.md#verification) covers seven synthetic leads. An earlier [live smoke test](docs/phase5.md) covered five initial enquiries. The revision 1.1 retest verified ten events across eight synthetic leads on Supabase.
 
 ## Planned work
 
-Phases 8–10 cover an optional dashboard, evaluation and submission materials.
+Phases 9–10 cover evaluation and submission materials.
 
 PostgreSQL constraints protect against concurrent duplicates. LangGraph coordinates replies. Python enforces scoring and routing rules. Simulated delivery keeps synthetic demonstrations repeatable and avoids contacting customers. The two-question maximum limits friction. An unanswered clarification expires after 24 hours with a conservative fallback intent. Both defaults require evaluation.
 

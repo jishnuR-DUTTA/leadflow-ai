@@ -1,6 +1,18 @@
 # Prewise requirements traceability
 
-P1–P7 are implemented. P2 and P3 passed hosted transactional checks with verified rollback. The table below this summary describes the full assignment. Later phases are planned. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
+P1–P8 are implemented. P2 and P3 passed hosted transactional checks with verified rollback. The table below this summary describes the full assignment. Later phases are planned. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
+
+## Phase 8 dashboard coverage
+
+| Brief | Implementation | Evidence |
+| --- | --- | --- |
+| 1–4, 13. Local configuration, protected session and HTTP transport | dashboard/main.py, auth.py, config.py, client.py, ui.py, .streamlit/config.toml | tests/test_dashboard.py covers loopback restrictions, HTTP failures, redaction, cache and lock |
+| 5, 7. Overview, lead search, filters and evidence | dashboard/formatting.py, dashboard/views/overview.py and leads.py | test_metrics, test_workspace_and_recovery and browser inspection |
+| 6, 8–9. Synthetic enquiries, replies and simulated consultations | dashboard/scenarios.py, dashboard/views/simulator.py, conversations.py and bookings.py | test_drafts, test_explicit_replay, test_reporting and [live demonstration](dashboard.md#acceptance-evidence) |
+| 10–11. Human controls, monitoring and recovery | dashboard/views/operations.py | AppTest confirmation, scoped live assignment and resolution, disposable recovery |
+| 12. Future artifact validation | dashboard/views/evaluation.py | test_artifacts and empty-state AppTest |
+| 14. Minimal protected read projections | app/dashboard_api.py, app/api.py, app/security.py | test_reporting and test_every_route_scope |
+| 15–18. Tests, demonstration and instructions | tests/test_dashboard.py, [operator guide](dashboard.md) | Full regression, browser and hosted checks |
 
 ## Verified Phase 7 coverage
 
@@ -137,4 +149,4 @@ P2 stores supplied scores and reserves actions. P3 adds basic English phrase che
 | Individual work, AI disclosure, meaningful commits and 30-minute walkthrough | P1–10 | docs/ai_usage.md, Git history, docs/demo.md | Review log, inspect commits and rehearse design explanations |
 | Public GitHub repository, video and document links within 48 hours | P10 | README.md and candidate submission | After authorization, check links signed out and verify deadline against invitation |
 
-The Streamlit dashboard is optional. Real social integrations, tracing and feedback loops are bonus opportunities and do not gate the mandatory workflow.
+The optional Streamlit dashboard is implemented. Real social integrations, tracing and feedback loops are bonus opportunities and do not gate the mandatory workflow.

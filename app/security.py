@@ -101,7 +101,7 @@ class Ingress:
         request = Request(scope)
         path = scope["path"].rstrip("/")
         if not path.startswith(
-            ("/webhooks", "/leads", "/actions", "/reviews", "/errors")
+            ("/webhooks", "/leads", "/actions", "/reviews", "/errors", "/crm")
         ):
             return await self.app(scope, receive, send)
         cfg = self.settings
