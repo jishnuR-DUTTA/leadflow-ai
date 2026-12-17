@@ -5,17 +5,30 @@ annotated-types==0.8.0
 anyio==4.16.0
     # via
     #   fastapi
+    #   google-genai
     #   httpx2
     #   starlette
+certifi==2026.11.20
+    # via requests
 cffi==2.1.1 ; platform_python_implementation != 'PyPy'
     # via cryptography
+charset-normalizer==3.5.3
+    # via requests
 click==8.5.1
     # via uvicorn
 colorama==0.4.6 ; sys_platform == 'win32'
     # via pytest
 cryptography==51.0.1
-    # via -r requirements.txt
+    # via
+    #   -r requirements.txt
+    #   google-auth
+distro==1.9.0
+    # via google-genai
 fastapi==0.168.1
+    # via -r requirements.txt
+google-auth==2.63.7
+    # via google-genai
+google-genai==3.10.0
     # via -r requirements.txt
 h11==0.16.0
     # via
@@ -24,13 +37,16 @@ h11==0.16.0
 httpcore2==2.18.1 ; sys_platform != 'emscripten'
     # via httpx2
 httpx2==2.18.1
-    # via -r requirements-dev.txt
+    # via
+    #   -r requirements-dev.txt
+    #   google-genai
 httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
     # via httpx2
 idna==3.22
     # via
     #   anyio
     #   httpx2
+    #   requests
 iniconfig==2.3.1
     # via pytest
 opentelemetry-api==1.46.1
@@ -43,12 +59,17 @@ psycopg==3.3.10
     # via -r requirements.txt
 psycopg-binary==3.3.10 ; implementation_name != 'pypy'
     # via psycopg
+pyasn1==0.6.5
+    # via pyasn1-modules
+pyasn1-modules==0.4.2
+    # via google-auth
 pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
     # via cffi
 pydantic==2.14.4
     # via
     #   -r requirements.txt
     #   fastapi
+    #   google-genai
     #   pydantic-settings
 pydantic-core==2.50.5
     # via pydantic
@@ -60,8 +81,16 @@ pytest==9.2.0
     # via -r requirements-dev.txt
 python-dotenv==1.2.4
     # via pydantic-settings
+requests==2.34.2
+    # via
+    #   google-auth
+    #   google-genai
+sniffio==1.3.1
+    # via google-genai
 starlette==1.10.0
     # via fastapi
+tenacity==9.1.4
+    # via google-genai
 truststore==0.10.5 ; sys_platform != 'emscripten'
     # via
     #   httpcore2
@@ -70,6 +99,7 @@ typing-extensions==4.16.0
     # via
     #   anyio
     #   fastapi
+    #   google-genai
     #   httpx2
     #   opentelemetry-api
     #   psycopg
@@ -85,5 +115,9 @@ typing-inspection==0.4.5
     #   pydantic-settings
 tzdata==2026.6 ; sys_platform == 'win32'
     # via psycopg
+urllib3==2.8.1
+    # via requests
 uvicorn==0.58.0
     # via -r requirements.txt
+websockets==17.4
+    # via google-genai

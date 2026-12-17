@@ -32,6 +32,13 @@ class SQLiteRepository(SQLRepository):
             )[0]
         )
 
+        migration4 = next(migration.parent.glob("*_qualification.sql")).read_text()
+        self.db.executescript(
+            migration4.split("-- BEGIN PORTABLE QUALIFICATION")[1].split(
+                "-- END PORTABLE QUALIFICATION"
+            )[0]
+        )
+
     @contextmanager
     def transaction(self) -> Iterator["SQLiteRepository"]:
         with self.db:

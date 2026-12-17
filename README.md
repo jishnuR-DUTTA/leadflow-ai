@@ -1,6 +1,6 @@
 # LeadFlow AI
 
-LeadFlow AI is a Prewise Digital take-home project for qualifying technology services enquiries. **Phase 3 is implemented.** The FastAPI service captures simulated Instagram and website enquiries, stores their supplied facts in PostgreSQL and links replies to a conversation. Metadata and health remain public. Capture and CRM operations require separate API keys. No LLM or scoring logic runs.
+LeadFlow AI is a Prewise Digital take-home project for qualifying technology services enquiries. **Phase 4 is implemented.** The FastAPI service captures simulated Instagram and website enquiries, stores their supplied facts in PostgreSQL and links replies to a conversation. Metadata and health remain public. Capture and CRM operations require separate API keys. Gemini qualifies captured messages when configured. Scoring and delivery are pending.
 
 [Run the PowerShell walkthrough](docs/capture.md) · [Instagram sample](examples/instagram.json) · [Website sample](examples/website.json) · [Reply sample](examples/reply.json)
 
@@ -35,6 +35,14 @@ FastAPI derives OpenAPI responses from Pydantic models. Pydantic Settings valida
 
 requirements.txt pins direct runtime dependencies. requirements-dev.txt adds the test client and pytest. The development lock pins both sets and transitive packages. After an intentional dependency change, regenerate with `uv pip compile --universal --python-version 3.12 --no-header requirements-dev.txt -o requirements-dev.lock` and test both interpreters.
 
+## Phase 4 qualification
+
+[Swagger walkthrough and live results](docs/qualification.md) · [Versioned prompts and schema](prompts/README.md)
+
+Set GEMINI_API_KEY in .env or .env.local. The official Google GenAI SDK uses gemini-3.5-flash-lite with the v2 prompt by default. Use GEMINI_MODEL and GEMINI_PROMPT_VERSION to change them. GEMINI_TIMEOUT_SECONDS defaults to 25 and GEMINI_RETRIES to 2. Restart the API after changes. If the key is absent, CRM capture still works. Apply the [qualification migration](supabase/migrations/20261216170624_qualification.sql) once on a Phase 3 installation. The configured hosted project is already upgraded.
+
+Only use synthetic messages. The text goes to Gemini after capture and safety checks. GET /leads/{lead_id} returns a separate qualification snapshot with facts, confidence, missing fields and up to two proposed questions. GET /leads/{lead_id}/activities exposes message-level evidence. Supplied fields take priority. Replies update the snapshot without overwriting identity records. Invalid output gets one repair. Unresolved failures go to review.
+
 ## Phase 3 capture
 
 Set LEADFLOW_WEBHOOK_KEY and LEADFLOW_CRM_KEY to distinct random secrets in .env.local. Apply the capture migration before running the API against an existing Phase 2 database. See the [configuration and examples](docs/capture.md) for key generation, request schemas and recovery instructions.
@@ -62,16 +70,16 @@ Use app.persistence.save with a typed app.domain.Command and Settings for a dura
 
 Email is lowercased and trimmed without removing aliases. Ten-digit mobile numbers starting with 6–9 assume India (+91) for this demo. Other numbers require an explicit international prefix. Names never establish identity. Conflicts create a human review without changing either lead. Unknown fields remain null. Updates omit nulls and preserve known facts.
 
-## Reproduce the Phase 3 checks
+## Reproduce the Phase 4 checks
 
-Run the 48 credential-free tests with `.\.venv\Scripts\python.exe -m pytest -q -m "not postgres"`. The test repository uses in-memory SQLite. To include the 16 PostgreSQL cases, follow the [disposable database instructions](docs/supabase.md#integration-tests), set LEADFLOW_TEST_DATABASE_URL in the test process, then run `.\.venv\Scripts\python.exe -m pytest -q -W error`. Without that variable the PostgreSQL cases skip. Do not point the full suite at the hosted CRM because integration tests persist fixtures.
+Run the 81 credential-free tests with `.\.venv\Scripts\python.exe -m pytest -q -m "not postgres"`. The test repository uses in-memory SQLite. To include the 44 PostgreSQL cases, follow the [disposable database instructions](docs/supabase.md#integration-tests), set LEADFLOW_TEST_DATABASE_URL in the test process, then run `.\.venv\Scripts\python.exe -m pytest -q -W error`. Without that variable the PostgreSQL cases skip. Do not point the full suite at the hosted CRM because integration tests persist fixtures.
 
-All 64 tests passed on both Python 3.12.16 and 3.13.5 using PostgreSQL 19. The hosted rollback check was separate from these totals.
+All 125 tests passed on both Python 3.12.16 and 3.13.5 using PostgreSQL 19. The automated suite uses mocked Gemini responses. A separate [live smoke test](docs/qualification.md) persisted two synthetic enquiries on Supabase.
 
 ## Planned work
 
-Phases 4–10 cover Gemini extraction, scoring, outreach, reliability, an optional dashboard and evaluation. The hosted Supabase CRM is configured locally. Model integration and delivery are pending.
+Phases 5–10 cover scoring, outreach, reliability, an optional dashboard and evaluation. The hosted Supabase CRM is configured locally. The qualification workflow has no automated delivery.
 
-PostgreSQL constraints protect against concurrent duplicates. LangGraph will coordinate replies and pauses. Python will enforce scoring and action rules. Simulated delivery keeps synthetic demonstrations repeatable and avoids contacting customers. The proposed two-question maximum limits friction. A proposed 24-hour timeout lets incomplete leads progress conservatively. Both defaults require evaluation.
+PostgreSQL constraints protect against concurrent duplicates. LangGraph will coordinate replies and pauses. Python will enforce scoring and action rules. Simulated delivery keeps synthetic demonstrations repeatable and avoids contacting customers. The two-question maximum limits friction. An unanswered clarification expires after 24 hours for future conservative scoring. Both defaults require evaluation.
 
 [Architecture and diagram](docs/architecture.md) · [Acceptance plan](DEVELOPMENT_PLAN.md) · [Requirement mapping](docs/requirements_traceability.md) · [AI assistance disclosure](docs/ai_usage.md)

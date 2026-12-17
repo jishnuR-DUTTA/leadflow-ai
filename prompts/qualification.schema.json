@@ -1,0 +1,213 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "requirement": {
+      "anyOf": [
+        {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Requirement"
+    },
+    "budget_min": {
+      "anyOf": [
+        {
+          "maximum": 1000000000000000.0,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Budget Min"
+    },
+    "budget_max": {
+      "anyOf": [
+        {
+          "maximum": 1000000000000000.0,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Budget Max"
+    },
+    "currency": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Currency"
+    },
+    "timeline": {
+      "anyOf": [
+        {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Timeline"
+    },
+    "decision_maker": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Decision Maker"
+    },
+    "company": {
+      "anyOf": [
+        {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Company"
+    },
+    "location": {
+      "anyOf": [
+        {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Location"
+    },
+    "name": {
+      "anyOf": [
+        {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Name"
+    },
+    "email": {
+      "anyOf": [
+        {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Email"
+    },
+    "phone": {
+      "anyOf": [
+        {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Phone"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "evidence": {
+      "items": {
+        "maxLength": 4000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "missing": {
+      "items": {
+        "enum": [
+          "requirement",
+          "budget",
+          "currency",
+          "timeline",
+          "decision_maker"
+        ],
+        "type": "string"
+      },
+      "title": "Missing",
+      "type": "array"
+    },
+    "sensitive": {
+      "title": "Sensitive",
+      "type": "boolean"
+    },
+    "adversarial": {
+      "title": "Adversarial",
+      "type": "boolean"
+    },
+    "opt_out": {
+      "title": "Opt Out",
+      "type": "boolean"
+    },
+    "human_assistance": {
+      "title": "Human Assistance",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "requirement",
+    "budget_min",
+    "budget_max",
+    "currency",
+    "timeline",
+    "decision_maker",
+    "company",
+    "location",
+    "name",
+    "email",
+    "phone",
+    "confidence",
+    "evidence",
+    "missing",
+    "sensitive",
+    "adversarial",
+    "opt_out",
+    "human_assistance"
+  ],
+  "title": "Qualification",
+  "type": "object"
+}

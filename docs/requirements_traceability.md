@@ -1,6 +1,19 @@
 # Prewise requirements traceability
 
-P1–P3 are implemented. P2 and P3 passed hosted transactional checks with verified rollback. The table below this summary describes the full assignment. Later phases are planned. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
+P1–P4 are implemented. P2 and P3 passed hosted transactional checks with verified rollback. The table below this summary describes the full assignment. Later phases are planned. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
+
+## Verified Phase 4 coverage
+
+| Requirement | Implementation | Verification |
+| --- | --- | --- |
+| Official SDK, configurable model, two prompt versions | app/gemini.py, app/config.py, prompts/v1.txt, prompts/v2.txt | test_sdk_contract_and_api, test_complete_and_duplicate, [live trials](qualification.md) |
+| Strict shared schema and evidence checks | app/schemas.py, prompts/qualification.schema.json | test_schema, test_language_and_ambiguity, test_unsupported_output_after_repair |
+| Retry, repair and review | app/qualification.py, app/qualification_store.py | test_repair, test_classification, test_failure_preserves_lead, test_backoff |
+| Preserve supplied data and merge replies with a deadline | app/qualification.py, app/domain.py | test_preserve_supplied_facts, test_clarification_across_turns |
+| Prevent unsafe automation | app/capture.py, app/qualification.py | test_preflight, test_model_flags_suppress, test_reject_flagged_facts |
+| Persist snapshots, attempts and event leases | [qualification migration](../supabase/migrations/20261216170624_qualification.sql), app/qualification_store.py | test_parallel_replay, test_delayed_completion_does_not_reverse_reply, test_lease_crash_and_recovery |
+
+All named Phase 4 cases are in tests/test_qualification.py. The larger comparison dataset and final scoring evaluation are pending.
 
 ## Verified Phase 3 coverage
 
@@ -43,8 +56,8 @@ P2 stores supplied scores and reserves actions. P3 adds basic English phrase che
 | Local setup, typed responses, liveness and configuration | P1 complete | app/main.py, app/config.py, .env.example, requirements-dev.lock | test_service.py covers local overrides, metadata, docs, health, method rejection, OpenAPI, settings and redaction |
 | Independent repository, environment credentials and no secrets | P1, P10 | .gitignore, .env.example, app/config.py | Check Git root, ignored paths, template values, staged diff and reachable history for credentials before publishing |
 | Instagram and website simulation with one normalized schema | P3 | app/capture.py, app/domain.py | test_capture.py validates both channels and rejects missing identifiers |
-| Structured LLM extraction of need, budget, timeline, decision-maker, company, location and contact | P4 | app/qualification.py, app/schemas.py, prompts/v1/ | test_qualification.py compares typed fields to labelled fixtures and preserves unknowns |
-| Missing critical fields, one or two questions, replies and conservative timeout | P4–5 | app/qualification.py, app/workflow.py, app/scoring.py | test_clarification.py advances a fake clock and checks merged replies and question limit |
+| Structured LLM extraction of need, budget, timeline, decision-maker, company, location and contact | P4 | app/qualification.py, app/schemas.py, prompts/v1.txt | test_qualification.py compares typed fields to labelled fixtures and preserves unknowns |
+| Missing critical fields, one or two questions, replies and conservative timeout | P4–5 | app/qualification.py, app/schemas.py, planned app/scoring.py | test_clarification_across_turns checks the deadline, replies and question limit |
 | CRM ID, source, contact, extracted fields, score, reason, confidence, signals, status, owner, timestamps and history | P2, P5 | supabase/migrations/, app/crm.py | test_crm.py saves, reloads and compares complete records and history |
 | Code-enforced lifecycle including opt-out | P2, P5 | app/status.py, app/workflow.py | test_status.py exercises permitted and forbidden transitions |
 | Same person across channels | P2–3 | app/identity.py, app/crm.py | test_identity.py checks shared email or phone, conflicts and concurrent inserts |
@@ -53,7 +66,7 @@ P2 stores supplied scores and reserves actions. P3 adds basic English phrase che
 | Low confidence overrides automated routing | P5 | app/workflow.py | test_routing.py checks review ownership and blocked delivery |
 | Hot consultation conversation on simulated Google Meet | P6 | app/booking.py | test_booking.py checks proposed slot, reply and confirmed simulation |
 | Personalized Warm follow-up and Cold nurture or parking | P6 | app/actions.py, app/templates.py | test_routing.py checks personalization and no outbound action for parked leads |
-| LLM timeout and malformed output repair, bounded retries and fallback | P4, P7 | app/qualification.py, app/retry.py, app/error_queue.py | test_reliability.py injects timeout and invalid JSON through retry exhaustion |
+| LLM timeout and malformed output repair, bounded retries and fallback | P4, P7 | app/qualification.py, app/gemini.py, app/error_queue.py | test_qualification.py covers timeout, repair and review. Broader reliability testing is planned. |
 | CRM and delivery failure retries, fallback and durable queue | P2, P6–7 | app/crm.py, app/outbox.py, app/error_queue.py | test_reliability.py simulates outage, restart and safe replay |
 | Per-lead message limit and immediate opt-out suppression | P3–4, P6–7 | app/policy.py, app/outbox.py | test_policy.py covers pending sends, retries, cap boundary and opt-out on another channel |
 | Audit input, model output, decision, action, model and prompt version | P2, P4–7 | app/audit.py, supabase/migrations/ | test_audit.py verifies correlated masked records for success and failure |
@@ -65,10 +78,10 @@ P2 stores supplied scores and reserves actions. P3 adds basic English phrase che
 | Repeatable end-to-end evaluation with JSON and readable report | P9 | evaluation/run.py, evaluation/results.json, docs/evaluation.md | test_evaluation.py verifies isolation, case IDs and reproducible aggregation |
 | Overall accuracy, three-class confusion matrix, precision and recall per class, Hot recall protection | P9 | evaluation/metrics.py, docs/evaluation.md | test_metrics.py uses a hand-calculated matrix and reviews Hot false negatives |
 | Extraction accuracy, routing correctness, duplicate handling, latency and cost per lead | P9 | evaluation/metrics.py, evaluation/run.py | test_metrics.py checks field denominators, replay counts, timing and usage-based cost |
-| Compare two prompts or models on identical data, justify selection, analyze failures and changes | P4, P9 | prompts/v1/, prompts/v2/, docs/evaluation.md | test_evaluation.py checks identical case sets and variant IDs, manual comparison table and error review |
+| Compare two prompts or models on identical data, justify selection, analyze failures and changes | P4, P9 | prompts/v1.txt, prompts/v2.txt, planned docs/evaluation.md | test_evaluation.py checks identical case sets and variant IDs, manual comparison table and error review |
 | README with setup, architecture, stack justification and defended assumptions | P1 existing, P10 | README.md | Repeat installation from clean checkout and compare defaults to code |
 | Workflow diagram with agents, sources, CRM, scoring, actions, handover and failures | P1 design, P10 | docs/architecture.md | Render Mermaid and walk each branch against integration tests |
-| Versioned prompt pack, schemas and design notes | P4, P9 | prompts/v1/, prompts/v2/, prompts/README.md | test_prompts.py validates schemas and recorded versions |
+| Versioned prompt pack, schemas and design notes | P4, P9 | prompts/v1.txt, prompts/v2.txt, prompts/README.md | test_qualification.py validates the shared schema and prompt versions |
 | One-page business rubric with signals and weights | P5 | docs/scoring_rubric.md | Compare examples with test_scoring.py and check page count |
 | 1–2 page PRD with users, automation and handover boundaries, success metrics and risks | P10 | docs/prd.md | Manual coverage and length review |
 | 3–5 minute video of Hot, Warm, Cold and adversarial cases | P10 | docs/demo.md and approved recording link | Time playback and verify four complete journeys |

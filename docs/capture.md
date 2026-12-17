@@ -62,4 +62,4 @@ Messages contain 1–4000 characters after trimming. Identifiers are case-sensit
 | 422 | Invalid request | Correct the indicated field. |
 | 503 | Storage, queue or configuration unavailable | Preserve the event and retry unchanged after recovery. |
 
-Only a successful queue write receives 202. A queued reply is checked against the original conversation when the database is available. Missing targets move to blocked recovery. Audit logs contain identity field names. Full synthetic messages are stored in the private CRM for later qualification. No model is called, no score is computed and no messages are sent.
+Only a successful queue write receives 202. A queued reply is checked against the original conversation when the database is available. Missing targets move to blocked recovery. Audit logs contain identity field names. Full synthetic messages are stored in the private CRM for qualification. When configured, [Gemini qualification](qualification.md) follows capture. No score is computed and no messages are sent.

@@ -50,7 +50,10 @@ class LocalQueue:
                 key, payload = item
                 try:
                     command = Command.model_validate_json(self.cipher.decrypt(payload))
-                    repo.apply(command)
+                    result = repo.apply(command)
+                    # Do not acknowledge an active or abandoned qualification lease.
+                    if result.qualification_pending:
+                        break
                 except DatabaseUnavailable:
                     db.execute(
                         "update pending set attempts=attempts+1 where id=?", (key,)

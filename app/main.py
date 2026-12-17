@@ -22,7 +22,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     service = FastAPI(
         title="LeadFlow AI",
         version="0.1.0",
-        description="Phase 3 simulated lead capture and private CRM. Use the appropriate X-API-Key for each route group. No scoring or outbound messages.",
+        description="Phase 4 lead capture and Gemini qualification. Read qualification on GET /leads/{lead_id}. Use the appropriate X-API-Key for each route group. No scoring or outbound messages.",
     )
     service.state.settings = settings
 

@@ -4,6 +4,31 @@
 
 Uvicorn serves the FastAPI application in `app/main.py`. The application factory accepts validated settings for isolated tests. Pydantic defines the API responses and rejects invalid environment names at startup. Web startup does not open a database connection. The Phase 3 routes use the Phase 2 transaction and encrypted outage queue.
 
+## Phase 4 qualification
+
+```mermaid
+flowchart TD
+  C[Commit capture and activity] --> L{Claim event lease}
+  L -->|Existing result or active lease| D[Replay receipt]
+  L -->|Acquired| P{Safety checks}
+  P -->|Restricted| H[Suppress or hand over]
+  P -->|Eligible| G[Gemini with versioned prompt]
+  G --> V{Validate JSON and evidence}
+  V -->|One repair| G
+  G -->|Bounded transient retries| G
+  V -->|Valid| M[Lock lead and merge in capture order]
+  G -->|Permanent failure| H
+  V -->|Exhausted| H
+  H --> M
+  M --> S[Commit snapshot and per-event result]
+  S --> Q[Expose proposed questions or review state]
+  G -. Attempt metadata .-> A[Masked audit]
+```
+
+The authenticated API and encrypted replay path share app.persistence.workflow. First the CRM commits identity resolution and the original activity. Conflicts have no assigned lead and bypass Gemini. A short transaction claims the event. The adapter makes SDK calls outside database transactions with automatic SDK retries disabled. Each attempt has a separate sanitized audit record. A final row lock and claim token protect against concurrent or stale completions. The transaction updates the event result, snapshot, valid lifecycle state and any required review or cancellation.
+
+The projection folds validated events in activity order. It preserves trusted CRM fields, excludes flagged extractions and never turns extracted contact information into a deduplication identity. This reads the lead's completed history on each update and may need incremental projection at higher volume. The [prompt pack](../prompts/README.md) and [operating guide](qualification.md) describe evidence checks, error categories, expiry and recovery.
+
 ## Phase 3 capture boundary
 
 ```mermaid
@@ -25,7 +50,7 @@ flowchart LR
 
 Source-specific payloads produce NormalizedLeadEvent. The supplied object preserves sender assertions, including consent, independently of any future AI output. Username is metadata. Only sender ID and normalized contact identifiers participate in matching. Timestamps retain event time in UTC. Activity order uses ingestion time. A later submission can update current supplied fields without changing prior events.
 
-One opening event defines a conversation within a channel. A reply must reference an existing opening activity on the specified lead and source. A mismatch rolls back the event claim. The fingerprint includes the normalized input and target lead, so changes to routing rules do not invalidate retries. Event details are joined by activity ID. Conflicts remain unassigned and retain their supplied evidence on the claimed event for review. Replies preserve the current lifecycle until a future qualification step decides whether to requalify.
+One opening event defines a conversation within a channel. A reply must reference an existing opening activity on the specified lead and source. A mismatch rolls back the event claim. The fingerprint includes the normalized input and target lead, so changes to routing rules do not invalidate retries. Event details are joined by activity ID. Conflicts remain unassigned and retain their supplied evidence on the claimed event for review. After reply capture, the qualification workflow checks the lifecycle before reopening qualification.
 
 The trusted CRM key grants access to the single team. Simulators have a separate key. Failure to configure a strong, distinct key disables that group. Validation errors omit submitted values and private responses disable caching. See [capture contracts](capture.md).
 
@@ -63,12 +88,13 @@ flowchart TD
   N -->|New event| G{Consent and safety}
   G -->|Opt out| O[Suppress pending messages]
   G -->|Sensitive| H[Human queue]
-  G -->|Allowed| Q[Gemini extraction and schema validation]
-  Q --> C[(Supabase CRM and activity history)]
-  C -->|Missing facts| A[Ask up to two questions]
+  G -->|Allowed| C[(Persist capture in Supabase)]
+  C --> Q[Gemini extraction and schema validation]
+  Q --> U[Update qualification snapshot]
+  U -->|Missing facts| A[Ask up to two questions]
   A -->|Reply| N
   A -->|Timeout| S[Conservative scoring]
-  C -->|Ready| S
+  U -->|Ready| S
   S --> D{Confidence and policy}
   D -->|Low confidence| H
   D -->|Hot| B[Consultation conversation]
@@ -90,4 +116,4 @@ Use LangGraph to resume a conversation after a reply. Gemini extracts evidence f
 
 Use Postgres uniqueness constraints for source event IDs and normalized contact identities. A replay reuses the event result. A new event with a matching email or phone appends history to the same lead. Conflicting identities require review. Commit state changes and pending actions together, with a unique action key to prevent duplicate delivery on replay.
 
-Record masked input, validated output, model and prompt versions, decision and action. Tenacity will bound transient retries. Retry malformed extraction once with validation feedback. Keep a durable local failure queue available during CRM outages. Test failure recovery with injected provider errors before enabling delivery.
+Record masked input, validated output, model and prompt versions, decision and action. The qualification adapter bounds transient retries in Python. Retry malformed extraction once with validation feedback. Keep a durable local failure queue available during CRM outages. Test failure recovery with injected provider errors before enabling delivery.

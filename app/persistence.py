@@ -7,12 +7,21 @@ from app.config import Settings
 from app.crm import SupabaseRepository
 from app.domain import Command, Result
 from app.error_queue import LocalQueue
+from app.gemini import Gemini
+from app.qualification_store import QualifyingRepository
 
 
 def repository(settings: Settings) -> SupabaseRepository:
     if not settings.leadflow_database_url:
         raise ValueError("Set LEADFLOW_DATABASE_URL")
     return SupabaseRepository(settings.leadflow_database_url.get_secret_value())
+
+
+def workflow(settings: Settings) -> QualifyingRepository | SupabaseRepository:
+    db = repository(settings)
+    if settings.gemini_api_key:
+        return QualifyingRepository(db, settings, Gemini(settings))
+    return db
 
 
 def queue(settings: Settings) -> LocalQueue:
@@ -25,7 +34,7 @@ def queue(settings: Settings) -> LocalQueue:
 
 
 def save(command: Command, settings: Settings) -> Result:
-    return queue(settings).submit(repository(settings), command)
+    return queue(settings).submit(workflow(settings), command)
 
 
 if __name__ == "__main__":
@@ -35,8 +44,10 @@ if __name__ == "__main__":
     config = Settings()
     repo = repository(config)
     repo.verify()
-    print("Backend role verified. All nine CRM tables have RLS enabled. Capture columns available.")
+    print(
+        "Backend role verified. All nine CRM tables have RLS enabled. Capture and qualification columns available."
+    )
     if args.operation == "replay":
         local = queue(config)
-        print("Acknowledged", local.replay(repo))
+        print("Acknowledged", local.replay(workflow(config)))
         print("Pending and blocked", local.counts())

@@ -59,7 +59,7 @@ def require_key(scope: str):
 
 def get_repository(request: Request) -> Repository:
     try:
-        return persistence.repository(request.app.state.settings)
+        return persistence.workflow(request.app.state.settings)
     except ValueError:
         raise HTTPException(503, "database_not_configured") from None
 
@@ -212,13 +212,13 @@ def list_leads(
 
 @crm.get("/{lead_id}", responses=errors)
 def get_lead(lead_id: UUID, repo: Repo) -> Lead:
-    """Read the current CRM record."""
+    """Read the CRM record and qualification facts, missing fields, clarification questions, flags and deadline."""
     return repo.get(lead_id)
 
 
 @crm.get("/{lead_id}/activities", responses=errors)
 def activities(lead_id: UUID, repo: Repo) -> list[Activity]:
-    """Read chronological history including normalized messages and sender-supplied facts."""
+    """Read chronological history, sender-supplied fields and separate event extractions with original evidence."""
     return repo.history(lead_id)
 
 

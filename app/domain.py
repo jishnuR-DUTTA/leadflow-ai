@@ -13,6 +13,7 @@ from pydantic import (
 )
 
 from app.identity import normalize_email, normalize_phone
+from app.schemas import Qualification, Snapshot
 from app.status import Status
 
 Channel = Literal["instagram", "website"]
@@ -47,6 +48,7 @@ class Details(Model):
 
 
 class Lead(Details):
+    qualification: Snapshot | None = None
     id: UUID
     source: Channel
     source_history: list[Channel]
@@ -131,10 +133,12 @@ class Result(Model):
     lead_id: UUID | None
     outcome: Literal["applied", "conflict", "queued"]
     replay: bool = False
+    qualification_pending: bool = False
     conversation_id: str | None = None
 
 
 class Activity(Model):
+    extraction: Qualification | None = None
     event: NormalizedLeadEvent | None = None
     id: UUID
     lead_id: UUID

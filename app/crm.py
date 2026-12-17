@@ -55,7 +55,7 @@ def read_lead(tx: Transaction, key: str, lock: bool = False) -> Lead:
 
 def decode_lead(row: Any) -> Lead:
     data = dict(row)
-    for field in ("source_history", "source_ids", "signals"):
+    for field in ("source_history", "source_ids", "signals", "qualification"):
         if isinstance(data[field], str):
             data[field] = json.loads(data[field])
     return Lead.model_validate(data)
@@ -112,7 +112,7 @@ def persist(tx: Transaction, cmd: Command, old: Lead | None) -> Lead:
     check_transition(data["status"], status, cmd.reply)
     data.update(status=status, opted_out=status == Status.OUT, updated_at=now)
     lead = Lead.model_validate(data)
-    values = lead.model_dump(mode="json")
+    values = lead.model_dump(mode="json", exclude={"qualification"})
     for key in ("source_ids", "source_history", "signals"):
         if values[key] is not None:
             values[key] = json.dumps(values[key])
@@ -176,7 +176,7 @@ class SQLRepository:
         with self.transaction() as tx:
             read_lead(tx, str(lead_id))
             rows = tx.execute(
-                """select a.*, w.normalized_event as event from activities a
+                """select a.*, w.normalized_event as event, w.qualification_result from activities a
                    left join webhook_events w on w.activity_id=a.id and w.lead_id=a.lead_id
                    where a.lead_id=%s order by a.created_at,a.id""",
                 (str(lead_id),),
@@ -186,6 +186,11 @@ class SQLRepository:
                 data = dict(row)
                 if isinstance(data["event"], str):
                     data["event"] = json.loads(data["event"])
+                stored = data.pop("qualification_result")
+                if isinstance(stored, str):
+                    stored = json.loads(stored)
+                if stored:
+                    data["extraction"] = stored.get("extraction")
                 result.append(Activity.model_validate(data))
             return result
 
@@ -348,7 +353,7 @@ class SupabaseRepository(SQLRepository):
                 """).fetchone()
             if row["role"] != "leadflow_backend" or row["tables"] != 9:
                 raise RuntimeError("Unexpected CRM role or schema")
-            tx.execute("select id from leads limit 0")
+            tx.execute("select id, qualification from leads limit 0")
             tx.execute(
-                "select activity_id, normalized_event from webhook_events limit 0"
+                "select activity_id, normalized_event, qualification_result from webhook_events limit 0"
             )
