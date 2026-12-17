@@ -4,7 +4,7 @@ Phase 2 uses psycopg over PostgreSQL. The FastAPI service still starts without c
 
 ## Existing LeadFlow deployment
 
-All four migrations are already registered on the configured hosted project. Skip provisioning and use `python -m app.persistence verify` from the configured environment. Select the leadflow schema in Table Editor to see the nine tables. The local database connection references runtime/supabase-root.crt relative to the repository root. The queue key is a separate Fernet key. Never replace it with a Supabase API key.
+All five migrations are already registered on the configured hosted project. Skip provisioning and use `python -m app.persistence verify` from the configured environment. Select the leadflow schema in Table Editor to see the nine tables. The local database connection references runtime/supabase-root.crt relative to the repository root. The queue key is a separate Fernet key. Never replace it with a Supabase API key.
 
 ## Create a project manually
 
@@ -21,15 +21,17 @@ Skip this step if capture_events is already applied. Otherwise, with the adminis
 
 If qualification is absent from migration history, apply only the new file after capture_events. Use the administrator connection below and run `psql -W -d $admin -v ON_ERROR_STOP=1 -1 -f supabase/migrations/20261216170624_qualification.sql`. It adds five nullable columns across leads, webhook_events and audit_logs. It preserves existing RLS and privileges. Earlier rows stay unqualified until processed.
 
-## Apply all four migrations once on a fresh installation
+On an existing Phase 5 database, apply only [the actions migration](../supabase/migrations/20261217061939_actions.sql) in one transaction after [preflight](phase6_migration.md). Skip this on the configured project.
 
-Replace HOST and ADMIN below with the dashboard values. The database name defaults to postgres. Enter the admin password at the hidden prompt. The single transaction includes all four files. Stop on any error and inspect the cause before retrying.
+## Apply all five migrations once on a fresh installation
+
+Replace HOST and ADMIN below with the dashboard values. The database name defaults to postgres. Enter the admin password at the hidden prompt. The single transaction includes all five files. Stop on any error and inspect the cause before retrying.
 
 ```powershell
 $env:PGSSLMODE = 'verify-full'
 $env:PGSSLROOTCERT = "$HOME\supabase-root.crt"
 $admin = 'host=HOST port=5432 dbname=postgres user=ADMIN'
-psql -W -d $admin -v ON_ERROR_STOP=1 -1 -f supabase/migrations/20261216154715_crm.sql -f supabase/migrations/20261216154724_backend_access.sql -f supabase/migrations/20261216160403_capture_events.sql -f supabase/migrations/20261216170624_qualification.sql
+psql -W -d $admin -v ON_ERROR_STOP=1 -1 -f supabase/migrations/20261216154715_crm.sql -f supabase/migrations/20261216154724_backend_access.sql -f supabase/migrations/20261216160403_capture_events.sql -f supabase/migrations/20261216170624_qualification.sql -f supabase/migrations/20261217061939_actions.sql
 if ($LASTEXITCODE -ne 0) { throw 'Migration failed' }
 psql -W -d $admin
 ```
@@ -42,7 +44,7 @@ select tablename, rowsecurity from pg_tables where schemaname='leadflow' order b
 \q
 ```
 
-This manual installation does not write Supabase CLI migration history. Record all four filenames for this project and reconcile history before using CLI deployment. Do not apply these files twice. The first file uses SET LOCAL and requires a transaction. Schema ownership remains with the migration administrator.
+This manual installation does not write Supabase CLI migration history. Record all five filenames for this project and reconcile history before using CLI deployment. Do not apply these files twice. The first file uses SET LOCAL and requires a transaction. Schema ownership remains with the migration administrator.
 
 ## Configure and verify the backend
 
@@ -72,7 +74,7 @@ Expected output is `Backend role verified. All nine CRM tables have RLS enabled.
 
 ## Integration tests
 
-Use a separate disposable PostgreSQL cluster or Supabase test project. Apply all four files in order as above and configure a dedicated backend login. Tests create synthetic records and leave them for inspection. They never reset a schema. Do not use the development or production database. Plain PostgreSQL can use the same migration procedure without Supabase roles. TLS is mandatory for remote connections. A local-only test server may use a loopback hostname without TLS.
+Use a separate disposable PostgreSQL cluster or Supabase test project. Apply all five files in order as above and configure a dedicated backend login. Tests create synthetic records and leave them for inspection. They never reset a schema. Do not use the development or production database. Plain PostgreSQL can use the same migration procedure without Supabase roles. TLS is mandatory for remote connections. A local-only test server may use a loopback hostname without TLS.
 
 In a fresh PowerShell session at the repository root, enter the test DSN when prompted. The explicit test variable is read only from the process environment.
 

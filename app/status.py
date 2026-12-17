@@ -24,7 +24,19 @@ _ALLOWED = {
 }
 
 
-def check_transition(old: Status, new: Status, reply: bool = False) -> None:
+def check_transition(
+    old: Status,
+    new: Status,
+    reply: bool = False,
+    *,
+    operator_release: bool = False,
+    verified_consent: bool = False,
+) -> None:
+    if new == Status.QUALIFYING and (
+        (old == Status.OUT and verified_consent)
+        or (old == Status.REVIEW and operator_release)
+    ):
+        return
     if old == new:
         return
     if old != Status.OUT:

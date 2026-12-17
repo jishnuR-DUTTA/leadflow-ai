@@ -1,6 +1,7 @@
 from typing import Literal
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from pydantic import Field, SecretStr
+from pydantic import AwareDatetime, Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -25,3 +26,21 @@ class Settings(BaseSettings):
     leadflow_database_url: SecretStr | None = None
     leadflow_queue_key: SecretStr | None = None
     leadflow_queue_path: str = "runtime/fallback.sqlite3"
+
+    leadflow_actions_enabled: bool = True
+    leadflow_followup_hours: float = Field(24, ge=0, le=720)
+    leadflow_clarification_hours: float = Field(24, gt=0, le=720)
+    leadflow_booking_hours: float = Field(24, gt=0, le=168)
+    leadflow_message_limit: int = Field(3, ge=1, le=20)
+    leadflow_demo_slots: list[AwareDatetime] | None = None
+    leadflow_timezone: str = "Asia/Kolkata"
+    leadflow_worker_seconds: float = Field(15, ge=1, le=3600)
+
+    @field_validator("leadflow_timezone")
+    @classmethod
+    def zone(cls, value: str) -> str:
+        try:
+            ZoneInfo(value)
+        except ZoneInfoNotFoundError:
+            raise ValueError("Unknown demo timezone") from None
+        return value

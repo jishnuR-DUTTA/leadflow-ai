@@ -21,7 +21,13 @@ def repository(settings: Settings) -> SupabaseRepository:
 def workflow(settings: Settings) -> QualifyingRepository | SupabaseRepository:
     db = repository(settings)
     if settings.gemini_api_key:
-        return QualifyingRepository(db, settings, Gemini(settings), POLICY)
+        return QualifyingRepository(
+            db,
+            settings,
+            Gemini(settings),
+            POLICY,
+            actions=settings.leadflow_actions_enabled,
+        )
     return db
 
 
@@ -46,7 +52,7 @@ if __name__ == "__main__":
     repo = repository(config)
     repo.verify()
     print(
-        "Backend role verified. All nine CRM tables have RLS enabled. Capture and qualification columns available."
+        "Backend role verified. All nine CRM tables have RLS enabled. Capture, qualification and Phase 6 action columns available."
     )
     if args.operation == "replay":
         local = queue(config)

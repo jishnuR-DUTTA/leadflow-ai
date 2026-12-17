@@ -4,6 +4,43 @@
 
 Uvicorn serves the FastAPI application in `app/main.py`. The application factory accepts validated settings for isolated tests. Pydantic defines the API responses and rejects invalid environment names at startup. Web startup does not open a database connection. The Phase 3 routes use the Phase 2 transaction and encrypted outage queue.
 
+## Phase 6 actions and conversations
+
+```mermaid
+flowchart TD
+  A[Website, Instagram or CRM reply] --> B[Authenticate, validate, claim and resolve identity]
+  B -->|Replay| C[Existing receipt]
+  B -->|Conflict| H[(Human reviews)]
+  B --> D{Safe booking command in active conversation?}
+  D -->|Yes| E[Simulated booking provider]
+  E --> F[(Meeting and conversation state)]
+  D -->|No| G[LangGraph safety, Gemini extraction and Python scoring]
+  G --> I[Persist decision and plan actions]
+  I -->|Risk| H
+  I -->|Opt-out or hold| J[Cancel pending work]
+  I -->|Cold| K[Park]
+  I -->|Eligible| L[(Action outbox)]
+  F -->|Confirmation or new options| L
+  M[Worker or scoped local trigger] --> L
+  L --> N[Lock lead, claim due action and recheck policy]
+  N -->|Timer| O[Expire invitation or apply conservative route]
+  O -->|New work| L
+  N -->|Blocked| J
+  N -->|Eligible| P[Render template and simulate delivery]
+  P -->|Invitation| E
+  P --> Q[(Receipt, activity and masked audit)]
+  P -->|Transient| L
+  P -->|Terminal or uncertain| H
+  N -->|Message cap| H
+  H --> J
+  I -. Database failure .-> R[Encrypted capture replay]
+  R -. Manual replay .-> B
+```
+
+The [operating guide](phase6.md) defines commands, timers and review policy. The diagram below expands qualification. After event deduplication, booking_turn can finish an explicit selection under the claim token without Gemini. Otherwise enqueue_actions runs in the CRM projection transaction before audit. Booking decisions and follow-on work commit together. Slots come from the demo provider before an invitation is recorded. PostgreSQL enforces one active simulated reservation per lead and per start time.
+
+The worker claims each due row conditionally under the lead lock. A rollback leaves the action recoverable. The same lock serializes delivery, opt-out and operator controls. A worker outage leaves due rows in PostgreSQL. The encrypted local capture queue has its own manual replay command. See [migration safeguards](phase6_migration.md).
+
 ## Phase 5 LangGraph
 
 ```mermaid
@@ -39,7 +76,7 @@ The API validates source payloads before queue submission. The same [typed graph
 
 A lead row lock spans projection, policy, CRM updates and audit. The saved lease token fences stale workers. Rebuild extractions in UTC source-time order with capture order breaking ties. Before writing structured fields, inspect newer submissions and completed unflagged extractions under the same lock. Late forms may fill missing fields. Budget and currency are protected together. Consent withdrawals and sensitive flags always apply, including on older events. Supplied CRM fields take priority in the resulting snapshot. Contradictions between supplied and extracted fields or conflicting authority require review. Valid leads move through Qualifying to Scored. Clarification preserves the provisional score. A reply can reopen qualification under the existing transition rules. Review and opt-out cancel pending actions.
 
-No migration is required. The private lead columns store score, classification, explanation, confidence and signals. leads.qualification.workflow contains the versioned decision, timestamps, question history and expiry route. webhook_events.qualification_result.workflow snapshots each decision for its linked activity. Existing rows remain readable. No new grants or RLS changes are needed.
+Scoring alone requires no extra migration. The private lead columns store score, classification, explanation, confidence and signals. leads.qualification.workflow contains the versioned decision, timestamps, question history and expiry route. webhook_events.qualification_result.workflow snapshots each decision for its linked activity. Existing rows remain readable. No new grants or RLS changes are needed.
 
 The graph is synchronous and ephemeral. Its conditional branches terminate in a receipt or commit. External tracing is disabled. A masked workflow audit includes the trace ID, path, measured node durations before audit, outcome, dimension evidence labels, policy version and reason. Raw evidence remains in the private activity. Completed replays create no new records. Capture and conflict audits remain separate.
 
@@ -115,10 +152,10 @@ The backend uses psycopg for a single transaction across all affected records. T
 
 At READ COMMITTED an insert on the source and event ID waits for a competing claim. A matching replay returns the original lead ID and outcome. A changed payload with the same key fails. Internal updates use a separate event namespace. Sorted transaction advisory locks protect missing identities. Row locks serialize updates to an existing lead. A unique identity belongs to one lead and a lead has at most one value per kind. Channel IDs are case-sensitive and scoped to one configured account per channel. Supplied identifiers are accepted as evidence without ownership verification. Shared mailboxes can still produce false matches. No identifiers means a new lead per distinct event.
 
-A disagreement creates a review with candidate IDs and leaves candidate records untouched. The originating event ID points to the upstream system for investigation. No raw payload is retained in audit logs. Resolution is manual, including any ambiguous opt-out. Actions have globally unique keys. Opt-out cancels pending actions and is terminal. Sensitive flags bypass ordinary state progression and open review. A reply may return scored, sent, parked or closed leads to qualification. Human review cannot be reopened by an automated reply.
+A disagreement creates a review with candidate IDs and leaves candidate records untouched. The originating event ID points to the upstream system for investigation. No raw payload is retained in audit logs. Resolution is manual, including any ambiguous opt-out. Actions have globally unique keys. Opt-out cancels pending actions and persists until verified operator re-consent. Sensitive flags bypass ordinary state progression and open review. A reply may return scored, sent, parked or closed leads to qualification. Human review cannot be reopened by an automated reply.
 
 LocalQueue uses authenticated Fernet encryption and SQLite transactions. Replay acknowledges after commit and reuses the exact command ID. Repeated outages stop that replay pass. Invalid ciphertext and invalid commands stay blocked for inspection. Disk failures propagate to callers. This is a single-host recovery mechanism with no background worker. See [operations](supabase.md).
 
 ## Later phases
 
-Delivery remains planned. Future actions must recheck opt-out and message caps, then use a unique action key before simulated delivery. Phase 9 will evaluate classification, safety, latency and cost across a labelled dataset.
+Phase 9 will evaluate classification, safety, latency and cost across a labelled dataset.

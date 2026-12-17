@@ -1,5 +1,7 @@
 # Capture and replies
 
+With qualification and actions enabled, eligible events can queue simulated messages. See the [Phase 6 worker guide](phase6.md) for processing and suppression.
+
 ## Run a synthetic conversation
 
 Apply the [database migrations](supabase.md) and set the database connection and queue key first. The configured development project already has the capture migration. For a fresh installation, set two different random secrets named LEADFLOW_WEBHOOK_KEY and LEADFLOW_CRM_KEY in the ignored .env.local file. Use at least 32 characters each. This one-time PowerShell command generates missing keys without printing them. If you copied blank settings, remove the two blank lines first.

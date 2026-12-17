@@ -1,8 +1,10 @@
 # Gemini qualification and verification
 
+With qualification and actions enabled, eligible events can queue simulated messages. See the [Phase 6 worker guide](phase6.md) for processing and suppression.
+
 ## Configuration
 
-Use the independent project root. Install requirements-dev.lock and apply the [four database migrations](supabase.md) on a new environment. The configured development project already has them. Settings load .env, then .env.local, then process variables. Keep secrets out of Git and restart after changing them.
+Use the independent project root. Install requirements-dev.lock and apply the [five database migrations](supabase.md) on a new environment. The configured development project already has them. Settings load .env, then .env.local, then process variables. Keep secrets out of Git and restart after changing them.
 
 | Variable | Default | Effect |
 | --- | --- | --- |

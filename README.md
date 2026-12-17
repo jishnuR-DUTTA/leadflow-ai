@@ -1,6 +1,6 @@
 # LeadFlow AI
 
-LeadFlow AI is a Prewise Digital take-home project for qualifying technology services enquiries. **Phase 5 is implemented.** The FastAPI service captures simulated Instagram and website enquiries, stores their supplied facts in PostgreSQL and links replies to a conversation. Metadata and health remain public. Capture and CRM operations require separate API keys. Gemini qualifies captured messages when configured. LangGraph coordinates deterministic scoring and routing. All outbound delivery remains planned.
+LeadFlow AI is a Prewise Digital take-home project for qualifying technology services enquiries. **Phases 1–6 are implemented.** The FastAPI service captures simulated Instagram and website enquiries, stores their supplied facts in PostgreSQL and links replies to a conversation. Metadata and health remain public. Capture and CRM operations require separate API keys. Gemini qualifies captured messages when configured. LangGraph coordinates deterministic scoring and routing. A separate worker records simulated messages and consultation bookings. No customers or calendars are contacted.
 
 [Run the PowerShell walkthrough](docs/capture.md) · [Instagram sample](examples/instagram.json) · [Website sample](examples/website.json) · [Reply sample](examples/reply.json)
 
@@ -35,13 +35,27 @@ FastAPI derives OpenAPI responses from Pydantic models. Pydantic Settings valida
 
 requirements.txt pins direct runtime dependencies. requirements-dev.txt adds the test client and pytest. The development lock pins both sets and transitive packages. After an intentional dependency change, regenerate with `uv pip compile --universal --python-version 3.12 --no-header requirements-dev.txt -o requirements-dev.lock` and test both interpreters.
 
+## Phase 6 actions
+
+[Swagger payloads, scheduling, templates and handover](docs/phase6.md) · [Workflow](docs/architecture.md) · [Migration and rollback](docs/phase6_migration.md)
+
+Apply the [five migrations](docs/supabase.md) on fresh installations. The connected project is upgraded. Configure the existing database, queue, CRM, webhook and Gemini secrets. No new credentials are needed. With LEADFLOW_ACTIONS_ENABLED=true, qualified events can create durable work. Start the API as above. In another PowerShell window in the same folder, choose one worker mode.
+
+```powershell
+.\.venv\Scripts\python.exe -m app.worker once
+# Or poll until Ctrl+C
+.\.venv\Scripts\python.exe -m app.worker run
+```
+
+The CLI considers all due actions in the configured CRM. Use POST /actions/process with one lead_id in local Swagger for an isolated demo. With no worker or manual processing, timed jobs stay in PostgreSQL. Hot leads can select a simulated slot, Warm follow-ups default to 24 hours and Cold leads are parked. Review and opt-out block outreach across channels.
+
 ## Phase 5 scoring and routing
 
 [One-page rubric](docs/scoring_rubric.md) · [Swagger and live verification](docs/phase5.md) · [LangGraph diagram](docs/architecture.md#phase-5-langgraph)
 
 With Gemini configured, the authenticated webhooks and reply endpoint run a single graph. Python computes a repeatable score from grounded evidence and the [versioned configuration](app/scoring_v1.json). The model has no control over weights, thresholds or actions. Scores of 75 and up are Hot, 40–74 Warm and below 40 Cold. Review is independent of grade so a promising but uncertain enquiry stays visible to a human. Confidence is heuristic. Demo budget cutoffs are internal assumptions only.
 
-Read score, classification and confidence on GET /leads/{lead_id}. Inspect qualification.workflow for the breakdown, evidence labels, routing decision and timestamps. Use qualification.effective_route for the current intent after a clarification deadline. Activities preserve the earlier decision and private supporting quotes. No new migration or secrets are needed after Phase 4. Existing records are scored on a new eligible event. No scheduler, booking or delivery runs.
+Read score, classification and confidence on GET /leads/{lead_id}. Inspect qualification.workflow for the breakdown, evidence labels, routing decision and timestamps. Use qualification.effective_route for the current intent after a clarification deadline. Activities preserve the earlier decision and private supporting quotes. Existing records are scored on a new eligible event. Phase 6 consumes these intents.
 
 Revision 1.1 checks explicit opt-outs before Gemini, excludes negated signals and routes no-purchase statements to review even when the remaining score is Hot. Exact quoted budgets use the same criteria as form values. Newer event times protect existing facts from late submissions. See [acceptance retest](docs/phase5.md#acceptance-retest).
 
@@ -80,15 +94,15 @@ Use app.persistence.save with a typed app.domain.Command and Settings for a dura
 
 Email is lowercased and trimmed without removing aliases. Ten-digit mobile numbers starting with 6–9 assume India (+91) for this demo. Other numbers require an explicit international prefix. Names never establish identity. Conflicts create a human review without changing either lead. Unknown fields remain null. Updates omit nulls and preserve known facts.
 
-## Reproduce the Phase 5 checks
+## Reproduce the Phase 6 checks
 
-Run the 178 credential-free tests with `.\.venv\Scripts\python.exe -m pytest -q -m "not postgres"`. The test repository uses in-memory SQLite. To include the 83 PostgreSQL cases, follow the [disposable database instructions](docs/supabase.md#integration-tests), set LEADFLOW_TEST_DATABASE_URL in the test process, then run `.\.venv\Scripts\python.exe -m pytest -q -W error`. Without that variable the PostgreSQL cases skip. Do not point the full suite at the hosted CRM because integration tests persist fixtures.
+Run the 209 credential-free tests with `.\.venv\Scripts\python.exe -m pytest -q -m "not postgres"`. The test repository uses in-memory SQLite. To include the 114 PostgreSQL cases, follow the [disposable database instructions](docs/supabase.md#integration-tests), set LEADFLOW_TEST_DATABASE_URL in the test process, then run `.\.venv\Scripts\python.exe -m pytest -q -W error`. Without that variable the PostgreSQL cases skip. Do not point the full suite at the hosted CRM because integration tests persist fixtures.
 
-All 261 tests passed on both Python 3.12.16 and 3.13.5 using PostgreSQL 19. The automated suite uses mocked Gemini responses. A separate [live smoke test](docs/phase5.md) covered five initial enquiries. The revision 1.1 retest verified ten events across eight synthetic leads on Supabase.
+All 323 tests passed on both Python 3.12.16 and 3.13.5 using PostgreSQL 19. The automated suite uses mocked Gemini responses. The [Phase 6 live run](docs/phase6.md#verification) covers seven synthetic leads. An earlier [live smoke test](docs/phase5.md) covered five initial enquiries. The revision 1.1 retest verified ten events across eight synthetic leads on Supabase.
 
 ## Planned work
 
-Phases 6–10 cover outreach, reliability, an optional dashboard and evaluation. The hosted Supabase CRM is configured locally. The qualification workflow has no automated delivery.
+Phases 7–10 cover broader reliability testing, an optional dashboard, evaluation and submission materials.
 
 PostgreSQL constraints protect against concurrent duplicates. LangGraph coordinates replies. Python enforces scoring and routing rules. Simulated delivery keeps synthetic demonstrations repeatable and avoids contacting customers. The two-question maximum limits friction. An unanswered clarification expires after 24 hours with a conservative fallback intent. Both defaults require evaluation.
 

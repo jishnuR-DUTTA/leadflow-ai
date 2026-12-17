@@ -186,7 +186,7 @@ def reply(
                     "event_id": "reply-300",
                     "source": "website",
                     "conversation_id": "web-200",
-                    "message": "Our catalogue has 120 items.",
+                    "message": "Slot 1",
                     "timestamp": "2026-12-16T11:15:00+05:30",
                 }
             ]
@@ -223,13 +223,16 @@ def activities(lead_id: UUID, repo: Repo) -> list[Activity]:
 
 
 def install(service: FastAPI) -> None:
+    from app.action_api import router
+
+    service.include_router(router)
     service.include_router(hooks)
     service.include_router(crm)
 
     @service.middleware("http")
     async def private_responses(request: Request, call_next):
         response = await call_next(request)
-        if request.url.path.startswith(("/leads", "/webhooks")):
+        if request.url.path.startswith(("/leads", "/webhooks", "/reviews", "/actions")):
             response.headers["Cache-Control"] = "no-store"
         return response
 

@@ -1,6 +1,6 @@
 # LeadFlow AI acceptance plan
 
-Phases 1–5 are implemented. Hosted migrations through qualification are applied. Phases 6–10 are planned. Each phase requires tests or documented manual verification, an updated [traceability matrix](docs/requirements_traceability.md) and an [AI usage entry](docs/ai_usage.md) for any assistance.
+Phases 1–6 are implemented. Hosted migrations through actions are applied. Phases 7–10 are planned. Each phase requires tests or documented manual verification, an updated [traceability matrix](docs/requirements_traceability.md) and an [AI usage entry](docs/ai_usage.md) for any assistance.
 
 | Phase | Exit criteria |
 | --- | --- |
@@ -15,15 +15,22 @@ Phases 1–5 are implemented. Hosted migrations through qualification are applie
 | 9 · Evaluation | Validate all seven dataset minimums. Run two variants on identical isolated inputs. Recompute all metrics from case-level JSON and compare with the report. Account for Hot misses, latency, costs and fixes. |
 | 10 · Review and demo | Rehearse clean installation and walkthrough. Check every deliverable and duration against the matrix. Inspect Git history and files for private data. Obtain approval before publishing or submitting links. |
 
+## Phase 6 acceptance · 2026-12-17
+
+- Verify one simulated reservation under concurrent selection, replay, ambiguous input, cancellation and rescheduling. Never issue real links.
+- Verify personalized Warm scheduling, Cold parking and reopening, clarification expiry and re-scoring. Require persisted receipts and conversation history.
+- Verify authenticated handover, explicit release and re-consent, rolling limits and opt-out at execution. Exercise rollback, bounded retries, restart and concurrent claims.
+- Run the complete regression suite on both supported interpreters and compare synthetic live Gemini decisions with hosted records. See [results and limitations](docs/phase6.md#verification) and [coverage](docs/requirements_traceability.md).
+
 ## Phase 5 acceptance retest · 2026-12-17
 
-The five original audit findings are covered by 59 additional regression cases. Both supported interpreters passed all 261 cases, including 83 local PostgreSQL cases. The [retest record](docs/phase5.md#acceptance-retest) distinguishes live Gemini, hosted persistence and isolated replay. The [traceability table](docs/requirements_traceability.md#phase-5-acceptance-corrections) links each fix to tests. No Phase 6 delivery was implemented.
+The five original audit findings are covered by 59 additional regression cases. Both supported interpreters passed all 261 cases, including 83 local PostgreSQL cases. The [retest record](docs/phase5.md#acceptance-retest) distinguishes live Gemini, hosted persistence and isolated replay. The [traceability table](docs/requirements_traceability.md#phase-5-acceptance-corrections) links each fix to tests. This retest preceded Phase 6.
 
 ## Initial Phase 5 acceptance record for 2026-12-17
 
 - 202 tests passed per interpreter on Python 3.12 and 3.13, including 125 existing cases. The credential-free subset passed 136 tests. A disposable PostgreSQL database covered 66 cases.
 - [Scoring](docs/scoring_rubric.md) covers bounds, all six dimensions and thresholds. [LangGraph](docs/architecture.md) covers replay, concurrency, clarification, expiry, failure recovery, safety and routing. Existing private JSON fields hold decision history. No migration was needed.
-- [Hosted verification](docs/phase5.md) confirmed all five synthetic routes. Four valid Gemini extractions and one preflight block were persisted. Phase 6 delivery has not started. Phase 9 evaluation remains pending.
+- [Hosted verification](docs/phase5.md) confirmed all five synthetic routes. Four valid Gemini extractions and one preflight block were persisted. Phase 9 evaluation remains pending.
 
 ## Phase 4 acceptance record for 2026-12-16
 

@@ -39,6 +39,13 @@ class SQLiteRepository(SQLRepository):
             )[0]
         )
 
+        migration6 = next(migration.parent.glob("*_actions.sql")).read_text()
+        self.db.executescript(
+            migration6.split("-- BEGIN PORTABLE ACTIONS")[1].split(
+                "-- END PORTABLE ACTIONS"
+            )[0]
+        )
+
     @contextmanager
     def transaction(self) -> Iterator["SQLiteRepository"]:
         with self.db:

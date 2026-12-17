@@ -151,7 +151,17 @@ def test_capture_and_reply(api, repo):
     assert api.post(path + "/reply", json=reply, headers=CRM).status_code == 201
     repeated = api.post(path + "/reply", json=reply, headers=CRM)
     assert repeated.status_code == 200 and repeated.json()["replay"]
-    assert api.get("/leads?limit=1", headers=CRM).json()[0]["id"] == key
+    # Expiry tests can leave future-dated fixtures in the shared test database.
+    # Check the exact row position and one-row page against the persisted order.
+    with repo.transaction() as tx:
+        position = tx.execute(
+            """select count(*) as n from leads where updated_at >
+            (select updated_at from leads where id=%s)
+            or (updated_at=(select updated_at from leads where id=%s) and id<%s)""",
+            (key, key, key),
+        ).fetchone()["n"]
+    page = api.get(f"/leads?limit=1&offset={position}", headers=CRM).json()
+    assert len(page) == 1 and page[0]["id"] == key
     record = api.get(path, headers=CRM).json()
     assert record["source_history"] == ["instagram", "website"]
     assert record["score"] is None and record["requirement"] is None

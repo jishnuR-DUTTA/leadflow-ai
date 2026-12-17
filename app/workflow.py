@@ -4,7 +4,7 @@ import json
 import re
 import time
 from contextlib import ExitStack
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from itertools import pairwise
 from typing import TypedDict
 from uuid import UUID, uuid4
@@ -12,8 +12,9 @@ from uuid import UUID, uuid4
 from langgraph.graph import END, START, StateGraph
 from langsmith import tracing_context
 
+from app.actions import Reference, booking_reply, plan
 from app.capture import as_command
-from app.crm import DatabaseUnavailable, insert
+from app.crm import DatabaseUnavailable, insert, read_lead
 from app.decisions import Confidence, Decision, Route, Score
 from app.domain import Command, Lead, Result
 from app.qualification import Outcome, run
@@ -46,6 +47,7 @@ class State(TypedDict, total=False):
     routing: Route
     proposed: list[str]
     error: str | None
+    booking_handled: bool
     stale: bool
     status: Status
 
@@ -186,6 +188,18 @@ def process(repo: QualifyingRepository, command: Command) -> Result:
         receipt, lead, cached = repo.claim(s["command"], s["receipt"], trace)
         return {"receipt": receipt, "lead": lead}
 
+    def booking_turn(s):
+        return {
+            "booking_handled": booking_reply(
+                repo, s["command"], str(s["lead_id"]), trace, repo.booking
+            )
+        }
+
+    def enqueue_actions(s):
+        lead = read_lead(tx, str(s["lead_id"]))
+        plan(tx, lead, Reference.of(event), s["routing"], s["now"], cfg)
+        return {}
+
     def qualify(s):
         if cached:
             item = cached["extraction"]
@@ -288,6 +302,8 @@ def process(repo: QualifyingRepository, command: Command) -> Result:
 
     def routing(s):
         q = s["snapshot"]
+        if repo.actions and q.deadline:
+            q.deadline = s["now"] + timedelta(hours=cfg.leadflow_clarification_hours)
         proposed = questions(s["lead"], q, s["now"])
         decision = route(
             s["flags"], s["confidence"], s["result"], bool(q.questions), policy
@@ -312,7 +328,10 @@ def process(repo: QualifyingRepository, command: Command) -> Result:
                 "review": "human_review",
             }.get(q.state, "qualify")
         )
-        status = transition(s["lead"], command.reply, intent, bool(s["result"]))
+        reopen = repo.actions and s["lead"].status in (Status.SENT, Status.PARKED)
+        status = transition(
+            s["lead"], command.reply or reopen, intent, bool(s["result"])
+        )
         if policy:
             old = s["lead"].qualification
             previous = old.workflow if old else None
@@ -398,8 +417,15 @@ def process(repo: QualifyingRepository, command: Command) -> Result:
     graph.add_conditional_edges(
         "persist_lead", lambda s: "deduplicate" if s["lead_id"] else END
     )
+    if repo.actions:
+        node("booking_turn", booking_turn)
+        node("enqueue_actions", enqueue_actions)
+        graph.add_conditional_edges(
+            "booking_turn", lambda s: END if s["booking_handled"] else "qualify"
+        )
     graph.add_conditional_edges(
-        "deduplicate", lambda s: "qualify" if s["lead"] else END
+        "deduplicate",
+        lambda s: ("booking_turn" if repo.actions else "qualify") if s["lead"] else END,
     )
     chain("qualify", "validate_qualification")
     graph.add_conditional_edges(
@@ -425,7 +451,10 @@ def process(repo: QualifyingRepository, command: Command) -> Result:
     for branch in branches:
         node(branch, prepare)
         chain(branch, "crm_update")
-    chain("crm_update", "audit", END)
+    if repo.actions:
+        chain("crm_update", "enqueue_actions", "audit", END)
+    else:
+        chain("crm_update", "audit", END)
 
     with tracing_context(enabled=False), stack:
         try:

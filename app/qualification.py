@@ -48,7 +48,7 @@ def preflight(event: NormalizedLeadEvent, lead: Lead) -> list[str]:
     flags = []
     if lead.opted_out or requests_opt_out(event):
         flags.append("opt_out")
-    if HUMAN.search(event.message):
+    if (lead.automation and lead.automation.takeover) or HUMAN.search(event.message):
         flags.append("human_assistance")
     if (
         lead.status == Status.REVIEW

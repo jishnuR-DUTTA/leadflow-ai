@@ -12,6 +12,7 @@ from pydantic import (
     model_validator,
 )
 
+from app.booking import Automation
 from app.decisions import Decision
 from app.identity import normalize_email, normalize_phone
 from app.schemas import Qualification, Snapshot
@@ -49,6 +50,7 @@ class Details(Model):
 
 
 class Lead(Details):
+    automation: Automation | None = None
     qualification: Snapshot | None = None
     id: UUID
     source: Channel

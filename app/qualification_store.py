@@ -4,6 +4,7 @@ import json
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
+from app.booking import BookingProvider
 from app.config import Settings
 from app.crm import SQLRepository, Transaction, insert, read_lead, reserve_action
 from app.domain import Activity, Command, Lead, Result
@@ -21,7 +22,12 @@ class QualifyingRepository:
         settings: Settings,
         provider: Provider,
         policy: Policy | None = None,
+        *,
+        actions: bool = False,
+        booking: BookingProvider | None = None,
     ):
+        self.booking = booking
+        self.actions = actions
         self.policy = policy
         self.db = db
         self.settings = settings
@@ -140,10 +146,10 @@ class QualifyingRepository:
         if not saved.rowcount:
             return
         rows = tx.execute(
-            """select w.qualification_result, w.normalized_event->>'timestamp' as event_time,
+            """select a.created_at,w.qualification_result, w.normalized_event->>'timestamp' as event_time,
                        w.normalized_event->>'message' as message from webhook_events w
                 join activities a on a.id=w.activity_id where w.lead_id=%s
-                and w.qualification_result is not null and w.qualification_result->'pending' is null order by a.created_at,a.id""",
+                and w.qualification_result->'booking_event' is null and w.qualification_result is not null and w.qualification_result->'pending' is null order by a.created_at,a.id""",
             (key,),
         )
         # Equal source times retain the database's capture order. Only the
@@ -152,6 +158,16 @@ class QualifyingRepository:
         for row in sorted(rows, key=lambda r: datetime.fromisoformat(r["event_time"])):
             stored = row["qualification_result"]
             item = json.loads(stored) if isinstance(stored, str) else stored
+            created = row["created_at"]
+            if isinstance(created, str):
+                created = datetime.fromisoformat(created)
+            if (
+                lead.automation
+                and lead.automation.resumed_at
+                and created <= lead.automation.resumed_at
+                and (item["flags"] or item["error"])
+            ):
+                continue
             records.append({**item, "message": row["message"]})
         snapshot = summarize(
             lead,

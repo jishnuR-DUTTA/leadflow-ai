@@ -49,7 +49,7 @@ CASES = [
 
 
 def main():
-    cfg = Settings()
+    cfg = Settings(leadflow_actions_enabled=False)
     db = repository(cfg)
     db.verify()
     headers = {"X-API-Key": cfg.leadflow_webhook_key.get_secret_value()}

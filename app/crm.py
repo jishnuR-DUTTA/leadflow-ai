@@ -55,7 +55,13 @@ def read_lead(tx: Transaction, key: str, lock: bool = False) -> Lead:
 
 def decode_lead(row: Any) -> Lead:
     data = dict(row)
-    for field in ("source_history", "source_ids", "signals", "qualification"):
+    for field in (
+        "source_history",
+        "source_ids",
+        "signals",
+        "qualification",
+        "automation",
+    ):
         if isinstance(data[field], str):
             data[field] = json.loads(data[field])
     return Lead.model_validate(data)
@@ -145,7 +151,7 @@ def persist(tx: Transaction, cmd: Command, old: Lead | None) -> Lead:
     check_transition(data["status"], status, cmd.reply)
     data.update(status=status, opted_out=status == Status.OUT, updated_at=now)
     lead = Lead.model_validate(data)
-    values = lead.model_dump(mode="json", exclude={"qualification"})
+    values = lead.model_dump(mode="json", exclude={"qualification", "automation"})
     for key in ("source_ids", "source_history", "signals"):
         if values[key] is not None:
             values[key] = json.dumps(values[key])
@@ -170,9 +176,9 @@ def reserve_action(tx: Transaction, cmd: Command, lead: Lead) -> None:
     key = str(lead.id)
     if lead.status in (Status.OUT, Status.REVIEW, Status.CLOSED, Status.PARKED):
         tx.execute(
-            """update outbound_actions set state='cancelled'
+            """update outbound_actions set state='cancelled',completed_at=%s,last_error='control_hold'
                       where lead_id=%s and state='pending'""",
-            (key,),
+            (lead.updated_at.isoformat(), key),
         )
         return
     if action := cmd.action:
@@ -387,7 +393,12 @@ class SupabaseRepository(SQLRepository):
                 """).fetchone()
             if row["role"] != "leadflow_backend" or row["tables"] != 9:
                 raise RuntimeError("Unexpected CRM role or schema")
-            tx.execute("select id, qualification from leads limit 0")
+            tx.execute("select id, qualification, automation from leads limit 0")
+            tx.execute(
+                "select due_at, delivery_id, attempts,details from outbound_actions limit 0"
+            )
+            tx.execute("select details from meetings limit 0")
+            tx.execute("select details from human_reviews limit 0")
             tx.execute(
                 "select activity_id, normalized_event, qualification_result from webhook_events limit 0"
             )
