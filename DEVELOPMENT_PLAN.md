@@ -1,6 +1,6 @@
 # LeadFlow AI acceptance plan
 
-Phases 1–4 are implemented. Hosted migrations through qualification are applied. Phases 5–10 are planned. Each phase requires tests or documented manual verification, an updated [traceability matrix](docs/requirements_traceability.md) and an [AI usage entry](docs/ai_usage.md) for any assistance.
+Phases 1–5 are implemented. Hosted migrations through qualification are applied. Phases 6–10 are planned. Each phase requires tests or documented manual verification, an updated [traceability matrix](docs/requirements_traceability.md) and an [AI usage entry](docs/ai_usage.md) for any assistance.
 
 | Phase | Exit criteria |
 | --- | --- |
@@ -8,12 +8,22 @@ Phases 1–4 are implemented. Hosted migrations through qualification are applie
 | 2 · CRM (verified locally) | Apply Supabase PostgreSQL migrations to a disposable database. Round-trip all required fields and history. Reject illegal transitions. Exercise concurrent identity, event and action uniqueness and transaction rollback. |
 | 3 · Capture (verified) | Normalize both simulated payloads. Reject malformed input. Match shared contact across channels, flag conflicts and replay event IDs without extra records. Check suppression and immediate review before qualification. |
 | 4 · Qualification (verified) | Validate both versioned Gemini prompts against a shared schema. Test missing fields, repair, timeout, reply merge and conservative no-reply behavior with a controlled clock. Guard clarification sends. |
-| 5 · Scoring | Run LangGraph paths with deterministic weights. Verify thresholds on both sides, reasons, evidence, confidence and human overrides. Review the one-page rubric against boundary cases. |
+| 5 · Scoring (verified) | Run LangGraph paths with deterministic weights. Verify thresholds on both sides, reasons, evidence, confidence and human overrides. Review the one-page rubric against boundary cases. |
 | 6 · Actions | Demonstrate a multi-turn simulated Meet booking, personalized Warm message and Cold parking. Verify template facts, cap, opt-out, replay and handover before any delivery. |
 | 7 · Reliability | Inject all four failure classes, observe bounded retries and safe fallback, restart and replay queued work without duplicate delivery. Inspect masked audit records. Run injection and sensitive-case regressions across channels. |
 | 8 · Optional dashboard | Show lead timeline, evidence, handovers, error queue and simulated delivery labels in Streamlit. Reconcile displayed records with synthetic fixtures. |
 | 9 · Evaluation | Validate all seven dataset minimums. Run two variants on identical isolated inputs. Recompute all metrics from case-level JSON and compare with the report. Account for Hot misses, latency, costs and fixes. |
 | 10 · Review and demo | Rehearse clean installation and walkthrough. Check every deliverable and duration against the matrix. Inspect Git history and files for private data. Obtain approval before publishing or submitting links. |
+
+## Phase 5 acceptance retest · 2026-12-17
+
+The five original audit findings are covered by 59 additional regression cases. Both supported interpreters passed all 261 cases, including 83 local PostgreSQL cases. The [retest record](docs/phase5.md#acceptance-retest) distinguishes live Gemini, hosted persistence and isolated replay. The [traceability table](docs/requirements_traceability.md#phase-5-acceptance-corrections) links each fix to tests. No Phase 6 delivery was implemented.
+
+## Initial Phase 5 acceptance record for 2026-12-17
+
+- 202 tests passed per interpreter on Python 3.12 and 3.13, including 125 existing cases. The credential-free subset passed 136 tests. A disposable PostgreSQL database covered 66 cases.
+- [Scoring](docs/scoring_rubric.md) covers bounds, all six dimensions and thresholds. [LangGraph](docs/architecture.md) covers replay, concurrency, clarification, expiry, failure recovery, safety and routing. Existing private JSON fields hold decision history. No migration was needed.
+- [Hosted verification](docs/phase5.md) confirmed all five synthetic routes. Four valid Gemini extractions and one preflight block were persisted. Phase 6 delivery has not started. Phase 9 evaluation remains pending.
 
 ## Phase 4 acceptance record for 2026-12-16
 

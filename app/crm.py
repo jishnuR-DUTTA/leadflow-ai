@@ -81,6 +81,39 @@ def resolve(tx: Transaction, cmd: Command) -> tuple[list[str], Lead | None, bool
     return keys, lead, conflict
 
 
+def fresh_details(tx: Transaction, cmd: Command, old: Lead | None) -> dict:
+    """Called under the lead lock. A late capture can fill gaps but cannot replace newer facts."""
+    fields = cmd.details.model_dump(exclude_none=True)
+    if not old or not cmd.capture or not fields:
+        return fields
+    rows = tx.execute(
+        """select normalized_event->>'timestamp' as event_time,
+                  normalized_event->'supplied' as supplied,
+                  qualification_result->'extraction' as extraction,
+                  qualification_result->'flags' as flags
+           from webhook_events where lead_id=%s and normalized_event is not null""",
+        (str(old.id),),
+    )
+    for row in rows:
+        if datetime.fromisoformat(row["event_time"]) <= cmd.capture.timestamp:
+            continue
+        protected = set()
+        for source in ("supplied", "extraction"):
+            if source == "extraction" and row["flags"] not in ([], "[]"):
+                continue
+            values = row[source]
+            if isinstance(values, str):
+                values = json.loads(values)
+            protected.update(k for k, v in (values or {}).items() if v is not None)
+        for name in protected:
+            fields.pop(name, None)
+        # Never bind a late currency to a newer amount or vice versa.
+        if protected.intersection({"budget", "currency", "budget_min", "budget_max"}):
+            fields.pop("budget", None)
+            fields.pop("currency", None)
+    return fields
+
+
 def persist(tx: Transaction, cmd: Command, old: Lead | None) -> Lead:
     now = datetime.now(UTC)
     if old:
@@ -105,7 +138,7 @@ def persist(tx: Transaction, cmd: Command, old: Lead | None) -> Lead:
         data["email"] = cmd.email
     if cmd.phone:
         data["phone"] = cmd.phone
-    data.update(cmd.details.model_dump(exclude_none=True))
+    data.update(fresh_details(tx, cmd, old))
     status = cmd.status or data["status"]
     if cmd.sensitive and status != Status.OUT and not (old and old.opted_out):
         status = Status.REVIEW
@@ -191,6 +224,7 @@ class SQLRepository:
                     stored = json.loads(stored)
                 if stored:
                     data["extraction"] = stored.get("extraction")
+                    data["workflow"] = stored.get("workflow")
                 result.append(Activity.model_validate(data))
             return result
 

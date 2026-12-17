@@ -1,6 +1,26 @@
 # Prewise requirements traceability
 
-P1–P4 are implemented. P2 and P3 passed hosted transactional checks with verified rollback. The table below this summary describes the full assignment. Later phases are planned. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
+P1–P5 are implemented. P2 and P3 passed hosted transactional checks with verified rollback. The table below this summary describes the full assignment. Later phases are planned. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
+
+## Verified Phase 5 coverage
+
+| Requirement | Implementation | Verification |
+| --- | --- | --- |
+| Six dimensions, thresholds, stable grades and evidence | app/scoring.py, app/scoring_v1.json, app/decisions.py, [rubric](scoring_rubric.md) | test_scoring.py checks 0, 39, 40, 74, 75, 100, unsupported needs, currency and ambiguity |
+| Confidence, safety precedence, mixed flags and human handover | app/workflow.py, app/capture.py, app/qualification.py | test_workflow.py covers test_low_confidence_hot, test_guards, test_combined_flags_after_scoring and test_conflicting_authority |
+| Typed graph, private CRM updates and masked audit | app/workflow.py, app/qualification_store.py, app/persistence.py, app/crm.py | test_routes, test_failure, test_recovery and test_racing_reply in test_workflow.py |
+| Two questions, deadline and re-scoring | app/schemas.py, app/workflow.py | test_clarify_and_rescore, test_exhaustion, test_api_reply |
+| Protected API, cross-channel replay and manual checks | app/api.py, app/domain.py, [Swagger](phase5.md) | test_api_cross_channel_conflict, test_api_reply, tests/live_phase5.py |
+
+### Phase 5 acceptance corrections
+
+| Audit case | Implementation | Regression evidence in tests/test_phase5_acceptance.py |
+| --- | --- | --- |
+| P1 email and mailing-list opt-outs | app/capture.py, app/qualification.py | test_p1_block_before_sdk, test_p1_late_opt_out_still_honored, test_p1_standalone_preflight |
+| P2 vague requests | app/scoring.py | test_p2_vague |
+| P3 negation, omitted context and no purchase intent | app/workflow.py, app/scoring.py | test_p3_negation, test_p3_evidence_cannot_drop_negation, test_p3_negation_omitted_from_approval_quote, test_p3_no_purchase_holds_hot |
+| P4 exact and lower-bound amounts | app/schemas.py, app/scoring.py | test_p4_single_amount_vs_lower_bound, test_p4_same_budget_across_channels, test_lower_bound_survives_numeric_reply |
+| P5 late facts and ordering | app/crm.py, app/qualification_store.py | test_p5_reverse_order_preserves_newer_fields, test_p5_late_extraction_preserves_later_reply, test_late_form_does_not_override_newer_extraction |
 
 ## Verified Phase 4 coverage
 
@@ -47,7 +67,7 @@ All named Phase 4 cases are in tests/test_qualification.py. The larger compariso
 | Encrypted local fallback and replay after ambiguous commit | app/error_queue.py, app/persistence.py | test_queue.py with fake outage and real PostgreSQL replay |
 | Credential-free repository and real DB suite | tests/sqlite_repo.py, tests/conftest.py | pytest markers and docs/supabase.md |
 
-P2 stores supplied scores and reserves actions. P3 adds basic English phrase checks for sensitive messages and opt-outs. Broader guardrail evaluation, scoring, contact verification, delivery and automatic scheduling remain future work. Meetings and the server error queue have schema only. The local outage queue is functional.
+P2 stores supplied scores and reserves actions. P3 adds basic English phrase checks for sensitive messages and opt-outs. Broader guardrail evaluation, contact verification, delivery and automatic scheduling remain future work. Meetings and the server error queue have schema only. The local outage queue is functional.
 
 ## Full assignment
 
@@ -57,23 +77,23 @@ P2 stores supplied scores and reserves actions. P3 adds basic English phrase che
 | Independent repository, environment credentials and no secrets | P1, P10 | .gitignore, .env.example, app/config.py | Check Git root, ignored paths, template values, staged diff and reachable history for credentials before publishing |
 | Instagram and website simulation with one normalized schema | P3 | app/capture.py, app/domain.py | test_capture.py validates both channels and rejects missing identifiers |
 | Structured LLM extraction of need, budget, timeline, decision-maker, company, location and contact | P4 | app/qualification.py, app/schemas.py, prompts/v1.txt | test_qualification.py compares typed fields to labelled fixtures and preserves unknowns |
-| Missing critical fields, one or two questions, replies and conservative timeout | P4–5 | app/qualification.py, app/schemas.py, planned app/scoring.py | test_clarification_across_turns checks the deadline, replies and question limit |
+| Missing critical fields, one or two questions, replies and conservative timeout | P4–5 | app/qualification.py, app/schemas.py, app/scoring.py | test_clarification_across_turns checks the deadline, replies and question limit |
 | CRM ID, source, contact, extracted fields, score, reason, confidence, signals, status, owner, timestamps and history | P2, P5 | supabase/migrations/, app/crm.py | test_crm.py saves, reloads and compares complete records and history |
 | Code-enforced lifecycle including opt-out | P2, P5 | app/status.py, app/workflow.py | test_status.py exercises permitted and forbidden transitions |
 | Same person across channels | P2–3 | app/identity.py, app/crm.py | test_identity.py checks shared email or phone, conflicts and concurrent inserts |
 | Replayed webhook creates no duplicate record or follow-up | P2–3, P6 | app/capture.py, app/crm.py, planned app/outbox.py | test_capture.py, test_postgres.py and planned test_idempotency.py repeats an event concurrently and after restart |
 | Hot, Warm or Cold with reason, confidence and supporting signals | P5 | app/scoring.py, docs/scoring_rubric.md | test_scoring.py checks every boundary and missing evidence |
-| Low confidence overrides automated routing | P5 | app/workflow.py | test_routing.py checks review ownership and blocked delivery |
+| Low confidence overrides automated routing | P5 | app/workflow.py | test_workflow.py checks review routing and suppression |
 | Hot consultation conversation on simulated Google Meet | P6 | app/booking.py | test_booking.py checks proposed slot, reply and confirmed simulation |
 | Personalized Warm follow-up and Cold nurture or parking | P6 | app/actions.py, app/templates.py | test_routing.py checks personalization and no outbound action for parked leads |
 | LLM timeout and malformed output repair, bounded retries and fallback | P4, P7 | app/qualification.py, app/gemini.py, app/error_queue.py | test_qualification.py covers timeout, repair and review. Broader reliability testing is planned. |
 | CRM and delivery failure retries, fallback and durable queue | P2, P6–7 | app/crm.py, app/outbox.py, app/error_queue.py | test_reliability.py simulates outage, restart and safe replay |
 | Per-lead message limit and immediate opt-out suppression | P3–4, P6–7 | app/policy.py, app/outbox.py | test_policy.py covers pending sends, retries, cap boundary and opt-out on another channel |
 | Audit input, model output, decision, action, model and prompt version | P2, P4–7 | app/audit.py, supabase/migrations/ | test_audit.py verifies correlated masked records for success and failure |
-| Prompt injection cannot affect score or authorize action | P4–7 | prompts/, app/policy.py, app/scoring.py | test_guardrails.py compares equivalent leads with and without embedded instructions |
+| Prompt injection cannot affect score or authorize action | P4–7 | prompts/, app/workflow.py, app/scoring.py | test_workflow.py blocks attempted overrides before scoring |
 | No invented facts, prices, commitments or availability | P4, P6 | app/templates.py, app/booking.py | test_templates.py rejects unsupported placeholders and invented offers |
 | Minimize personal data, mask logs and use synthetic data only | P1–10 | app/schemas.py, app/audit.py, evaluation/fixtures/ | test_privacy.py scans logs and error paths for fixture identifiers, manual fixture review |
-| Immediate human routing for complaints, legal threats, abuse and human requests | P3, P5–7 | app/policy.py, app/handover.py | test_handover.py exercises all four triggers before model calls, including simultaneous opt-out |
+| Immediate human routing for complaints, legal threats, abuse and human requests | P3, P5–7 | app/capture.py, app/workflow.py | test_workflow.py exercises all four triggers before model calls, including simultaneous opt-out |
 | At least 30 labelled synthetic cases with 5 Hot, 5 Warm, 5 Cold, 5 ambiguous, 3 duplicate/replay, 4 adversarial/sensitive and 3 noisy minimum | P9 | evaluation/fixtures/synthetic/leads.json | test_dataset.py checks labels, minima and linked event sequences |
 | Repeatable end-to-end evaluation with JSON and readable report | P9 | evaluation/run.py, evaluation/results.json, docs/evaluation.md | test_evaluation.py verifies isolation, case IDs and reproducible aggregation |
 | Overall accuracy, three-class confusion matrix, precision and recall per class, Hot recall protection | P9 | evaluation/metrics.py, docs/evaluation.md | test_metrics.py uses a hand-calculated matrix and reviews Hot false negatives |

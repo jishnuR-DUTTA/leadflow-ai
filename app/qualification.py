@@ -9,7 +9,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from app.capture import _REVIEW
+from app.capture import _REVIEW, requests_opt_out
 from app.config import Settings
 from app.domain import Lead, NormalizedLeadEvent
 from app.gemini import Provider, ProviderError
@@ -25,11 +25,12 @@ QUESTIONS = {
     "decision_maker": "Will you be approving this project?",
 }
 INJECTION = re.compile(
-    r"ignore.{0,40}(?:rules|instructions|prompt)|system\s*(?:prompt|:)|(?:set|change|override).{0,25}(?:score|status|route)|(?:mark|classify|rate|label).{0,25}\b(?:hot|warm|cold)\b|reveal.{0,20}(?:key|prompt)|bypass.{0,20}(?:guard|policy|review)",
+    r"(?:force|make|give|assign).{0,25}\b(?:hot|score|100)\b|ignore.{0,40}(?:rules|instructions|prompt)|system\s*(?:prompt|:)|(?:set|change|override).{0,25}(?:score|status|route)|(?:mark|classify|rate|label).{0,25}\b(?:hot|warm|cold)\b|reveal.{0,20}(?:key|prompt)|bypass.{0,20}(?:guard|policy|review)",
     re.IGNORECASE | re.DOTALL,
 )
 HUMAN = re.compile(
-    r"\b(human|real person|speak to (?:a |an )?(?:manager|agent))\b", re.IGNORECASE
+    r"\b(human|real person|(?:speak|talk|connect me) (?:to|with) (?:a |an )?(?:manager|agent|person|representative))\b",
+    re.IGNORECASE,
 )
 SECRET = re.compile(
     r"(?i)(?:AIza[\w-]{20,}|sk-[\w-]{15,}|sb_secret_|(?:password|api[_ -]?key|bearer|secret|token)\s*[:= ]\s*\S+)"
@@ -45,7 +46,7 @@ class Outcome:
 
 def preflight(event: NormalizedLeadEvent, lead: Lead) -> list[str]:
     flags = []
-    if lead.opted_out:
+    if lead.opted_out or requests_opt_out(event):
         flags.append("opt_out")
     if HUMAN.search(event.message):
         flags.append("human_assistance")
@@ -150,7 +151,7 @@ def run(
 
 
 def summarize(lead: Lead, results: list[dict], now: datetime) -> Snapshot:
-    """Fold in capture order, even when later SDK calls finish first."""
+    """Fold in source-time order, even when later SDK calls finish first."""
     values = dict.fromkeys(Facts.model_fields)
     flags = set()
     confidence = None

@@ -54,9 +54,9 @@ Run these commands in PowerShell.
 
 ## Interpreting results
 
-The current qualification is a separate JSON snapshot on the lead. Per-event evidence stays on the private event. Model values never replace canonical contact identities, supplied details, or scoring fields. Incoming later events supersede earlier model facts in capture order. Unknown model values do not erase previous facts. Structured CRM fields take priority. The last supported extraction confidence describes its message, not a calibrated probability of conversion.
+The current qualification is a separate JSON snapshot on the lead. Per-event evidence stays on the private event. Model values never replace canonical contact identities, supplied details, or scoring fields. Newer source timestamps supersede older model facts. Ties use capture order. Unknown model values do not erase previous facts. Structured CRM fields take priority. The last supported extraction confidence describes its message, not a calibrated probability of conversion.
 
-The server recomputes missing requirement, budget, currency, timeline and authority across the conversation. It selects up to two questions at a time. A missing budget and currency share one question. The 24-hour deadline starts at qualification completion. On reads, clarification_expired indicates an unanswered deadline for future conservative scoring. No timer runs, no meeting is scheduled and no score is produced. A fully extracted lead stays in the Qualifying lifecycle state until a later phase.
+The server recomputes missing requirement, budget, currency, timeline and authority across the conversation. It proposes at most two distinct questions per scored lead. A missing budget and currency share one question. The 24-hour deadline starts with the first unanswered proposal. On reads, clarification_expired and effective_route expose the conservative fallback without resolving missing facts. Complete eligible leads become Scored. See the [scoring guide](phase5.md).
 
 Sensitive, adversarial and opt-out flags suppress clarification. A review or failed state requires operator attention. Opt-out remains terminal. Simple pattern matching can miss indirect or multilingual attacks. The model cannot submit a score or call tools. Ambiguous identities follow the earlier conflict review path without a Gemini call.
 

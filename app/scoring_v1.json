@@ -1,0 +1,74 @@
+{
+  "version": "services-v1",
+  "revision": "1.1",
+  "hot": 75,
+  "warm": 40,
+  "review_below": 0.7,
+  "services": [
+    "website",
+    "web app",
+    "mobile app",
+    "ecommerce",
+    "e-commerce",
+    "online store",
+    "ordering site",
+    "chatbot",
+    "automation",
+    "crm",
+    "landing page",
+    "storefront",
+    "dashboard",
+    "api integration"
+  ],
+  "possible": [
+    "site",
+    "software",
+    "app",
+    "integration",
+    "platform",
+    "portal",
+    "bot",
+    "development",
+    "digital"
+  ],
+  "minimum": {
+    "INR": 50000,
+    "USD": 1000
+  },
+  "points": {
+    "requirement": [
+      0,
+      5,
+      15,
+      25
+    ],
+    "budget": [
+      0,
+      5,
+      10,
+      15,
+      25
+    ],
+    "timeline": [
+      0,
+      5,
+      15,
+      20
+    ],
+    "authority": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "fit": [
+      0,
+      5,
+      10
+    ],
+    "contact": [
+      0,
+      5
+    ]
+  }
+}

@@ -157,7 +157,7 @@ def website(
                     "phone": "+1 202 555 0145",
                     "company": "Example Store",
                     "location": "Kochi",
-                    "message": "We need a mobile storefront.",
+                    "message": "I am the decision maker. Build a website with online payments.",
                     "budget": 50000,
                     "currency": "INR",
                     "timeline": "Within one month",
@@ -212,7 +212,7 @@ def list_leads(
 
 @crm.get("/{lead_id}", responses=errors)
 def get_lead(lead_id: UUID, repo: Repo) -> Lead:
-    """Read the CRM record and qualification facts, missing fields, clarification questions, flags and deadline."""
+    """Read score, classification and qualification.workflow with evidence, routing intent and safety flags."""
     return repo.get(lead_id)
 
 

@@ -149,18 +149,34 @@ class ReplyPayload(Message):
 
 
 _STOP = re.compile(
-    r"\b(unsubscribe|opt[ -]?out|stop(?: messaging| texting| contacting) me|do not contact|don['’]t contact)\b|^(?:please\s+)?stop[.! ]*$",
+    r"\b(?:unsubscribe|opt[ -]?out|stop (?:all )?(?:messages|emails|contact)|"
+    r"stop (?:messaging|texting|contacting|calling|e-?mailing)(?: me| us)?|"
+    r"(?:do not|don['’]t|never) (?:contact|e-?mail|message|text|call|reach out to) (?:me|us)|"
+    r"(?:do not|don['’]t|never) contact|"
+    r"(?:(?:do not|don['’]t|never) send|stop sending) (?:me |us )?(?:any )?(?:more )?(?:e-?mails?|messages?|texts?)|"
+    r"no more (?:e-?mails?|messages?|texts?)|"
+    r"(?:remove (?:me|us|my e-?mail(?: address)?) from|take (?:me|us) off) "
+    r"(?:(?:your|the|this|all) )?(?:(?:mailing|marketing|e-?mail|contact|distribution) )?lists?)\b"
+    r"|^(?:please )?stop(?:[.!;,]|[ ]*$)",
     re.IGNORECASE,
 )
+
+
+def requests_opt_out(event: NormalizedLeadEvent) -> bool:
+    return event.supplied.consent is False or bool(
+        _STOP.search(" ".join(event.message.split()))
+    )
+
+
 _REVIEW = re.compile(
-    r"\b(complaint|complain|lawyer|legal action|sue|lawsuit|abuse|abusive|idiot|human|real person|speak to (?:a |an )?(?:manager|agent))\b",
+    r"\b(complaint|complain|lawyer|legal (?:action|notice|threat|proceedings)|attorney|take (?:you|this) to court|sue|lawsuit|abuse|abusive|idiot|scam|fraud|harassment|human|real person|(?:speak|talk|connect me) (?:to|with) (?:a |an )?(?:manager|agent|person|representative))\b",
     re.IGNORECASE,
 )
 
 
 def as_command(event: NormalizedLeadEvent, lead_id: UUID | None = None) -> Command:
     facts = event.supplied
-    suppress = facts.consent is False or bool(_STOP.search(event.message))
+    suppress = requests_opt_out(event)
     return Command(
         source=event.source,
         event_id=event.event_id,

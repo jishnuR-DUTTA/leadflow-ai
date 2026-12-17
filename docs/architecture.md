@@ -4,6 +4,47 @@
 
 Uvicorn serves the FastAPI application in `app/main.py`. The application factory accepts validated settings for isolated tests. Pydantic defines the API responses and rejects invalid environment names at startup. Web startup does not open a database connection. The Phase 3 routes use the Phase 2 transaction and encrypted outage queue.
 
+## Phase 5 LangGraph
+
+```mermaid
+flowchart TD
+  A[Authenticated webhook, reply or decrypted queue command] --> V[Validate event and normalize command]
+  V --> P[(Claim event, resolve identity and persist lead plus activity)]
+  P -->|Identity conflict| X[Internal review and 409]
+  P --> L{Acquire qualification lease}
+  L -->|Duplicate or active lease| D[Replay receipt]
+  L -->|Claimed| G[Preflight and qualify or reuse recovery output]
+  G --> Q{Validate extraction and grounding}
+  Q -->|Failed| E[Handle error]
+  Q -->|Valid or guarded| M[(Lock lead and merge by source time)]
+  E --> M
+  M -->|Lost lease| D
+  M --> S[Safety and contradiction checks]
+  S --> T[Score eligible facts and assess confidence]
+  T --> R{Route by priority}
+  R -->|Opt-out| O[Suppress and retain review flags]
+  R -->|Sensitive, failed, conflict or low confidence| H[Human review]
+  R -->|Missing and questions remain| C[Clarification with fallback]
+  R -->|Hot| B[Consultation intent]
+  R -->|Warm| F[Follow-up intent]
+  R -->|Cold| N[Nurture intent]
+  O & H & C & B & F & N --> U[(Persist decision, review and lifecycle)]
+  U --> J[Masked audit and commit]
+  P -. Outage .-> K[Encrypted local queue]
+  U -. Rollback .-> K
+  K -. Manual replay .-> A
+```
+
+The API validates source payloads before queue submission. The same [typed graph](../app/workflow.py) handles normalized captures and replay. Its normalization node rebuilds trusted commands from sender facts. SQL combines event claim, identity resolution and capture in one transaction. The separate deduplication node controls model work. A guarded event skips the SDK. Validated fields and flags return from the existing Phase 4 adapter. Direct qualification-only callers can omit the scoring policy. The API supplies [services-v1](../app/scoring_v1.json) when qualification is configured.
+
+A lead row lock spans projection, policy, CRM updates and audit. The saved lease token fences stale workers. Rebuild extractions in UTC source-time order with capture order breaking ties. Before writing structured fields, inspect newer submissions and completed unflagged extractions under the same lock. Late forms may fill missing fields. Budget and currency are protected together. Consent withdrawals and sensitive flags always apply, including on older events. Supplied CRM fields take priority in the resulting snapshot. Contradictions between supplied and extracted fields or conflicting authority require review. Valid leads move through Qualifying to Scored. Clarification preserves the provisional score. A reply can reopen qualification under the existing transition rules. Review and opt-out cancel pending actions.
+
+No migration is required. The private lead columns store score, classification, explanation, confidence and signals. leads.qualification.workflow contains the versioned decision, timestamps, question history and expiry route. webhook_events.qualification_result.workflow snapshots each decision for its linked activity. Existing rows remain readable. No new grants or RLS changes are needed.
+
+The graph is synchronous and ephemeral. Its conditional branches terminate in a receipt or commit. External tracing is disabled. A masked workflow audit includes the trace ID, path, measured node durations before audit, outcome, dimension evidence labels, policy version and reason. Raw evidence remains in the private activity. Completed replays create no new records. Capture and conflict audits remain separate.
+
+A projection failure rolls back, releases the matching lease and records a redacted error if connectivity permits. Validated output can be held privately as a pending event result and excluded from completed projections. The encrypted queue replays the original event and reuses that output. A full outage before checkpointing may require waiting for lease expiry and another SDK call. Graph memory cannot recover a process crash. See [recovery](qualification.md#observability-and-recovery).
+
 ## Phase 4 qualification
 
 ```mermaid
@@ -16,7 +57,7 @@ flowchart TD
   G --> V{Validate JSON and evidence}
   V -->|One repair| G
   G -->|Bounded transient retries| G
-  V -->|Valid| M[Lock lead and merge in capture order]
+  V -->|Valid| M[Lock lead and merge by source time]
   G -->|Permanent failure| H
   V -->|Exhausted| H
   H --> M
@@ -27,7 +68,7 @@ flowchart TD
 
 The authenticated API and encrypted replay path share app.persistence.workflow. First the CRM commits identity resolution and the original activity. Conflicts have no assigned lead and bypass Gemini. A short transaction claims the event. The adapter makes SDK calls outside database transactions with automatic SDK retries disabled. Each attempt has a separate sanitized audit record. A final row lock and claim token protect against concurrent or stale completions. The transaction updates the event result, snapshot, valid lifecycle state and any required review or cancellation.
 
-The projection folds validated events in activity order. It preserves trusted CRM fields, excludes flagged extractions and never turns extracted contact information into a deduplication identity. This reads the lead's completed history on each update and may need incremental projection at higher volume. The [prompt pack](../prompts/README.md) and [operating guide](qualification.md) describe evidence checks, error categories, expiry and recovery.
+The projection folds validated events by source timestamp. It preserves trusted CRM fields, excludes flagged extractions and never turns extracted contact information into a deduplication identity. This reads the lead's completed history on each update and may need incremental projection at higher volume. The [prompt pack](../prompts/README.md) and [operating guide](qualification.md) describe evidence checks, error categories, expiry and recovery.
 
 ## Phase 3 capture boundary
 
@@ -48,7 +89,7 @@ flowchart LR
   A --> D[Private CRM reads]
 ```
 
-Source-specific payloads produce NormalizedLeadEvent. The supplied object preserves sender assertions, including consent, independently of any future AI output. Username is metadata. Only sender ID and normalized contact identifiers participate in matching. Timestamps retain event time in UTC. Activity order uses ingestion time. A later submission can update current supplied fields without changing prior events.
+Source-specific payloads produce NormalizedLeadEvent. The supplied object preserves sender assertions, including consent, independently of any future AI output. Username is metadata. Only sender ID and normalized contact identifiers participate in matching. Timestamps retain event time in UTC. Activity order uses ingestion time. Only fresh fields update existing supplied facts. A late submission retains its original values on the activity. The simulator assumes valid sender timestamps, so clock skew can still affect ordering.
 
 One opening event defines a conversation within a channel. A reply must reference an existing opening activity on the specified lead and source. A mismatch rolls back the event claim. The fingerprint includes the normalized input and target lead, so changes to routing rules do not invalidate retries. Event details are joined by activity ID. Conflicts remain unassigned and retain their supplied evidence on the claimed event for review. After reply capture, the qualification workflow checks the lifecycle before reopening qualification.
 
@@ -78,42 +119,6 @@ A disagreement creates a review with candidate IDs and leaves candidate records 
 
 LocalQueue uses authenticated Fernet encryption and SQLite transactions. Replay acknowledges after commit and reuses the exact command ID. Repeated outages stop that replay pass. Invalid ciphertext and invalid commands stay blocked for inspection. Disk failures propagate to callers. This is a single-host recovery mechanism with no background worker. See [operations](supabase.md).
 
-## Planned workflow
+## Later phases
 
-```mermaid
-flowchart TD
-  I[Instagram simulator] --> N[Normalize and claim event]
-  W[Website simulator] --> N
-  N -->|Replay| R[Return recorded result]
-  N -->|New event| G{Consent and safety}
-  G -->|Opt out| O[Suppress pending messages]
-  G -->|Sensitive| H[Human queue]
-  G -->|Allowed| C[(Persist capture in Supabase)]
-  C --> Q[Gemini extraction and schema validation]
-  Q --> U[Update qualification snapshot]
-  U -->|Missing facts| A[Ask up to two questions]
-  A -->|Reply| N
-  A -->|Timeout| S[Conservative scoring]
-  U -->|Ready| S
-  S --> D{Confidence and policy}
-  D -->|Low confidence| H
-  D -->|Hot| B[Consultation conversation]
-  D -->|Warm| F[Personalized follow-up]
-  D -->|Cold| P[Park]
-  B --> T[Check consent and cap before delivery]
-  F --> T
-  T --> L[Simulated delivery log]
-  Q -. Failure .-> E[Bounded retries and repair]
-  C -. Failure .-> E
-  T -. Failure .-> E
-  E -->|Exhausted| X[Persistent error queue]
-  X --> H
-```
-
-## Decisions for later phases
-
-Use LangGraph to resume a conversation after a reply. Gemini extracts evidence from free text. Python computes the score, confidence and permitted transition so a customer's instructions cannot directly authorize a booking. Store missing facts as unknown. Route complaints, legal threats, abuse and requests for a person immediately. Opt-out suppresses all outbound messages even when human review is needed.
-
-Use Postgres uniqueness constraints for source event IDs and normalized contact identities. A replay reuses the event result. A new event with a matching email or phone appends history to the same lead. Conflicting identities require review. Commit state changes and pending actions together, with a unique action key to prevent duplicate delivery on replay.
-
-Record masked input, validated output, model and prompt versions, decision and action. The qualification adapter bounds transient retries in Python. Retry malformed extraction once with validation feedback. Keep a durable local failure queue available during CRM outages. Test failure recovery with injected provider errors before enabling delivery.
+Delivery remains planned. Future actions must recheck opt-out and message caps, then use a unique action key before simulated delivery. Phase 9 will evaluate classification, safety, latency and cost across a labelled dataset.

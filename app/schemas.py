@@ -1,11 +1,13 @@
 """Shared model contract and the private CRM qualification snapshot."""
 
 import re
+from collections.abc import Iterator
 from datetime import UTC, datetime
 from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, computed_field, model_validator
 
+from app.decisions import Decision, Route
 from app.identity import normalize_email, normalize_phone
 
 Critical = Literal["requirement", "budget", "currency", "timeline", "decision_maker"]
@@ -61,6 +63,16 @@ class Facts(Strict):
         return self
 
 
+def amount_mentions(text: str) -> Iterator[tuple[float, re.Match[str]]]:
+    """Shared numeric vocabulary for literal grounding and budget interpretation."""
+    factors = {None: 1, "k": 1000, "lakh": 100000, "lac": 100000, "million": 1000000}
+    for match in re.finditer(
+        r"(?<!\d)(\d+(?:\.\d+)?)\s*(k|lakh|lac|million)?\b",
+        text.casefold().replace(",", ""),
+    ):
+        yield float(match[1]) * factors[match[2]], match
+
+
 class Qualification(Facts):
     confidence: float = Field(ge=0, le=1)
     evidence: list[Annotated[str, Field(min_length=1, max_length=4000)]] = Field(
@@ -80,20 +92,7 @@ class Qualification(Facts):
             value = getattr(self, field)
             if value and value.casefold() not in quotes:
                 raise ValueError("Unsubstantiated text")
-        numbers = set()
-        for match in re.finditer(
-            r"(?<!\d)(\d+(?:\.\d+)?)\s*(k|lakh|lac|million)?\b", quotes.replace(",", "")
-        ):
-            numbers.add(
-                float(match[1])
-                * {
-                    None: 1,
-                    "k": 1000,
-                    "lakh": 100000,
-                    "lac": 100000,
-                    "million": 1000000,
-                }[match[2]]
-            )
+        numbers = {value for value, _ in amount_mentions(quotes)}
         for bound in (self.budget_min, self.budget_max):
             if bound is not None and bound not in numbers:
                 raise ValueError("Unsubstantiated budget")
@@ -121,6 +120,7 @@ class Qualification(Facts):
 
 
 class Snapshot(BaseModel):
+    workflow: Decision | None = None
     facts: Facts
     confidence: float | None
     missing: list[Critical]
@@ -135,6 +135,18 @@ class Snapshot(BaseModel):
     @property
     def clarification_expired(self) -> bool:
         return self.conservative_at(datetime.now(UTC))
+
+    @computed_field
+    @property
+    def effective_route(self) -> Route | None:
+        return self.route_at(datetime.now(UTC))
+
+    def route_at(self, now: datetime) -> Route | None:
+        if self.workflow:
+            if self.workflow.on_expiry and self.conservative_at(now):
+                return self.workflow.on_expiry
+            return self.workflow.route
+        return None
 
     def conservative_at(self, now: datetime) -> bool:
         return (

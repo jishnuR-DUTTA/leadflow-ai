@@ -9,6 +9,7 @@ from app.domain import Command, Result
 from app.error_queue import LocalQueue
 from app.gemini import Gemini
 from app.qualification_store import QualifyingRepository
+from app.scoring import POLICY
 
 
 def repository(settings: Settings) -> SupabaseRepository:
@@ -20,7 +21,7 @@ def repository(settings: Settings) -> SupabaseRepository:
 def workflow(settings: Settings) -> QualifyingRepository | SupabaseRepository:
     db = repository(settings)
     if settings.gemini_api_key:
-        return QualifyingRepository(db, settings, Gemini(settings))
+        return QualifyingRepository(db, settings, Gemini(settings), POLICY)
     return db
 
 

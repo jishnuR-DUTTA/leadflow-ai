@@ -12,6 +12,7 @@ from pydantic import (
     model_validator,
 )
 
+from app.decisions import Decision
 from app.identity import normalize_email, normalize_phone
 from app.schemas import Qualification, Snapshot
 from app.status import Status
@@ -138,6 +139,7 @@ class Result(Model):
 
 
 class Activity(Model):
+    workflow: Decision | None = None
     extraction: Qualification | None = None
     event: NormalizedLeadEvent | None = None
     id: UUID

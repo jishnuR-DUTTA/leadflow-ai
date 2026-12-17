@@ -5,15 +5,24 @@ from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
 from app.config import Settings
-from app.crm import SQLRepository, insert, read_lead, reserve_action
+from app.crm import SQLRepository, Transaction, insert, read_lead, reserve_action
 from app.domain import Activity, Command, Lead, Result
 from app.gemini import Provider
-from app.qualification import Outcome, run, summarize
-from app.status import Status, check_transition
+from app.qualification import Outcome, summarize
+from app.schemas import Snapshot
+from app.scoring import Policy
+from app.status import Status
 
 
 class QualifyingRepository:
-    def __init__(self, db: SQLRepository, settings: Settings, provider: Provider):
+    def __init__(
+        self,
+        db: SQLRepository,
+        settings: Settings,
+        provider: Provider,
+        policy: Policy | None = None,
+    ):
+        self.policy = policy
         self.db = db
         self.settings = settings
         self.provider = provider
@@ -28,12 +37,17 @@ class QualifyingRepository:
         return self.db.history(lead_id)
 
     def apply(self, command: Command) -> Result:
-        receipt = self.db.apply(command)
-        if not command.capture or not receipt.lead_id:
-            return receipt
+        if not command.capture:
+            return self.db.apply(command)
+        from app.workflow import process
+
+        return process(self, command)
+
+    def claim(
+        self, command: Command, receipt: Result, claim: str
+    ) -> tuple[Result, Lead | None, dict | None]:
         key = str(receipt.lead_id)
         event = (command.source, command.event_id)
-        claim = str(uuid4())
         cfg = self.settings
         now = datetime.now(UTC)
         lease = now + timedelta(
@@ -42,22 +56,34 @@ class QualifyingRepository:
         with self.db.transaction() as tx:
             acquired = tx.execute(
                 """update webhook_events set qualification_claim=%s,qualification_until=%s
-                where source=%s and event_id=%s and lead_id=%s and qualification_result is null
+                where source=%s and event_id=%s and lead_id=%s and (qualification_result is null or qualification_result->'pending' is not null)
                 and (qualification_claim is null or qualification_until<%s)""",
                 (claim, lease.isoformat(), *event, key, now.isoformat()),
             )
             if not acquired.rowcount:
                 row = tx.execute(
-                    """select qualification_result is null as pending
+                    """select (qualification_result is null or qualification_result->'pending' is not null) as pending
                     from webhook_events where source=%s and event_id=%s""",
                     event,
                 ).fetchone()
-                return receipt.model_copy(
-                    update={"qualification_pending": bool(row["pending"])}
+                return (
+                    receipt.model_copy(
+                        update={"qualification_pending": bool(row["pending"])}
+                    ),
+                    None,
+                    None,
                 )
-            lead = read_lead(tx, key)
+            stored = tx.execute(
+                "select qualification_result from webhook_events where source=%s and event_id=%s",
+                event,
+            ).fetchone()["qualification_result"]
+            if isinstance(stored, str):
+                stored = json.loads(stored)
+            return receipt, read_lead(tx, key), stored["pending"] if stored else None
 
-        # No open database transaction during a model call, retry or delay.
+    def auditor(self, command: Command, key: str):
+        cfg = self.settings
+
         def audit(attempt: dict) -> None:
             metadata = attempt.copy()
             fields = metadata.pop("fields")
@@ -84,74 +110,127 @@ class QualifyingRepository:
                     qualification_attempt=json.dumps(metadata),
                 )
 
-        outcome = run(command.capture, lead, self.provider, cfg, audit)
-        self._finish(command, key, claim, outcome)
-        return receipt
+        return audit
 
-    def _finish(self, cmd: Command, key: str, claim: str, outcome: Outcome) -> None:
-        with self.db.transaction() as tx:
-            lead = read_lead(tx, key, lock=True)
-            now = max(datetime.now(UTC), lead.updated_at + timedelta(microseconds=1))
-            result = {
-                "extraction": outcome.extraction.model_dump()
-                if outcome.extraction
-                else None,
-                "flags": outcome.flags,
-                "error": outcome.error,
-                "model": self.settings.gemini_model,
-                "prompt_version": self.settings.gemini_prompt_version,
-            }
-            saved = tx.execute(
-                """update webhook_events set qualification_result=%s,qualification_claim=null,
+    def project(
+        self,
+        tx: Transaction,
+        cmd: Command,
+        key: str,
+        claim: str,
+        outcome: Outcome,
+        cached: dict | None,
+    ):
+        lead = read_lead(tx, key, lock=True)
+        now = max(datetime.now(UTC), lead.updated_at + timedelta(microseconds=1))
+        result = cached or {
+            "extraction": outcome.extraction.model_dump()
+            if outcome.extraction
+            else None,
+            "flags": outcome.flags,
+            "error": outcome.error,
+            "model": self.settings.gemini_model,
+            "prompt_version": self.settings.gemini_prompt_version,
+        }
+        saved = tx.execute(
+            """update webhook_events set qualification_result=%s,qualification_claim=null,
                 qualification_until=null where source=%s and event_id=%s and qualification_claim=%s""",
-                (json.dumps(result), cmd.source, cmd.event_id, claim),
-            )
-            if not saved.rowcount:
-                return
-            rows = tx.execute(
-                """select w.qualification_result from webhook_events w
+            (json.dumps(result), cmd.source, cmd.event_id, claim),
+        )
+        if not saved.rowcount:
+            return
+        rows = tx.execute(
+            """select w.qualification_result, w.normalized_event->>'timestamp' as event_time,
+                       w.normalized_event->>'message' as message from webhook_events w
                 join activities a on a.id=w.activity_id where w.lead_id=%s
-                and w.qualification_result is not null order by a.created_at,a.id""",
-                (key,),
-            )
-            records = [r["qualification_result"] for r in rows]
-            snapshot = summarize(
-                lead,
-                [json.loads(v) if isinstance(v, str) else v for v in records],
-                now,
-            )
-            status = lead.status
-            if snapshot.state == "opted_out":
-                status = Status.OUT
-            elif snapshot.state in ("failed", "review"):
-                status = Status.REVIEW
-            elif status == Status.NEW or cmd.reply:
-                status = Status.QUALIFYING
-            check_transition(lead.status, status, cmd.reply)
+                and w.qualification_result is not null and w.qualification_result->'pending' is null order by a.created_at,a.id""",
+            (key,),
+        )
+        # Equal source times retain the database's capture order. Only the
+        # in-memory projection gets original text, never the audit or checkpoint.
+        records = []
+        for row in sorted(rows, key=lambda r: datetime.fromisoformat(r["event_time"])):
+            stored = row["qualification_result"]
+            item = json.loads(stored) if isinstance(stored, str) else stored
+            records.append({**item, "message": row["message"]})
+        snapshot = summarize(
+            lead,
+            records,
+            now,
+        )
+        return (
+            lead,
+            snapshot,
+            now,
+            result,
+            records,
+        )
+
+    def update(
+        self,
+        tx: Transaction,
+        cmd: Command,
+        lead: Lead,
+        snapshot: Snapshot,
+        now: datetime,
+        result: dict,
+        status: Status,
+    ):
+        key = str(lead.id)
+        decision = snapshot.workflow
+        if decision:
+            result["workflow"] = decision.model_dump(mode="json")
             tx.execute(
-                """update leads set qualification=%s,status=%s,opted_out=%s,updated_at=%s
-                          where id=%s""",
-                (
-                    snapshot.model_dump_json(exclude={"clarification_expired"}),
-                    status.value,
-                    status == Status.OUT,
-                    now.isoformat(),
-                    key,
-                ),
+                """update webhook_events set qualification_result=%s where source=%s and event_id=%s""",
+                (json.dumps(result), cmd.source, cmd.event_id),
             )
-            if status in (Status.OUT, Status.REVIEW):
-                reserve_action(tx, cmd, lead.model_copy(update={"status": status}))
-            if outcome.error or set(outcome.flags) - {"opt_out"}:
+            if decision.score:
+                score = decision.score
                 tx.execute(
-                    """insert into human_reviews(id,lead_id,source,event_id,reason,candidates,created_at)
-                    values (%s,%s,%s,%s,%s,%s,%s) on conflict(source,event_id) do nothing""",
+                    """update leads set score=%s,classification=%s,scoring_reason=%s,
+                    confidence=%s,signals=%s where id=%s""",
                     (
-                        str(uuid4()),
+                        score.total,
+                        score.classification,
+                        score.rationale,
+                        decision.confidence.value,
+                        json.dumps(
+                            [f"{k}: {v.evidence}" for k, v in score.dimensions.items()]
+                        ),
                         key,
-                        cmd.source,
-                        cmd.event_id,
-                        outcome.error or "qualification_flag",
-                        json.dumps([key]),
-                        now.isoformat(),
                     ),
                 )
+        tx.execute(
+            """update leads set qualification=%s,status=%s,opted_out=%s,updated_at=%s
+                      where id=%s""",
+            (
+                snapshot.model_dump_json(
+                    exclude={"clarification_expired", "effective_route"}
+                ),
+                status.value,
+                status == Status.OUT,
+                now.isoformat(),
+                key,
+            ),
+        )
+        if status in (Status.OUT, Status.REVIEW):
+            reserve_action(tx, cmd, lead.model_copy(update={"status": status}))
+        if (
+            result["error"]
+            or set(result["flags"]) - {"opt_out"}
+            or (decision and decision.route.review)
+        ):
+            tx.execute(
+                """insert into human_reviews(id,lead_id,source,event_id,reason,candidates,created_at)
+                values (%s,%s,%s,%s,%s,%s,%s) on conflict(source,event_id) do nothing""",
+                (
+                    str(uuid4()),
+                    key,
+                    cmd.source,
+                    cmd.event_id,
+                    result["error"]
+                    or (decision.route.reason if decision else "qualification_flag"),
+                    json.dumps([key]),
+                    now.isoformat(),
+                ),
+            )
