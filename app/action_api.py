@@ -6,11 +6,12 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
 
-from app.api import Repo, require_key
+from app.api import Queue, Repo, require_key
 from app.booking import Automation
 from app.crm import read_lead
 from app.handover import control, decode, edit_review, review_view
-from app.qualification import SECRET
+from app.qualification_store import QualifyingRepository
+from app.security import CONTACT, SECRET
 from app.worker import Worker, action_view
 
 router = APIRouter(
@@ -45,6 +46,7 @@ class Resolution(BaseModel):
     def safe(cls, text):
         if (
             SECRET.search(text)
+            or CONTACT.search(text)
             or "@" in text
             or not text.isprintable()
             or len(text.strip()) < 3
@@ -54,7 +56,6 @@ class Resolution(BaseModel):
 
 
 def database(repo):
-    from app.qualification_store import QualifyingRepository
 
     return repo.db if isinstance(repo, QualifyingRepository) else repo
 
@@ -64,6 +65,37 @@ def guarded(fn, *args, **kwargs):
         return fn(*args, **kwargs)
     except ValueError:
         raise HTTPException(409, "operation_not_permitted") from None
+
+
+def require_clear(queue):
+    if any(queue.counts()):
+        raise HTTPException(409, "recovery_required")
+
+
+@router.get("/errors")
+def errors(
+    queue: Queue, limit: int = Query(50, ge=1, le=100), offset: int = Query(0, ge=0)
+):
+    """Encrypted local recovery queue, oldest first. Never returns payloads."""
+    return queue.inspect(limit, offset)
+
+
+@router.post("/errors/{error_id}/retry")
+def retry(error_id: UUID, queue: Queue, repo: Repo):
+    """Replay only the oldest eligible capture. Success resolves it after durable completion."""
+    if not queue.replay(repo, limit=1, error_id=error_id.hex):
+        raise HTTPException(409, "not_eligible_or_still_pending")
+    return {"error_id": error_id.hex, "status": "resolved"}
+
+
+@router.post("/errors/{error_id}/resolve")
+def reconcile(error_id: UUID, queue: Queue, repo: Repo):
+    """Resolve an uncertain acknowledgement only if the matching event is durable. No execution."""
+    if not queue.reconcile(
+        database(repo), error_id.hex, isinstance(repo, QualifyingRepository)
+    ):
+        raise HTTPException(409, "completion_unverified")
+    return {"error_id": error_id.hex, "status": "resolved"}
 
 
 @router.get("/leads/{lead_id}/actions")
@@ -101,11 +133,12 @@ def actions(
 
 
 @router.post("/actions/process")
-def process_due(request: Request, repo: Repo, lead_id: UUID):
+def process_due(request: Request, repo: Repo, lead_id: UUID, queue: Queue):
     """Local/test demo only. Process due work for one lead without bypassing deadlines or safety checks."""
     cfg = request.app.state.settings
     if cfg.leadflow_env not in ("local", "test") or not cfg.leadflow_actions_enabled:
         raise HTTPException(403, "demo_processing_disabled")
+    require_clear(queue)
     db = database(repo)
     db.get(lead_id)
     return {"simulated": True, "processed": Worker(db, cfg).run_once(lead_id=lead_id)}
@@ -172,14 +205,16 @@ def takeover(lead_id: UUID, body: Operator, repo: Repo) -> Automation:
 
 
 @router.post("/leads/{lead_id}/release")
-def release(lead_id: UUID, body: Operator, repo: Repo) -> Automation:
+def release(lead_id: UUID, body: Operator, repo: Repo, queue: Queue) -> Automation:
     """Explicitly release a lead with no open reviews or pending qualification. No old work is resent."""
+    require_clear(queue)
     return guarded(control, database(repo), lead_id, "release", body.owner)
 
 
 @router.post("/leads/{lead_id}/reconsent")
-def reconsent(lead_id: UUID, body: Consent, repo: Repo) -> Automation:
+def reconsent(lead_id: UUID, body: Consent, repo: Repo, queue: Queue) -> Automation:
     """Record verified re-consent after opt-out. A separate release and a fresh inbound event are required."""
+    require_clear(queue)
     return guarded(
         control, database(repo), lead_id, "reconsent", body.owner, body.verified
     )

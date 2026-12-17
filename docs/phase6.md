@@ -9,7 +9,7 @@ From the [configured checkout](../README.md), verify database connectivity and r
 ```powershell
 Set-Location -LiteralPath 'C:\Users\Jishnu\Documents\leadflow-ai'
 .\.venv\Scripts\python.exe -m app.persistence verify
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
 ```
 
 For manual tests below, leave the worker stopped and use the lead-specific endpoint. To process the whole configured database, open another terminal in the same directory and choose one command.

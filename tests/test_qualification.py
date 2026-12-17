@@ -306,6 +306,7 @@ def test_backoff(repo):
         wf.settings,
         audits.append,
         sleeps.append,
+        jitter=lambda low, high: 0,
     )
     assert outcome.extraction.requirement == "website" and sleeps == [0.5, 1]
     assert [a["retry_count"] for a in audits] == [0, 1, 2]

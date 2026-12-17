@@ -29,7 +29,12 @@ def enqueue(tx, lead, ref, kind, now, *, due=None, extra=None):
     key = hashlib.sha256(
         json.dumps([str(lead.id), ref.source, ref.event_id, kind]).encode()
     ).hexdigest()
-    details = {"simulated": True, **(extra or {})}
+    decision = lead.qualification.workflow if lead.qualification else None
+    details = {
+        "simulated": True,
+        "trace_id": decision.trace_id if decision else None,
+        **(extra or {}),
+    }
     tx.execute(
         """insert into outbound_actions(idempotency_key,lead_id,kind,created_at,source,event_id,
         conversation_id,due_at,attempts,max_attempts,template_version,details)
@@ -156,6 +161,17 @@ def booking_reply(repo, cmd, key, token, provider: BookingProvider | None = None
             auto.move(stage)
             activity(tx, lead, "booking_" + stage.value, now)
 
+        # Another customer turn may have committed capture while its safety
+        # assessment is still in flight. Do not reserve against stale consent.
+        unfinished = tx.execute(
+            """select 1 from webhook_events where lead_id=%s
+            and normalized_event is not null and qualification_claim is not null
+            and qualification_result is null limit 1""",
+            (key,),
+        ).fetchone()
+        if unfinished and choice != "cancel":
+            escalate(tx, lead, ref, "pending_qualification", now, booking=True)
+            return True
         if choice in ("cancel", "reschedule"):
             if auto.meeting_id and not provider.cancel(tx, key, auto.meeting_id):
                 escalate(
@@ -217,5 +233,6 @@ def booking_reply(repo, cmd, key, token, provider: BookingProvider | None = None
             event_id=ref.event_id,
             created_at=now.isoformat(),
             decision="simulated_booking_" + auto.stage.value,
+            masked_output=json.dumps({"trace_id": token, "simulated": True}),
         )
     return True

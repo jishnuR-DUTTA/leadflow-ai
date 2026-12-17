@@ -1,6 +1,19 @@
 # Prewise requirements traceability
 
-P1–P6 are implemented. P2 and P3 passed hosted transactional checks with verified rollback. The table below this summary describes the full assignment. Later phases are planned. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
+P1–P7 are implemented. P2 and P3 passed hosted transactional checks with verified rollback. The table below this summary describes the full assignment. Later phases are planned. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
+
+## Verified Phase 7 coverage
+
+| Brief | Implementation | Verification |
+| --- | --- | --- |
+| 1–2. Baseline, injection and evidence | app/security.py, app/capture.py, app/qualification.py, app/schemas.py | test_security.py injection, inventory, field and unsupported budget cases |
+| 3–4. Scope and resource controls | app/api.py, app/security.py, app/config.py, app/gemini.py | test_every_route_scope, test_rate_scope, test_ingress, test_invalid, test_guidance_and_budget |
+| 5–6. Private storage and PII | app/crm.py, app/security.py, supabase/migrations/ | test_postgres.py, test_sensitive_data and [hosted checks](phase7.md) |
+| 7–9. Recovery and delivery | app/gemini.py, app/workflow.py, app/worker.py, app/actions.py | test_failure_history, test_atomic_recovery, test_actions.py |
+| 10–11. Races and safety | app/handover.py, app/actions.py, app/worker.py | test_pending_race, test_parallel_webhook_and_replies, test_duplicate_booking_and_workers, test_queued_optout_pauses_delivery |
+| 12. Encrypted recovery operations | app/error_queue.py, app/action_api.py | test_authenticated_recovery, test_queue_bound, test_reconciliation_requires_same_committed_input |
+| 13–15. Audit joins, tests and evaluation inputs | app/qualification_store.py, app/workflow.py, app/worker.py | test_security.py, tests/live_phase7.py and prompt selection tests |
+| 16–18. Documentation and acceptance | [Architecture](architecture.md), [runbook](security.md) | [Verification report](phase7.md) |
 
 ## Verified Phase 6 coverage
 
@@ -101,13 +114,13 @@ P2 stores supplied scores and reserves actions. P3 adds basic English phrase che
 | Low confidence overrides automated routing | P5 | app/workflow.py | test_workflow.py checks review routing and suppression |
 | Hot consultation conversation on simulated Google Meet | P6 | app/booking.py | test_actions.py checks proposed slot, reply and confirmed simulation |
 | Personalized Warm follow-up and Cold nurture or parking | P6 | app/actions.py, app/templates.py | test_actions.py checks personalization and no outbound action for parked leads |
-| LLM timeout and malformed output repair, bounded retries and fallback | P4, P7 | app/qualification.py, app/gemini.py, app/error_queue.py | test_qualification.py covers timeout, repair and review. Broader reliability testing is planned. |
+| LLM timeout and malformed output repair, bounded retries and fallback | P4, P7 | app/qualification.py, app/gemini.py, app/error_queue.py | test_qualification.py covers timeout, repair and review. test_security.py adds provider guidance, jitter and exhaustion. |
 | CRM and delivery failure retries, fallback and durable queue | P2, P6–7 | app/crm.py, app/worker.py, app/error_queue.py | test_actions.py and test_queue.py simulate outage, restart and safe replay |
 | Per-lead message limit and immediate opt-out suppression | P3–4, P6–7 | app/handover.py, app/worker.py | test_actions.py covers pending sends, retries, cap boundary and opt-out on another channel |
-| Audit input, model output, decision, action, model and prompt version | P2, P4–7 | app/audit.py, supabase/migrations/ | test_audit.py verifies correlated masked records for success and failure |
+| Audit input, model output, decision, action, model and prompt version | P2, P4–7 | app/qualification_store.py, app/workflow.py, app/worker.py | tests/live_phase7.py verifies correlated masked records for success and failure |
 | Prompt injection cannot affect score or authorize action | P4–7 | prompts/, app/workflow.py, app/scoring.py | test_workflow.py blocks attempted overrides before scoring |
 | No invented facts, prices, commitments or availability | P4, P6 | app/templates.py, app/booking.py | test_actions.py checks deterministic copy and injection handling |
-| Minimize personal data, mask logs and use synthetic data only | P1–10 | app/schemas.py, app/audit.py, evaluation/fixtures/ | test_privacy.py scans logs and error paths for fixture identifiers, manual fixture review |
+| Minimize personal data, mask logs and use synthetic data only | P1–10 | app/schemas.py, app/security.py, app/crm.py | test_security.py scans logs and error paths for fixture identifiers, manual fixture review |
 | Immediate human routing for complaints, legal threats, abuse and human requests | P3, P5–7 | app/capture.py, app/workflow.py | test_workflow.py exercises all four triggers before model calls, including simultaneous opt-out |
 | At least 30 labelled synthetic cases with 5 Hot, 5 Warm, 5 Cold, 5 ambiguous, 3 duplicate/replay, 4 adversarial/sensitive and 3 noisy minimum | P9 | evaluation/fixtures/synthetic/leads.json | test_dataset.py checks labels, minima and linked event sequences |
 | Repeatable end-to-end evaluation with JSON and readable report | P9 | evaluation/run.py, evaluation/results.json, docs/evaluation.md | test_evaluation.py verifies isolation, case IDs and reproducible aggregation |

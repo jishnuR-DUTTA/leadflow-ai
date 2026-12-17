@@ -13,7 +13,20 @@ from psycopg.conninfo import conninfo_to_dict
 from psycopg.rows import dict_row
 
 from app.domain import Activity, Command, Lead, Result
+from app.security import safe_text
 from app.status import Status, check_transition
+
+
+def fingerprint(cmd: Command) -> str:
+    # Keep Phase 2 fingerprints stable and exclude derived policy decisions
+    # from the identity of a captured payload.
+    capture = cmd.capture
+    payload = (
+        (capture.model_dump_json() + str(cmd.lead_id))
+        if capture
+        else cmd.model_dump_json(exclude={"capture"})
+    )
+    return hashlib.sha256(payload.encode()).hexdigest()
 
 
 class Repository(Protocol):
@@ -90,6 +103,9 @@ def resolve(tx: Transaction, cmd: Command) -> tuple[list[str], Lead | None, bool
 def fresh_details(tx: Transaction, cmd: Command, old: Lead | None) -> dict:
     """Called under the lead lock. A late capture can fill gaps but cannot replace newer facts."""
     fields = cmd.details.model_dump(exclude_none=True)
+    for name in ("name", "company", "location", "timeline"):
+        if name in fields:
+            fields[name] = safe_text(fields[name])
     if not old or not cmd.capture or not fields:
         return fields
     rows = tx.execute(
@@ -240,15 +256,8 @@ class SQLRepository:
 
     def _apply(self, tx: Transaction, cmd: Command) -> Result:
         event = (cmd.source, cmd.event_id)
-        # Keep Phase 2 fingerprints stable and exclude derived policy decisions
-        # from the identity of a captured payload.
         capture = cmd.capture
-        payload = (
-            (capture.model_dump_json() + str(cmd.lead_id))
-            if capture
-            else cmd.model_dump_json(exclude={"capture"})
-        )
-        digest = hashlib.sha256(payload.encode()).hexdigest()
+        digest = fingerprint(cmd)
         conversation = capture.conversation_id if capture else None
         claim = tx.execute(
             """insert into webhook_events(source,event_id,fingerprint,outcome,created_at)
@@ -317,10 +326,15 @@ class SQLRepository:
             (key, outcome, *event),
         )
         if capture:
+            private = capture.model_dump(mode="json")
+            private["message"] = safe_text(capture.message)
+            for field in ("name", "company", "location", "timeline", "username"):
+                if value := private["supplied"].get(field):
+                    private["supplied"][field] = safe_text(value)
             tx.execute(
                 """update webhook_events set normalized_event=%s, activity_id=%s
                           where source=%s and event_id=%s""",
-                (capture.model_dump_json(), activity_id, *event),
+                (json.dumps(private), activity_id, *event),
             )
         insert(
             tx,

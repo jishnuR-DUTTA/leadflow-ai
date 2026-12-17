@@ -1,6 +1,5 @@
 """Authenticated capture and single-team CRM API."""
 
-import secrets
 import sqlite3
 from typing import Annotated
 from uuid import UUID
@@ -26,6 +25,7 @@ from app.capture import InstagramPayload, ReplyPayload, WebsitePayload, as_comma
 from app.crm import DatabaseUnavailable, Repository
 from app.domain import Activity, Lead, NormalizedLeadEvent, Result
 from app.error_queue import LocalQueue
+from app.security import Ingress, authenticate
 
 
 class Problem(BaseModel):
@@ -42,17 +42,9 @@ def require_key(scope: str):
 
     def check(request: Request, key: str | None = Depends(header)) -> None:
         settings = request.app.state.settings
-        expected = getattr(settings, f"leadflow_{scope}_key")
-        if (
-            not expected
-            or len(expected.get_secret_value()) < 32
-            or settings.leadflow_webhook_key == settings.leadflow_crm_key
-        ):
-            raise HTTPException(503, "access_not_configured")
-        if not key or not secrets.compare_digest(
-            key.encode(), expected.get_secret_value().encode()
-        ):
-            raise HTTPException(401, "invalid_api_key")
+        issue = authenticate(settings, scope, [key] if key else [])
+        if issue:
+            raise HTTPException(*issue)
 
     return check
 
@@ -73,7 +65,7 @@ def get_queue(request: Request) -> LocalQueue:
 
 Repo = Annotated[Repository, Depends(get_repository)]
 Queue = Annotated[LocalQueue, Depends(get_queue)]
-errors = {code: {"model": Problem} for code in (401, 404, 409, 422, 503)}
+errors = {code: {"model": Problem} for code in (401, 404, 409, 413, 415, 422, 429, 503)}
 receipts = {
     **errors,
     200: {"model": Result, "description": "Previously processed event"},
@@ -109,7 +101,7 @@ def process(
         raise HTTPException(409, "event_or_state_conflict") from None
     except (OSError, sqlite3.Error):
         raise HTTPException(503, "queue_unavailable") from None
-    if result.outcome == "queued":
+    if result.outcome == "queued" or result.qualification_pending:
         response.status_code = 202
     elif result.outcome == "conflict":
         response.status_code = 409
@@ -232,9 +224,13 @@ def install(service: FastAPI) -> None:
     @service.middleware("http")
     async def private_responses(request: Request, call_next):
         response = await call_next(request)
-        if request.url.path.startswith(("/leads", "/webhooks", "/reviews", "/actions")):
+        if request.url.path.startswith(
+            ("/leads", "/webhooks", "/reviews", "/actions", "/errors")
+        ):
             response.headers["Cache-Control"] = "no-store"
         return response
+
+    service.add_middleware(Ingress, settings=service.state.settings)
 
     @service.exception_handler(RequestValidationError)
     async def invalid(request: Request, exc: RequestValidationError) -> JSONResponse:

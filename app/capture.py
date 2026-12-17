@@ -18,6 +18,7 @@ from app.domain import (
     Phone,
     SuppliedFacts,
 )
+from app.security import SECRET, canonical
 from app.status import Status
 
 Identifier = Annotated[str, Field(pattern=r"^[A-Za-z0-9_.:@-]{1,128}$")]
@@ -28,6 +29,18 @@ class Message(Model):
     message: str = Field(max_length=4000)
     timestamp: AwareDatetime
     consent: StrictBool | None = None
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def opaque_ids(cls, value, info):
+        if (
+            info.field_name
+            in {"submission_id", "conversation_id", "event_id", "sender_id"}
+            and isinstance(value, str)
+            and (SECRET.search(value) or re.search(r"\S+@\S+\.\S+", value))
+        ):
+            raise ValueError("Use opaque identifiers")
+        return value
 
     @field_validator("timestamp", mode="before")
     @classmethod
@@ -165,6 +178,7 @@ _STOP = re.compile(
 def requests_opt_out(event: NormalizedLeadEvent) -> bool:
     return event.supplied.consent is False or bool(
         _STOP.search(" ".join(event.message.split()))
+        or _STOP.search(canonical(event.message))
     )
 
 

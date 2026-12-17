@@ -218,7 +218,7 @@ def process(repo: QualifyingRepository, command: Command) -> Result:
             s["lead"],
             repo.provider,
             cfg,
-            repo.auditor(s["command"], str(s["lead_id"])),
+            repo.auditor(s["command"], str(s["lead_id"]), trace),
         )
         return {"outcome": outcome, "error": outcome.error}
 
@@ -235,7 +235,12 @@ def process(repo: QualifyingRepository, command: Command) -> Result:
             tx, s["command"], str(s["lead_id"]), trace, s["outcome"], cached
         )
         if not projection:
-            return {"stale": True}
+            return {
+                "stale": True,
+                "receipt": s["receipt"].model_copy(
+                    update={"qualification_pending": True}
+                ),
+            }
         lead, q, now, payload, records = projection
         return {"lead": lead, "snapshot": q, "now": now}
 
@@ -467,7 +472,10 @@ def process(repo: QualifyingRepository, command: Command) -> Result:
             )
             return final["receipt"]
         except Exception as exc:
-            if tx is None:
+            if tx is None and not any(
+                step["node"] == "deduplicate" and step["outcome"] == "ok"
+                for step in path
+            ):
                 raise
             # Roll back projection before releasing this worker's lease. Encrypted
             # replay can retry the original command even if cleanup is offline.

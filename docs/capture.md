@@ -14,7 +14,7 @@ From the project root run the following. Restart after changing settings.
 
 ```powershell
 .\.venv\Scripts\python.exe -m app.persistence verify
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
 ```
 
 In another PowerShell window in the same directory, run the example below. This writes synthetic records to the configured database. It uses [Instagram](../examples/instagram.json), [website](../examples/website.json) and [reply](../examples/reply.json) samples. Use a development database. The final list and detail calls return private data. Do not share the output from a real deployment.

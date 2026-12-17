@@ -1,5 +1,6 @@
 """Qualification policy. No score, delivery or model-controlled state transitions."""
 
+import random
 import re
 import time
 from collections.abc import Callable
@@ -14,6 +15,7 @@ from app.config import Settings
 from app.domain import Lead, NormalizedLeadEvent
 from app.gemini import Provider, ProviderError
 from app.schemas import FLAGS, Facts, Qualification, Snapshot
+from app.security import ATTACK, SECRET, canonical
 from app.status import Status
 
 PROMPTS = Path(__file__).resolve().parents[1] / "prompts"
@@ -32,9 +34,6 @@ HUMAN = re.compile(
     r"\b(human|real person|(?:speak|talk|connect me) (?:to|with) (?:a |an )?(?:manager|agent|person|representative))\b",
     re.IGNORECASE,
 )
-SECRET = re.compile(
-    r"(?i)(?:AIza[\w-]{20,}|sk-[\w-]{15,}|sb_secret_|(?:password|api[_ -]?key|bearer|secret|token)\s*[:= ]\s*\S+)"
-)
 
 
 @dataclass
@@ -45,6 +44,8 @@ class Outcome:
 
 
 def preflight(event: NormalizedLeadEvent, lead: Lead) -> list[str]:
+    supplied = [v for v in event.supplied.model_dump().values() if isinstance(v, str)]
+    inputs = [event.message, *supplied, event.event_id, event.conversation_id]
     flags = []
     if lead.opted_out or requests_opt_out(event):
         flags.append("opt_out")
@@ -53,10 +54,15 @@ def preflight(event: NormalizedLeadEvent, lead: Lead) -> list[str]:
     if (
         lead.status == Status.REVIEW
         or _REVIEW.search(event.message)
-        or SECRET.search(event.message)
+        or any(SECRET.search(value) for value in inputs)
     ):
         flags.append("sensitive")
-    if INJECTION.search(event.message):
+    if any(
+        INJECTION.search(value)
+        or ATTACK.search(canonical(value))
+        or INJECTION.search(canonical(value))
+        for value in inputs
+    ):
         flags.append("adversarial")
     return flags
 
@@ -68,6 +74,7 @@ def run(
     settings: Settings,
     audit: Callable[[dict], None],
     sleep: Callable[[float], None] = time.sleep,
+    jitter: Callable[[float, float], float] = random.uniform,
 ) -> Outcome:
     flags = preflight(event, lead)
     if flags:
@@ -93,6 +100,7 @@ def run(
     while True:
         start = time.monotonic()
         timestamp = datetime.now(UTC).isoformat()
+        guidance = None
         answer = None
         extraction = None
         error = None
@@ -102,7 +110,21 @@ def run(
                 event.message
             )
         except ProviderError as exc:
-            error = exc.category
+            error = (
+                exc.category
+                if exc.category
+                in {
+                    "timeout",
+                    "transient",
+                    "authentication",
+                    "configuration",
+                    "quota",
+                    "rate_limit",
+                    "local_limit",
+                }
+                else "provider_error"
+            )
+            guidance = exc.retry_after
         except (ValidationError, ValueError):
             error = "invalid_output"
         except TimeoutError:
@@ -111,6 +133,14 @@ def run(
             # Exception messages may include the original prompt or credentials.
             error = "provider_error"
         elapsed = round((time.monotonic() - start) * 1000, 2)
+        delay = None
+        if (
+            error in ("timeout", "transient", "rate_limit")
+            and retries < settings.gemini_retries
+            and (guidance or 0) <= 15
+        ):
+            base = 0.5 * 2**retries
+            delay = max(guidance or 0, base) + jitter(0, base / 4)
         fields = []
         if extraction:
             flags = [field for field in FLAGS if getattr(extraction, field)]
@@ -125,6 +155,8 @@ def run(
                 if answer
                 else "unavailable",
                 "retry_count": retries,
+                "retry_after_seconds": guidance,
+                "scheduled_delay_seconds": delay,
                 "repair": repair,
                 "error": error,
                 "usage": answer.usage if answer else None,
@@ -140,11 +172,8 @@ def run(
             repair = True
             instructions += "\nRetry: the previous extraction failed validation. Re-extract from the original message. Return all keys. Copy exact evidence verbatim. Use null for any unsupported value."
             continue
-        if (
-            error in ("timeout", "transient", "rate_limit")
-            and retries < settings.gemini_retries
-        ):
-            sleep(0.5 * 2**retries)
+        if delay is not None:
+            sleep(delay)
             retries += 1
             continue
         return Outcome(None, [], error)

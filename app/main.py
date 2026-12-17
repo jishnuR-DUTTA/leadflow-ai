@@ -22,7 +22,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     service = FastAPI(
         title="LeadFlow AI",
         version="0.1.0",
-        description="Phase 6 capture, scoring, simulated delivery and consultation booking. Read qualification.workflow on GET /leads/{lead_id}. Use the appropriate X-API-Key for each route group. Run the worker to record simulated messages. No real delivery.",
+        description="Phase 7 protected capture, qualification, simulated delivery and recovery. HTTP 429 includes Retry-After. Inspect /errors with the CRM key. Read qualification.workflow on GET /leads/{lead_id}. Use the appropriate X-API-Key for each route group. Run the worker to record simulated messages. No real delivery.",
     )
     service.state.settings = settings
 

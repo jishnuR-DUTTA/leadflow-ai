@@ -3,9 +3,13 @@
 import argparse
 import json
 import signal
+import sqlite3
 import threading
+import time
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
+
+import psycopg
 
 from app import templates
 from app.actions import Reference, enqueue, latest, plan
@@ -18,6 +22,7 @@ from app.delivery import (
     PermanentFailure,
     TemporaryFailure,
 )
+from app.error_queue import backlog
 from app.handover import activity, change, decode, escalate, held, save_control
 from app.status import Status
 
@@ -49,7 +54,9 @@ class Worker:
         self.booking = booking or DemoBooking(cfg)
 
     def run_once(self, now=None, limit=50, lead_id=None):
-        if not self.cfg.leadflow_actions_enabled:
+        if not self.cfg.leadflow_actions_enabled or (
+            self.cfg.leadflow_queue_key and backlog(self.cfg.leadflow_queue_path)
+        ):
             return 0
         now = now or datetime.now(UTC)
         if now.tzinfo is None:
@@ -63,8 +70,10 @@ class Worker:
                 else (now.isoformat(), limit)
             )
             rows = tx.execute(
-                """select lead_id,idempotency_key from outbound_actions
-                where state='pending' and due_at<=%s and details is not null"""
+                """select lead_id,idempotency_key from outbound_actions a
+                where state='pending' and due_at<=%s and details is not null
+                and not exists (select 1 from webhook_events w where w.lead_id=a.lead_id and
+                (w.qualification_claim is not null or w.qualification_result->'pending' is not null))"""
                 + scope
                 + " order by due_at,created_at,idempotency_key limit %s",
                 args,
@@ -73,6 +82,17 @@ class Worker:
         for row in rows:
             with self.db.transaction() as tx:
                 lead = read_lead(tx, str(row["lead_id"]), lock=True)
+                if self.cfg.leadflow_queue_key and backlog(
+                    self.cfg.leadflow_queue_path
+                ):
+                    break
+                if tx.execute(
+                    """select 1 from webhook_events where lead_id=%s and
+                        (qualification_claim is not null or qualification_result->'pending' is not null)
+                        limit 1""",
+                    (str(lead.id),),
+                ).fetchone():
+                    continue
                 key = row["idempotency_key"]
                 claim = tx.execute(
                     """update outbound_actions set attempts=attempts+1 where idempotency_key=%s
@@ -92,6 +112,7 @@ class Worker:
         return count
 
     def process(self, tx, lead, item, now):
+        started = time.monotonic()
         key = item["idempotency_key"]
         kind = item["kind"]
         ref = Reference(item["source"], item["event_id"], item["conversation_id"])
@@ -102,6 +123,10 @@ class Worker:
         q = lead.qualification
 
         def finish(state, error=None, receipt=None, due=None):
+            if error:
+                details.setdefault("first_failure", now.isoformat())
+                details["latest_failure"] = now.isoformat()
+            details["retryable"] = due is not None
             tx.execute(
                 """update outbound_actions set state=%s,last_error=%s,delivery_id=%s,
                 details=%s,completed_at=%s,due_at=coalesce(%s,due_at) where idempotency_key=%s""",
@@ -131,6 +156,10 @@ class Worker:
                     {
                         "simulated": True,
                         "attempt": item["attempts"],
+                        "action_id": key,
+                        "trace_id": details.get("trace_id"),
+                        "latency_ms": round((time.monotonic() - started) * 1000, 3),
+                        "next_retry": due.isoformat() if due else None,
                         "template": item["template_version"],
                     }
                 ),
@@ -266,6 +295,8 @@ def main():
     cfg = Settings()
     if not cfg.leadflow_actions_enabled:
         raise SystemExit("Action processing disabled")
+    if not cfg.leadflow_queue_key:
+        raise SystemExit("Recovery queue key required")
     worker = Worker(repository(cfg), cfg)
     stop = threading.Event()
     for sig in (signal.SIGINT, signal.SIGTERM):
@@ -273,7 +304,7 @@ def main():
     while not stop.is_set():
         try:
             print("Processed", worker.run_once(), flush=True)
-        except DatabaseUnavailable:
+        except (DatabaseUnavailable, psycopg.Error, sqlite3.Error):
             if args.mode == "once":
                 raise SystemExit("CRM unavailable") from None
             print("CRM unavailable. Retrying next poll.", flush=True)

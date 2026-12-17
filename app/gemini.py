@@ -1,7 +1,10 @@
 """One SDK call per attempt. The application owns retry limits and telemetry."""
 
 import json
+import re
 from dataclasses import dataclass
+from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
 from typing import Protocol
 
 import httpx2
@@ -10,6 +13,29 @@ from google.genai import errors, types
 
 from app.config import Settings
 from app.schemas import Qualification
+from app.security import Limits
+
+CALLS = Limits()
+
+
+def retry_after(exc):
+    headers = getattr(getattr(exc, "response", None), "headers", {}) or {}
+    raw = str(headers.get("retry-after", headers.get("Retry-After", "")))
+    if re.fullmatch(r"[0-9]{1,12}(?:[.][0-9]+)?", raw):
+        return float(raw)
+    if raw:
+        try:
+            return max(
+                0, (parsedate_to_datetime(raw) - datetime.now(UTC)).total_seconds()
+            )
+        except (ValueError, TypeError, OverflowError):
+            pass
+    match = re.search(
+        r"""retryDelay['"]?\s*:\s*['"]([0-9]+(?:[.][0-9]+)?)s""",
+        str(exc.details),
+        re.IGNORECASE,
+    )
+    return float(match[1]) if match else None
 
 
 @dataclass(frozen=True)
@@ -23,7 +49,8 @@ class Provider(Protocol):
 
 
 class ProviderError(Exception):
-    def __init__(self, category: str):
+    def __init__(self, category: str, retry_after: float | None = None):
+        self.retry_after = retry_after
         self.category = category
         super().__init__(category)
 
@@ -45,6 +72,8 @@ def classify(exc: errors.APIError) -> str:
             )
         ):
             return "quota"
+        if retry_after(exc) is not None:
+            return "rate_limit"
         return (
             "rate_limit"
             if any(
@@ -68,6 +97,8 @@ class Gemini:
         cfg = self.settings
         if not cfg.gemini_api_key:
             raise ProviderError("configuration")
+        if not CALLS.allow("gemini", cfg.leadflow_rpm_gemini):
+            raise ProviderError("local_limit")
         try:
             options = types.HttpOptions(
                 timeout=max(1, int(cfg.gemini_timeout_seconds * 1000)),
@@ -100,7 +131,7 @@ class Gemini:
             }
             return Answer(result.text or "", usage or None)
         except errors.APIError as exc:
-            raise ProviderError(classify(exc)) from None
+            raise ProviderError(classify(exc), retry_after(exc)) from None
         except (TimeoutError, httpx2.TimeoutException):
             raise ProviderError("timeout") from None
         except (OSError, httpx2.TransportError):

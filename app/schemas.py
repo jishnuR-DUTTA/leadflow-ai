@@ -92,7 +92,22 @@ class Qualification(Facts):
             value = getattr(self, field)
             if value and value.casefold() not in quotes:
                 raise ValueError("Unsubstantiated text")
+        # Verify amounts against the original context. Quoting only digits must
+        # not turn a phone number, duration, order ID or user count into funding.
         numbers = {value for value, _ in amount_mentions(quotes)}
+        supported = {
+            value
+            for value, match in amount_mentions(message)
+            if not re.match(
+                r"\s*(?:days?|weeks?|months?|years?|users?|items?|visitors?|orders?|employees?)\b",
+                match.string[match.end() :],
+            )
+            and not re.search(
+                r"(?:order|id|phone|ref|invoice|score)\s*[:#-]?\s*$",
+                match.string[: match.start()],
+            )
+        }
+        numbers.intersection_update(supported)
         for bound in (self.budget_min, self.budget_max):
             if bound is not None and bound not in numbers:
                 raise ValueError("Unsubstantiated budget")

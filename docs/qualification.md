@@ -22,7 +22,7 @@ Run these commands in PowerShell.
 
 ```powershell
 .\.venv\Scripts\python.exe -m app.persistence verify
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
 ```
 
 1. Open [Swagger](http://127.0.0.1:8000/docs). Click **Authorize**. Set **webhook** to LEADFLOW_WEBHOOK_KEY and **crm** to LEADFLOW_CRM_KEY from your local settings. Both use the X-API-Key header on different operations.
@@ -60,11 +60,11 @@ The current qualification is a separate JSON snapshot on the lead. Per-event evi
 
 The server recomputes missing requirement, budget, currency, timeline and authority across the conversation. It proposes at most two distinct questions per scored lead. A missing budget and currency share one question. The 24-hour deadline starts with the first unanswered proposal. On reads, clarification_expired and effective_route expose the conservative fallback without resolving missing facts. Complete eligible leads become Scored. See the [scoring guide](phase5.md).
 
-Sensitive, adversarial and opt-out flags suppress clarification. A review or failed state requires operator attention. Opt-out remains terminal. Simple pattern matching can miss indirect or multilingual attacks. The model cannot submit a score or call tools. Ambiguous identities follow the earlier conflict review path without a Gemini call.
+Sensitive, adversarial and opt-out flags suppress clarification. A review or failed state requires operator attention. Only verified operator re-consent followed by explicit release permits resumption. Simple pattern matching can miss indirect or multilingual attacks. The model cannot submit a score or call tools. Ambiguous identities follow the earlier conflict review path without a Gemini call.
 
 ## Observability and recovery
 
-The backend retries network failures, timeouts, temporary rate limits and selected 5xx responses with delays of 0.5, 1, 2 and 4 seconds up to the configured limit. Authentication, configuration and exhausted quota errors stop immediately. Unknown 429 limits default to quota. Malformed or ungrounded output gets one fresh extraction with validation feedback. Persistent failures open a human review. An SDK failure does not roll back ingestion.
+The backend retries network failures, timeouts, temporary rate limits and selected 5xx responses with base delays of 0.5, 1, 2 and 4 seconds plus jitter up to the configured limit. See [provider guidance and recovery](security.md). Authentication, configuration and exhausted quota errors stop immediately. Unknown 429 limits default to quota. Malformed or ungrounded output gets one fresh extraction with validation feedback. Persistent failures open a human review. An SDK failure does not roll back ingestion.
 
 In the private leadflow schema inspect audit_logs for qualification_attempt. Filter by source and event_id. The sanitized input contains only event type and length. Output contains field names and safety indicators. The JSON metadata includes validation, error category, timestamp, retry count, repair marker, measured latency in milliseconds and available token counts. No API keys, exception bodies or verbatim messages belong in audit logs. The actual event and evidence are sensitive CRM data.
 

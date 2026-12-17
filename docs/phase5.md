@@ -6,7 +6,7 @@
 
    ```powershell
    .\.venv\Scripts\python.exe -m app.persistence verify
-   .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+   .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
    ```
 
 2. Open [Swagger](http://127.0.0.1:8000/docs). Authorize **webhook** using LEADFLOW_WEBHOOK_KEY and **crm** using LEADFLOW_CRM_KEY. Each operation uses its own X-API-Key. Never enter a Gemini key or database credentials here.

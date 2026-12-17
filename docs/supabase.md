@@ -97,7 +97,7 @@ Use `app.persistence.save(command, settings)` for durable writes. DatabaseUnavai
 .\.venv\Scripts\python.exe -m app.persistence replay
 ```
 
-One call acknowledges up to 50 items. Stop if the database fails again. A blocked count requires operator review. Inspect only IDs and attempts with a local SQLite tool. Restore the correct key before resetting a wrong-key row with a parameterized update of blocked to 0 by ID. Never reset an invalid command blindly. Use a corrected command with a new event ID after investigating the state conflict. Keep a backup before any manual repair. Replay is local to one host and does not guarantee ordering versus concurrent live writes. Resolve pending opt-outs before any future delivery worker starts.
+One call acknowledges up to 50 items. Stop on a blocked or deferred head item. Follow the [Phase 7 recovery procedure](security.md#operator-recovery). Never reset a counter or bypass an earlier consent request.
 
 ## Supabase references
 

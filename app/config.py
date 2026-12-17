@@ -27,6 +27,13 @@ class Settings(BaseSettings):
     leadflow_queue_key: SecretStr | None = None
     leadflow_queue_path: str = "runtime/fallback.sqlite3"
 
+    leadflow_rpm_webhook: int = Field(60, ge=1, le=10000)
+    leadflow_rpm_reply: int = Field(30, ge=1, le=10000)
+    leadflow_rpm_crm: int = Field(180, ge=1, le=10000)
+    leadflow_rpm_admin: int = Field(30, ge=1, le=10000)
+    leadflow_rpm_unauthorized: int = Field(30, ge=1, le=10000)
+    leadflow_rpm_gemini: int = Field(60, ge=1, le=10000)
+    leadflow_body_bytes: int = Field(65536, ge=1, le=1048576)
     leadflow_actions_enabled: bool = True
     leadflow_followup_hours: float = Field(24, ge=0, le=720)
     leadflow_clarification_hours: float = Field(24, gt=0, le=720)

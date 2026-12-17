@@ -87,11 +87,15 @@ class QualifyingRepository:
                 stored = json.loads(stored)
             return receipt, read_lead(tx, key), stored["pending"] if stored else None
 
-    def auditor(self, command: Command, key: str):
+    def auditor(self, command: Command, key: str, trace: str):
         cfg = self.settings
 
         def audit(attempt: dict) -> None:
-            metadata = attempt.copy()
+            metadata = {
+                **attempt,
+                "trace_id": trace,
+                "usage_available": attempt.get("usage") is not None,
+            }
             fields = metadata.pop("fields")
             flags = metadata.pop("flags")
             with self.db.transaction() as tx:

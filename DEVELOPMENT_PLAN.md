@@ -1,6 +1,6 @@
 # LeadFlow AI acceptance plan
 
-Phases 1–6 are implemented. Hosted migrations through actions are applied. Phases 7–10 are planned. Each phase requires tests or documented manual verification, an updated [traceability matrix](docs/requirements_traceability.md) and an [AI usage entry](docs/ai_usage.md) for any assistance.
+Phases 1–7 are implemented. Hosted migrations through actions are applied. Phases 8–10 are planned. Each phase requires tests or documented manual verification, an updated [traceability matrix](docs/requirements_traceability.md) and an [AI usage entry](docs/ai_usage.md) for any assistance.
 
 | Phase | Exit criteria |
 | --- | --- |
@@ -14,6 +14,12 @@ Phases 1–6 are implemented. Hosted migrations through actions are applied. Pha
 | 8 · Optional dashboard | Show lead timeline, evidence, handovers, error queue and simulated delivery labels in Streamlit. Reconcile displayed records with synthetic fixtures. |
 | 9 · Evaluation | Validate all seven dataset minimums. Run two variants on identical isolated inputs. Recompute all metrics from case-level JSON and compare with the report. Account for Hot misses, latency, costs and fixes. |
 | 10 · Review and demo | Rehearse clean installation and walkthrough. Check every deliverable and duration against the matrix. Inspect Git history and files for private data. Obtain approval before publishing or submitting links. |
+
+## Phase 7 acceptance · 2026-12-17
+
+- Verify scope enforcement on every protected route, JSON and streaming limits, distinct request budgets, normalized multilingual injection cases and a legitimate control.
+- Exercise model, database, booking and delivery failures. Require durable reconciliation, a bounded replay path, no repeated simulation and suppression across concurrent operations.
+- Check RLS, grants, logs, ignored credentials and repository history. Verify the event, model and action trace with one limited hosted workflow. See [results](docs/phase7.md) and [operator procedures](docs/security.md).
 
 ## Phase 6 acceptance · 2026-12-17
 

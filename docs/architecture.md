@@ -4,6 +4,45 @@
 
 Uvicorn serves the FastAPI application in `app/main.py`. The application factory accepts validated settings for isolated tests. Pydantic defines the API responses and rejects invalid environment names at startup. Web startup does not open a database connection. The Phase 3 routes use the Phase 2 transaction and encrypted outage queue.
 
+## Phase 7 trust boundaries
+
+```mermaid
+flowchart TD
+  A[Untrusted website, Instagram or CRM input] --> B[Scoped key and peer request limit]
+  B -->|Denied| X[Safe HTTP error]
+  B --> C[Bound body and validate JSON]
+  C -->|Invalid| X
+  C --> D[Claim event and lock identities]
+  D -->|Duplicate| E[Replay receipt]
+  D -->|Conflict| H[Human review and hold]
+  D --> F[Safety checks and booking state]
+  F -->|Guarded| H
+  F -->|Opt out| O[Suppress and cancel]
+  F -->|Eligible message| G[Gemini call budget and timeout]
+  G -->|Transient| T[Bounded jittered retries]
+  T --> G
+  G --> V[Schema and literal evidence]
+  V -->|One repair| G
+  V -->|Failed or conflicting| H
+  V --> P[Deterministic score and route]
+  F -->|Confirmed slot| J[Locked simulated reservation]
+  J --> Q[(Private CRM and durable outbox)]
+  P --> Q
+  Q --> W[Worker rechecks queue, lock, consent and limits]
+  W -->|Allowed| S[Idempotent simulated receipt]
+  W -->|Suppressed| O
+  W -->|Safe retry| Q
+  W -->|Uncertain| H
+  D -. Outage .-> L[(Encrypted local queue)]
+  Q -. Rollback .-> L
+  L --> R[CRM authorized FIFO retry or reconciliation]
+  R -->|Retry original event| D
+  P --> U[Masked audit and trace IDs]
+  S --> U
+```
+
+The external SDK receives one message after preflight. The workflow alone decides which effects to persist. Operator review and suppressed states can coexist. The [security guide](security.md) covers trust assumptions, grant boundaries, retries, recovery and concurrency limits.
+
 ## Phase 6 actions and conversations
 
 ```mermaid
