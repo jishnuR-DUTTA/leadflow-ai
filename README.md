@@ -1,10 +1,14 @@
 # LeadFlow AI
 
-A small technology services team can lose a ready buyer while someone reconciles a social message with a website form. LeadFlow AI links those conversations, extracts buying signals, prioritizes a sales queue and stops automation when someone needs help. The goal is faster, consistent follow-up with a reviewable reason for each decision.
+LeadFlow AI is my personal AI engineering portfolio project. I built it to explore a practical sales problem. When someone asks about a website on Instagram and sends a budget through a form, how can a small team recognize the same buyer, prioritize the enquiry and avoid sending two follow-ups?
+
+Gemini extracts facts from the conversation. Python applies a transparent scoring rubric, and LangGraph coordinates the next step. The Streamlit dashboard shows what the system decided, the evidence behind it and where a person needs to take over.
+
+**Benchmark highlight** · On 50 synthetic scenarios, the default V2 prompt correctly graded 30 of 31 eligible cases and identified 10 of 11 Hot leads. One eligible case went ungraded after provider retries failed. The [case study](docs/portfolio.md) explains the trade-offs, including latency and missing cost data.
 
 **Simulation boundary.** Instagram and website events are synthetic. Outbound delivery, consultation slots and Google Meet bookings are simulated. No social account, recipient or external calendar is contacted. Configured Gemini and Supabase connections are real. Use synthetic data only.
 
-[4½-minute demo](docs/demo.md) · [Architecture](docs/architecture.md) · [Rubric PDF](docs/scoring_rubric.pdf) · [Benchmark](docs/phase9_results.md) · [PRD](docs/prd.pdf) · [Reflection](docs/reflection.pdf) · [Submission index](docs/submission.md)
+[Demo script](docs/demo.md) · [Architecture](docs/architecture.md) · [Rubric PDF](docs/scoring_rubric.pdf) · [Benchmark](docs/phase9_results.md) · [PRD](docs/prd.pdf) · [Reflection](docs/reflection.pdf) · [AI disclosure](docs/ai_usage.md)
 
 ## How a lead moves
 

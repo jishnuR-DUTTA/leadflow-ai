@@ -1,6 +1,6 @@
-# Prewise requirements traceability
+# LeadFlow AI feature and test map
 
-P1–P9 are implemented. P2 and P3 passed hosted transactional checks with verified rollback. The table below this summary describes the full assignment. The [Phase 10 assessment](compliance.md) lists results, exceptions and manual steps. The [submission index](submission.md) links the deliverables. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
+Phases 1–9 cover the implementation and evaluation. Phases 2 and 3 passed hosted transactional checks with verified rollback. See the [portfolio case study](portfolio.md) for design decisions and the [verification matrix](compliance.md) for evidence and limitations. Module paths are relative to the repository root. Test filenames without a directory belong under tests/.
 
 ## Phase 9 evaluation coverage
 
@@ -122,7 +122,7 @@ All named Phase 4 cases are in tests/test_qualification.py. The larger compariso
 
 P2 stores supplied scores and reserves actions. P3 adds basic English phrase checks for sensitive messages and opt-outs. P6 uses simulated meetings and delivery with a separately started worker. Broader guardrail evaluation and contact verification remain future work. The server error queue has schema only. The local outage queue is functional.
 
-## Full assignment
+## End-to-end coverage
 
 | Requirement | Phase | Implementation or artifact | Verification |
 | --- | --- | --- | --- |
@@ -157,9 +157,9 @@ P2 stores supplied scores and reserves actions. P3 adds basic English phrase che
 | Versioned prompt pack, schemas and design notes | P4, P9 | prompts/v1.txt, prompts/v2.txt, prompts/README.md | test_qualification.py validates the shared schema and prompt versions |
 | One-page business rubric with signals and weights | P5 | docs/scoring_rubric.md | Compare examples with test_scoring.py and check page count |
 | 1–2 page PRD with users, automation and handover boundaries, success metrics and risks | P10 | docs/prd.md | Manual coverage and length review |
-| 3–5 minute video of Hot, Warm, Cold and adversarial cases | P10 | docs/demo.md and approved recording link | Time playback and verify four complete journeys |
+| Synthetic walkthrough covering Hot, Warm, Cold and adversarial cases | P10 | docs/demo.md | Check the script against the saved dashboard evidence |
 | Half-page reflection on limitations, latency, cost and next steps | P10 | docs/reflection.md | Cross-check claims against evaluation JSON |
-| Individual work, AI disclosure, meaningful commits and 30-minute walkthrough | P1–10 | docs/ai_usage.md, Git history, docs/interview.md | Review log, inspect commits and rehearse design explanations |
-| Public GitHub repository, video and document links within 48 hours | P10 | README.md and candidate submission | After authorization, check links signed out and verify deadline against invitation |
+| AI disclosure, development history and technical walkthrough | P1–10 | docs/ai_usage.md, Git history, docs/interview.md | Review log, inspect commits and rehearse design explanations |
+| Portfolio case study | P10 | docs/portfolio.md | Check design claims against the implementation and saved results |
 
-The optional Streamlit dashboard is implemented. Real social integrations, tracing and feedback loops are bonus opportunities and do not gate the mandatory workflow.
+The Streamlit dashboard is implemented. Real social integrations, external tracing and feedback loops remain future work.

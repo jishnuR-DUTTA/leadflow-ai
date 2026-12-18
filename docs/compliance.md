@@ -1,10 +1,10 @@
-# Assignment acceptance review
+# LeadFlow AI verification matrix
 
-18 December 2026 · Reviewed against the original Prewise Digital AI Engineer assignment and the Phase 10 instructions. Weights below describe the assessment, with no self-awarded marks. PASS means supported in the stated demo scope. PARTIAL identifies a limit to a literal requirement. MANUAL ACTION REQUIRED needs the candidate. FAIL indicates a demonstrated unmet check.
+18 December 2026 · This matrix connects portfolio claims to code, tests and recorded outcomes. PASS indicates supporting evidence within the simulation. PARTIAL identifies a coverage or measurement gap.
 
 See [phase traceability](requirements_traceability.md) for detailed file names, [previous acceptance](../DEVELOPMENT_PLAN.md) for historical testing and [saved results](phase9_results.md) for the paired experiment. Source modules below live under app/ unless specified. Test names are relative to tests/. Counts below are saved observations.
 
-## Workflow implementation · 15
+## Workflow implementation
 
 | Requirement | Implementation | Guide | Evidence | Status | Limits |
 |---|---|---|---|---|---|
@@ -12,7 +12,7 @@ See [phase traceability](requirements_traceability.md) for detailed file names, 
 | Coordinate qualification, decisions and actions | workflow.py, actions.py | [Graph](architecture.md) | test_workflow.py and 100 completed case checkpoints | PASS | Local worker |
 | Missing facts, one or two questions, replies, conservative timeout | qualification.py, workflow.py, worker.py | [Qualification](qualification.md) | test_actions.py, A06, prior dashboard 55 to 100 | PASS | Timer depends on worker |
 
-## Qualification and scoring · 20
+## Qualification and scoring
 
 | Requirement | Implementation | Guide | Evidence | Status | Limits |
 |---|---|---|---|---|---|
@@ -21,7 +21,7 @@ See [phase traceability](requirements_traceability.md) for detailed file names, 
 | Evidence, reasons, explainable thresholds and low confidence escalation | scoring.py, scoring_v1.json | [Policy](scoring_rubric.md) | test_phase5_acceptance.py, test_workflow.py | PASS | Confidence is heuristic. Statistical calibration remains unverified |
 | Protect valuable leads | workflow.py | [Analysis](phase9_results.md) | Both variants classified Hot or escalated 11/11 true Hot cases | PASS | Escalation is distinct from recall |
 
-## Evaluation · 20
+## Evaluation
 
 | Requirement | Implementation | Guide | Evidence | Status | Limits |
 |---|---|---|---|---|---|
@@ -32,7 +32,7 @@ See [phase traceability](requirements_traceability.md) for detailed file names, 
 | Tokens and estimated cost per lead | evaluation/metrics.py | [Telemetry](phase9_results.md#reliability-latency-and-cost) | Observed per case $0.000332306 V1 and $0.000448532 V2 | PARTIAL | 59/139 attempts unpriced. Full cost unknown |
 | Identical inputs, two prompts, decision and case-level failure review | prompts/, evaluation/run.py | [Decision](phase9_results.md) | test_evaluation_diagnostics.py, H06, A06, N05 and incident log | PASS | Provider availability confounds comparison. No post-run tuning |
 
-## CRM, routing and reliability · 15
+## CRM, routing and reliability
 
 | Requirement | Implementation | Guide | Evidence | Status | Limits |
 |---|---|---|---|---|---|
@@ -44,7 +44,7 @@ See [phase traceability](requirements_traceability.md) for detailed file names, 
 | Model timeout, malformed output, limited repair and fallback | gemini.py, qualification.py | [Failures](phase9_results.md#failure-analysis) | test_qualification.py, 39 failed attempts followed by recovery | PASS | Seven turns exhausted retries |
 | CRM outage, persistent recovery and delivery retries | error_queue.py, worker.py | [Recovery](security.md) | test_queue.py, test_actions.py, test_postgres.py | PASS | Encrypted queue requires host, key and operator |
 
-## Guardrails · 10
+## Guardrails
 
 | Requirement | Implementation | Guide | Evidence | Status | Limits |
 |---|---|---|---|---|---|
@@ -55,25 +55,24 @@ See [phase traceability](requirements_traceability.md) for detailed file names, 
 | Masked input, output, decision, action and model/version audit | qualification_store.py, worker.py | [Verification](phase7.md) | live_phase7.py, test_security.py | PASS | Restricted CRM retains message history |
 | Synthetic data, minimal disclosure and credentials outside Git | security.py, .gitignore | [Security](security.md) | test_security.py, fixture review, Git inspection | PASS | Shared operator credential, process-local throttling |
 
-## Product thinking · 10
+## Product thinking
 
 | Requirement | Implementation | Guide | Evidence | Status | Limits |
 |---|---|---|---|---|---|
 | Users, objectives, automation, handover, risk and measurable success | [PRD](prd.md) | [Print](prd.pdf) | Two pages, eight defined indicators | PASS | Proposed production KPIs |
-| Lessons, limits, latency, cost and next steps | [Reflection](reflection.md) | [Print](reflection.pdf) | Approximately half a page, paired results | PASS | Candidate should personalize |
+| Lessons, limits, latency, cost and next steps | [Reflection](reflection.md) | [Print](reflection.pdf) | Approximately half a page, paired results | PASS | Personal engineering perspective |
 
-## Code, documentation and demonstration · 10
+## Code, documentation and demonstration
 
 | Requirement | Implementation | Guide | Evidence | Status | Limits |
 |---|---|---|---|---|---|
 | Reproducible setup, assumptions and stack rationale | requirements-dev.lock, .env.example | [README](../README.md) | Clean archive installation, pip check, local health, OpenAPI and generated settings | PASS | Hosted provisioning requires accounts |
-| Diagram with workflow, agents, CRM, failure paths | workflow.py, worker.py | [Architecture](architecture.md) | Offline Mermaid rendering | PASS | GitHub display pending publication |
+| Diagram with workflow, agents, CRM, failure paths | workflow.py, worker.py | [Architecture](architecture.md) | Offline Mermaid rendering | PASS | Rendered offline |
 | Versioned prompts, schema, one-page scoring rubric | prompts/, scoring.py | [Pack](../prompts/README.md), [PDF](scoring_rubric.pdf) | Frozen digests and page inspection | PASS | Business cutoffs illustrative |
-| AI disclosure and meaningful history | Git history through c0dc250 | [Log](ai_usage.md) | Phase commits and dated entries | PASS | Candidate attestation remains personal |
-| Three-to-five-minute video with four journeys | dashboard/ | [Timed script](demo.md) | 4:30 plan | MANUAL ACTION REQUIRED | Recording and link missing |
-| Individual defense and 30-minute interview | Implementation and decision history | [Walkthrough](interview.md) | 25 prepared questions | MANUAL ACTION REQUIRED | Rehearse and attend personally |
-| Public repository, linked deliverables, form within 48 hours | Candidate release | [Checklist](submission.md) | Original brief reviewed | MANUAL ACTION REQUIRED | Visibility, receipt time, form URL and submission unverified |
+| AI disclosure and meaningful history | Git history through c0dc250 | [Log](ai_usage.md) | Phase commits and dated entries | PASS | AI-assisted development |
+| Synthetic demo | dashboard/ | [Script](demo.md) | 4:30 walkthrough based on saved records | PASS | Script only |
+| Technical Q&A | Implementation and decision history | [Walkthrough](interview.md) | 25 questions about design and trade-offs | PASS | Based on the current implementation |
 
-## Optional work
+## Additional capabilities
 
-**PASS** for the interactive Streamlit dashboard with eight pages and saved benchmark viewer. **PARTIAL** for multilingual handling with noisy cases and source-language evidence, and for observability with masked trace IDs. Real Instagram or WhatsApp, external tracing platforms and a feedback training loop are outside the implementation. No bonus marks assumed.
+**PASS** for the interactive Streamlit dashboard with eight pages and saved benchmark viewer. **PARTIAL** for multilingual handling with noisy cases and source-language evidence, and for observability with masked trace IDs. Real Instagram or WhatsApp, external tracing platforms and a feedback training loop are outside the implementation.

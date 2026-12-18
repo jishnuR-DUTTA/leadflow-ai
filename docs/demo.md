@@ -1,6 +1,6 @@
 # Recording plan · 4 minutes 30 seconds
 
-**Manual recording pending.** This script uses existing synthetic CRM history and the saved experiment. No new model requests are needed.
+**Read-only portfolio walkthrough.** This script uses existing synthetic CRM history and the saved experiment. No new model requests are needed.
 
 ## Before recording
 
