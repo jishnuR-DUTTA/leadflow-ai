@@ -15,6 +15,29 @@ Phases 1–9 are implemented. Hosted migrations through actions are applied. The
 | 9 · Evaluation | Validate all seven dataset minimums. Run two variants on identical isolated inputs. Recompute all metrics from case-level JSON and compare with the report. Account for Hot misses, latency, costs and fixes. |
 | 10 · Portfolio documentation | Verify a clean installation, document trade-offs, check the walkthrough against saved evidence and inspect files and Git history for private data. |
 
+## Phase 11H–11I · Final acceptance
+
+[Operator acceptance evidence](frontend/PARITY.md) records the live read-only checks, isolated mutations, dependency and credential review, responsive browser coverage and 475 passing automated tests. Existing evaluation and hosted records were preserved. Commercial deployment remains outside the portfolio scope.
+
+## Phase 11C–11G · Operator pages
+
+Implemented all eight routes against the existing contracts. Acceptance requires complete-page aggregation, evidence-backed qualification, confirmed simulations and recovery, separate release after review, session isolation, responsive rendering and comparison with the stored results. See [verification evidence and outstanding checks](frontend/PARITY.md). Streamlit remains available in parallel.
+
+## Phase 11B · Operator authentication and server integration
+
+- Require login on every page and authorization on each API request. Preserve the Phase 11A visual layout and the Streamlit operating path.
+- [Server adapter and configuration](frontend/README.md) document the shared operator, revocation model, allowlist, runtime schemas and session-scoped cache. Login performs a private read. Only the sidebar health status is wired to live data in the dashboard.
+- Verification passed for strict types, lint, production build and 22 frontend tests. An isolated Next instance used the running FastAPI for health, two synthetic lead pages, detail and activity history. Browser login, refresh and sign-out passed. Mutation and failure checks used mock infrastructure.
+- Shared access, process-local rate and session state, and unverified production TLS deployment remain limitations. Phase 11C is outside this change.
+
+## Phase 11A · Next.js foundation
+
+The [standalone preview](frontend/README.md) adds a shared shell, eight routes, responsive components and a synthetic chart preview. Authentication, private reads, writes and migration of operational screens remain outside this phase. Streamlit is unchanged.
+
+- Clean npm installation, lint with zero warnings, strict type check, optimized build and 11 HTTP checks passed. The dependency audit reported zero vulnerabilities. ESLint 9 carries a deprecation warning.
+- Browser checks covered the eight routes, desktop collapse, keyboard finder, benchmark table, mobile menu and navigation without off-origin requests. The [screenshots](frontend/screenshots/overview.png) use the saved benchmark.
+- Existing dashboard and service tests passed in an isolated checkout with the same Python source and tests. There were 34 passes and one PostgreSQL case deselected. No live integrations or benchmark runs were needed.
+
 ## Phase 10 review · 2026-12-18
 
 - Check project goals against [implementation evidence](docs/compliance.md), saved metrics and versioned files. Preserve frozen inputs and previous regression results.

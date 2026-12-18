@@ -2,6 +2,37 @@
 
 Phases 1–9 cover the implementation and evaluation. Phases 2 and 3 passed hosted transactional checks with verified rollback. See the [portfolio case study](portfolio.md) for design decisions and the [verification matrix](compliance.md) for evidence and limitations. Module paths are relative to the repository root. Test filenames without a directory belong under tests/.
 
+## Phase 11H–11I final review
+
+[Acceptance checklist](../frontend/PARITY.md) covers page parity, security and verification boundaries. The persistent local launcher in `frontend/scripts/local.py` is covered by `frontend/tests/test_local.py`. The [root guide](../README.md#final-frontend-and-security-checks) records repeatable test commands.
+
+## Phase 11C–11G operator experience
+
+| Requirement | Implementation in frontend/src | Verification |
+|---|---|---|
+| Session gates, API allowlist, failures and conflict receipts | server/backend.ts, components/workspace.tsx | tests/integration.test.mjs and tests/contracts.test.mjs in frontend |
+| Cohort metrics, masking, CRM evidence and simulator | components/overview.tsx, crm.tsx, lead.tsx, simulator.tsx | frontend/tests/workspace.test.mjs and [browser checks](../frontend/PARITY.md) |
+| Reply and booking commands, review, holds and recovery | components/threads.tsx, operations.tsx, shared.tsx | Disposable FastAPI exercises in the checklist and eligibility unit tests |
+| Verified comparisons and charts | server/benchmarks.ts, components/evaluation.tsx, preview.tsx | Stored pilot and full projections, full chart regression in workspace.test.mjs |
+
+## Phase 11B secure frontend
+
+| Requirement | Implementation | Evidence |
+|---|---|---|
+| Operator login, CSRF, rate limits, expiry and logout | frontend/src/server/, frontend/src/app/api/auth/ | [Integration tests](../frontend/tests/integration.test.mjs), [login](../frontend/screenshots/login.png) |
+| Protected pages and scoped adapter | frontend/src/app/(workspace)/, frontend/src/app/api/backend/ | Direct navigation, allowlist, credential isolation, timeout and no mutation retry tests |
+| Runtime contracts, typed queries and cache clearing | frontend/src/lib/, frontend/src/components/workspace.tsx | [Contract and cache tests](../frontend/tests/contracts.test.mjs), [schema generator](../frontend/scripts/contracts.py) |
+| Live read-only verification | frontend/scripts/verify.py | CRM pages, synthetic detail and activity history, [FastAPI status](../frontend/screenshots/authenticated.png) |
+
+## Phase 11A frontend foundation
+
+| Requirement | Implementation | Evidence |
+|---|---|---|
+| Isolated Next.js project and all Streamlit destinations | frontend/src/app/, frontend/src/lib/routes.ts | [Route map](../frontend/README.md), 11 initial HTTP checks superseded by authenticated route tests |
+| Dark design system and responsive shell | frontend/src/components/, frontend/src/app/globals.css | [Desktop](../frontend/screenshots/overview.png), [mobile](../frontend/screenshots/mobile.png), [menu](../frontend/screenshots/menu.png) |
+| No protected data or fabricated business metrics | frontend/src/lib/preview.ts | [Saved results](phase9_results.md), no off-origin requests during browser checks |
+| Preserve Streamlit and plan authenticated access | [Authentication boundaries](../frontend/README.md#authentication-and-session-boundaries) | Python services unchanged. Private access added separately in Phase 11B |
+
 ## Phase 9 evaluation coverage
 
 The [full results](phase9_results.md) include the approved 100 case executions, provider incident records, offline diagnostic replays in evaluation/diagnostics.py, the interactive report in evaluation/review.py and independent reconciliation in evaluation/verify.py. See tests/test_evaluation_diagnostics.py for replay and disclosure checks.

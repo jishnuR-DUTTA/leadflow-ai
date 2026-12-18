@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #18191B;
+  --color-sidebar: #222326;
+  --color-card: #1C1D20;
+  --color-border: #303136;
+  --color-primary: #2563EB;
+  --color-primary-foreground: #fff;
+  --color-secondary: #06B6D4;
+  --color-secondary-foreground: #111827;
+  --color-foreground: #F4F4F5;
+  --color-card-foreground: #F4F4F5;
+  --color-muted-foreground: #A1A1AA;
+  --color-muted: #26272b;
+  --color-accent: #323338;
+  --color-accent-foreground: #fff;
+  --color-ring: #73abff;
+  --color-input: #414247;
+  --color-success: #54d79e;
+  --color-warning: #f8bf60;
+  --color-destructive: #fa787c;
+}
+@theme inline {
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+}
+@layer base {
+  * { border-color: var(--color-border); }
+  html { color-scheme: dark; }
+  body { @apply bg-background text-foreground font-sans text-sm antialiased; }
+  button:enabled, a { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+  svg.lucide { stroke-width: 1.75; }
+  kbd { @apply rounded border border-input px-1.5 py-0.5 text-[11px] text-muted-foreground; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@layer components {
+  .stack { @apply flex min-w-0 flex-col gap-4; }
+  .pair { @apply grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2; }
+  .toolbar { @apply flex flex-wrap items-end gap-3; }
+  .muted { @apply text-sm text-muted-foreground; }
+  .tag { @apply inline-flex max-w-full items-center gap-1.5 rounded-md border border-input bg-muted px-2 py-1 text-xs font-medium wrap-anywhere; }
+  .notice { @apply rounded-lg border border-warning/30 bg-warning/5 p-3 text-sm text-warning; }
+  .jump { @apply cursor-pointer text-left text-ring hover:underline; }
+  .field { @apply flex min-w-0 flex-col gap-1.5 text-xs text-muted-foreground; }
+  select, textarea, .field input:not([type=checkbox]) { @apply min-h-9 min-w-0 max-w-full rounded-md border border-input bg-background px-2 py-1.5 text-sm text-foreground; }
+  summary { @apply cursor-pointer text-sm font-medium text-zinc-200; }
+  details[open]>summary { @apply mb-3; }
+  details, section, main > div { min-width: 0; }
+  input[type=checkbox] {accent-color: var(--color-primary);}
+}

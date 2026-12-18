@@ -1,8 +1,11 @@
-# Credentials and local configuration. Only the root template is public.
+# Credentials and local configuration. Only placeholder templates are public.
 .env*
 *.env
 *.env.*
 !/.env.example
+!/frontend/.env.example
+# Temporary private files during python-dotenv atomic updates
+/.tmp_*
 .envrc
 .derivedenv
 secrets.*

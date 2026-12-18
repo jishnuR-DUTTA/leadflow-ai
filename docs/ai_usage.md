@@ -2,6 +2,8 @@
 
 | Date | Tool | Work performed | Verification and limits |
 | --- | --- | --- | --- |
+| 2026-12-18 | OpenAI Codex | Fixed local passphrase and session-secret persistence. Reviewed security, tested the integrated workspace and updated portfolio documentation. | [Final evidence](../frontend/PARITY.md) covers the production build, isolated PostgreSQL, Chrome, credential scans and dependency audits. No new benchmark or hosted writes. |
+| 2026-12-18 | OpenAI Codex | Integrated all eight Next.js operator pages, the saved benchmark reader, regression tests and parity documentation. | Browser reads used FastAPI. Write checks used disposable SQLite with a stub extractor. No live model calls or hosted writes. [Evidence](../frontend/PARITY.md) |
 | 2026-12-16 | ChatGPT | Analyzed the initial project requirements and suggested a stack, phased plan and implementation prompt. | Planning only. Implementation and tests are recorded separately. |
 | 2026-12-16 | OpenAI Codex | Read the shared discussion and project requirements, wrote the initial FastAPI service, configuration, four tests, dependency files and architecture notes. | Ran four tests on Python 3.13 and checked HTTP responses locally. |
 | 2026-12-16 | OpenAI Codex | Isolated the project, reviewed Phase 1, expanded Git exclusions, updated and locked dependencies, hid configuration inputs in formatted validation errors, added a regression test and revised project documentation. | Tested both Python versions. No lead processing, model evaluation, publication or human sign-off occurred. |
@@ -24,6 +26,8 @@
 | 2026-12-17 | OpenAI Codex and Gemini 3.5 Flash-Lite | After user approval Codex ran all 100 live evaluations, added independent diagnostic replays, dashboard incident details, the HTML review and reconciliation tests. Gemini served as extractor only. | Original scores include provider failures. No ground truth, production prompt or default changes. The report separates matched-case analysis, missing usage and the frozen primary metrics. |
 | 2026-12-18 | OpenAI Codex | Compared project requirements with code and saved results. Prepared technical documentation, print copies, a demo script and walkthrough notes. | Checked a clean locked installation and local API metadata. Used existing regression and evaluation evidence. No new model calls or recording. |
 | 2026-12-18 | OpenAI Codex | Reframed the README, project guides and print copies for my portfolio and drafted a case study from saved evidence. | Documentation only. The application, frozen inputs and evaluation results are unchanged. |
+| 2026-12-18 | OpenAI Codex | Built the separate Phase 11A Next.js shell from the supplied visual reference and design brief. Adapted shadcn/ui components and used saved synthetic benchmark aggregates. | Verified installation, lint, types, production build, routes, browser interactions and existing dashboard and service tests. No model inference or hosted changes. |
+| 2026-12-18 | OpenAI Codex | Added Next.js operator authentication, a server-only FastAPI adapter, Zod contract generation, session-scoped queries and health status. | Checked against live OpenAPI and existing synthetic records. Tested session and failure paths with an isolated upstream. No live mutations, model calls or evaluation runs. |
 
 ## Human decisions and verification
 

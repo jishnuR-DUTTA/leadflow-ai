@@ -2,7 +2,7 @@
 
 LeadFlow AI is my personal AI engineering portfolio project. I built it to explore a practical sales problem. When someone asks about a website on Instagram and sends a budget through a form, how can a small team recognize the same buyer, prioritize the enquiry and avoid sending two follow-ups?
 
-Gemini extracts facts from the conversation. Python applies a transparent scoring rubric, and LangGraph coordinates the next step. The Streamlit dashboard shows what the system decided, the evidence behind it and where a person needs to take over.
+Gemini extracts facts from the conversation. Python applies a transparent scoring rubric, and LangGraph coordinates the next step. The Next.js and Streamlit dashboards show what the system decided, the evidence behind it and where a person needs to take over.
 
 **Benchmark highlight** · On 50 synthetic scenarios, the default V2 prompt correctly graded 30 of 31 eligible cases and identified 10 of 11 Hot leads. One eligible case went ungraded after provider retries failed. The [case study](docs/portfolio.md) explains the trade-offs, including latency and missing cost data.
 
@@ -10,12 +10,30 @@ Gemini extracts facts from the conversation. Python applies a transparent scorin
 
 [Demo script](docs/demo.md) · [Architecture](docs/architecture.md) · [Rubric PDF](docs/scoring_rubric.pdf) · [Benchmark](docs/phase9_results.md) · [PRD](docs/prd.pdf) · [Reflection](docs/reflection.pdf) · [AI disclosure](docs/ai_usage.md)
 
+## Next.js operator workspace
+
+[Frontend guide](frontend/README.md) · [Architecture](docs/architecture.md#operator-clients) · [Login](frontend/screenshots/login.png) · [Overview](frontend/screenshots/workspace.png) · [Feature checklist](frontend/PARITY.md)
+
+The protected Next.js workspace connects all eight operator pages to FastAPI or the verified benchmark archive. Explore CRM records, simulate enquiries and replies, inspect bookings, manage reviews and recover failed operations. The original Streamlit dashboard remains available. Only use synthetic inputs. A confirmed submission or retry may persist records and consume Gemini quota.
+
+Complete the Python and CRM setup below and start FastAPI first. Use Node 22.13+ and npm. In a second PowerShell terminal at the repository root, install once and start the local launcher.
+
+```powershell
+npm --prefix frontend ci
+.\.venv\Scripts\python.exe -m frontend.scripts.local
+```
+
+Open [operator login](http://127.0.0.1:3000/login). On first use, enter a separate passphrase of at least 12 characters at the hidden terminal prompt. The launcher saves it and the generated session secret in the ignored root `.env.local`. Subsequent launches reuse them. Sign in again in the browser after a restart. Keep the backend environment out of frontend files.
+
 ## How a lead moves
 
 ```mermaid
 flowchart TD
   I[Simulated Instagram DM, comment or lead form] --> API
   W[Simulated website form] --> API
+  Web[Next.js operator dashboard] -->|Session and CSRF checks| Adapter[Server-only API adapter]
+  Adapter -->|Webhook or CRM scope| API
+  Web -->|Server-side read| Archive[Verified evaluation archive]
   UI[Streamlit operator dashboard] -->|Webhook or CRM scope| API[FastAPI authentication and validation]
   API --> N[Normalize input and verify reply context]
   N --> C[(PostgreSQL on Supabase)]
@@ -43,11 +61,12 @@ flowchart TD
   B -. Outcome .-> Z
 ```
 
-FastAPI and Pydantic share validation with OpenAPI. PostgreSQL transactions on Supabase arbitrate concurrent claims. Gemini interprets free text while LangGraph makes branches explicit and Python keeps score thresholds reproducible. A database outbox survives restarts. Streamlit gives a small team one operator console without distributing backend keys.
+FastAPI and Pydantic share validation with OpenAPI. PostgreSQL transactions on Supabase arbitrate concurrent claims. Gemini interprets free text while LangGraph makes branches explicit and Python keeps score thresholds reproducible. A database outbox survives restarts. Next.js, TypeScript, TanStack Query, Zod and Recharts power the main operator workspace. Streamlit remains a fallback. Both clients keep backend keys on the server.
 
 | Directory | Start here |
 |---|---|
 | app/ | main.py, api.py, crm.py, qualification.py, workflow.py, scoring.py, actions.py and worker.py |
+| frontend/ | Next.js App Router, protected API handlers, UI, local launcher and tests |
 | dashboard/ | main.py, scenarios.py and views/ |
 | supabase/migrations/ | Five ordered SQL files for the private CRM |
 | prompts/ and examples/ | [Versioned prompts](prompts/README.md), schema and sample requests |
@@ -78,7 +97,7 @@ requirements.txt pins direct runtime dependencies. requirements-dev.txt adds the
 | Metadata, health, offline tests | None. Health checks the process only. |
 | Capture and CRM | LEADFLOW_DATABASE_URL with verified TLS, LEADFLOW_QUEUE_KEY (Fernet), distinct random LEADFLOW_WEBHOOK_KEY and LEADFLOW_CRM_KEY of at least 32 characters each |
 | Full qualification | Add GEMINI_API_KEY from your own authorized account. Keep GEMINI_MODEL=gemini-3.5-flash-lite and GEMINI_PROMPT_VERSION=v2. Without a key capture remains available. |
-| Dashboard | Set LEADFLOW_DASHBOARD_PASSWORD at launch below. Keep LEADFLOW_API_URL=http://127.0.0.1:8000 for local use. |
+| Dashboard | Use the Next.js launcher for one-time setup of LEADFLOW_DASHBOARD_PASSWORD and LEADFLOW_SESSION_SECRET. Keep LEADFLOW_API_URL=http://127.0.0.1:8000 for local use. |
 | Optional overrides | [Template](.env.example) lists timeouts, action enablement, messaging limits, timezone, polling and queue location. Protect the queue directory and keep its key stable. |
 
 1. Follow [Supabase setup](docs/supabase.md) to create a project, download the CA certificate and let the migrations create the backend role. On a fresh database use **Apply all five migrations once** in timestamp order from CRM through actions. Run as migration administrator with stop-on-error. Existing deployments should use the upgrade sections.
@@ -91,7 +110,17 @@ requirements.txt pins direct runtime dependencies. requirements-dev.txt adds the
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
 ```
 
-**Terminal 2 · Streamlit**
+**Terminal 2 · Next.js**
+
+Install dependencies once with `npm --prefix frontend ci`. Start the [operator workspace](http://127.0.0.1:3000/login) from the project root.
+
+```powershell
+.\.venv\Scripts\python.exe -m frontend.scripts.local
+```
+
+**Streamlit fallback**
+
+If you already configured the password in the root environment file, run just the final command. Otherwise set a temporary password in the same PowerShell session.
 
 ```powershell
 $env:LEADFLOW_DASHBOARD_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host 'Choose a separate dashboard passphrase' -AsSecureString)).Password
@@ -99,7 +128,7 @@ if ($env:LEADFLOW_DASHBOARD_PASSWORD.Length -lt 12) { throw 'Use at least 12 cha
 .\.venv\Scripts\python.exe -m streamlit run dashboard/main.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-Enter the same passphrase at [127.0.0.1:8501](http://127.0.0.1:8501). Keep it different from both API keys. Type it in the launch terminal first. If the login box is missing, stop Streamlit with Ctrl+C and repeat both steps in the same terminal.
+Enter the same passphrase at [127.0.0.1:8501](http://127.0.0.1:8501). Keep it different from both API keys. If the login box is missing, check the root settings and terminal overrides before restarting Streamlit.
 
 **Terminal 3 · Optional continuous worker**
 
@@ -107,7 +136,7 @@ Enter the same passphrase at [127.0.0.1:8501](http://127.0.0.1:8501). Keep it di
 .\.venv\Scripts\python.exe -m app.worker run
 ```
 
-This processes **all due jobs** on the configured CRM. Use `.\.venv\Scripts\python.exe -m app.worker once` for one pass. For a scoped demo, leave both worker modes stopped and choose **Process due simulations for this lead** in the dashboard. This respects the due time. Stop servers with Ctrl+C.
+This processes **all due jobs** on the configured CRM. Use `.\.venv\Scripts\python.exe -m app.worker once` for one pass. For a scoped demo, leave both worker modes stopped and choose **Process due simulations** for the selected lead. This respects the due time. Stop servers with Ctrl+C.
 
 | Endpoint | Expected result |
 | --- | --- |
@@ -187,9 +216,24 @@ The Streamlit Evaluation page reads and checks run artifacts under evaluation/ru
 
 V2 recovered one more Hot lead. Provider failures left five V1 and one V2 grades missing. Both got 26/26 on common successful graded cases. Usage was missing on 59/139 attempts. Costs are incomplete estimates, never bills. See [live reproduction prerequisites](docs/evaluation.md) before considering a separately approved quota-consuming run. For read-only inspection open the downloaded review.html locally or select the complete run under Evaluation.
 
+## Final frontend and security checks
+
+See the [acceptance record](frontend/PARITY.md) and [test instructions](frontend/README.md#contract-maintenance-and-verification). Run these from the repository root with dependencies installed. The production build must precede the Node tests.
+
+```powershell
+npm --prefix frontend run typecheck
+npm --prefix frontend run lint
+npm --prefix frontend run build
+npm --prefix frontend test
+npm --prefix frontend audit --omit=dev
+.\.venv\Scripts\python.exe -m pytest -q frontend/tests/test_local.py
+```
+
+The saved V2 run reached 96.77% classification accuracy over 31 eligible scenarios, 90.91% Hot recall, 89.85% extraction accuracy and 96.23% routing correctness with zero observed critical safety failures. Usage was reported for 43 of 66 requests. Paid-tier equivalents only cover reported samples. See the [report](docs/phase9_results.md) for provider failures and comparison limits.
+
 ## Reproduce the Phase 9 regression checks
 
-Run the 307 credential-free tests with `.\.venv\Scripts\python.exe -m pytest -q -m "not postgres"`. The test repository uses in-memory SQLite. To include the 133 PostgreSQL cases, follow the [disposable database instructions](docs/supabase.md#integration-tests), set LEADFLOW_TEST_DATABASE_URL in the test process, then run `.\.venv\Scripts\python.exe -m pytest -q -W error`. Without that variable the PostgreSQL cases skip. Do not point the full suite at the hosted CRM because integration tests persist fixtures.
+Run the 307 credential-free tests with `.\.venv\Scripts\python.exe -m pytest tests -q -m "not postgres"`. The test repository uses in-memory SQLite. To include the 133 PostgreSQL cases, follow the [disposable database instructions](docs/supabase.md#integration-tests), set LEADFLOW_TEST_DATABASE_URL in the test process, then run `.\.venv\Scripts\python.exe -m pytest tests -q -W error`. Without that variable the PostgreSQL cases skip. Do not point the full suite at the hosted CRM because integration tests persist fixtures.
 
 All 440 tests passed on both Python 3.12.16 and 3.13.5 using PostgreSQL 19. The automated suite uses mocked Gemini responses. The [Phase 6 live run](docs/phase6.md#verification) covers seven synthetic leads. An earlier [live smoke test](docs/phase5.md) covered five initial enquiries. The revision 1.1 retest verified ten events across eight synthetic leads on Supabase.
 

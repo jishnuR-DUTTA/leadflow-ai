@@ -1,5 +1,20 @@
 # LeadFlow AI architecture
 
+## Operator clients
+
+```mermaid
+flowchart LR
+  Browser -->|Same origin session and CSRF checks| Next[Next.js operator workspace]
+  Next -->|Fixed operation and scoped key| API[FastAPI]
+  Streamlit -->|Scoped key| API
+  Next -->|Read pinned summaries and comparisons| Archive[Saved synthetic runs]
+  API --> CRM[(Existing CRM)]
+```
+
+The [frontend guide](../frontend/README.md) covers launch, credentials, route mapping and session limits. TanStack Query separates cache entries by session and invalidates them on successful writes. The workspace fetches complete paged cohorts for totals and refuses repeated identifiers. Offset pages can still shift during concurrent updates. The latest-activity series counts each lead once. It does not count every historical message.
+
+All commands pass through existing FastAPI handlers. The simulator retains its exact request in memory for replay. Replies carry the selected lead and conversation. Review resolution leaves release to a separate confirmed operation. FastAPI enforces eligibility, suppression, message caps and queue ordering. API liveness provides no worker heartbeat. The archive reader verifies fixed file hashes before exposing selected benchmark fields. See the [page checklist](../frontend/PARITY.md).
+
 ## End-to-end system
 
 ```mermaid
