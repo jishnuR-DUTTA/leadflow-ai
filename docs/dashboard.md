@@ -5,7 +5,7 @@
 Use Windows PowerShell from the independent checkout. The repository pins Streamlit 1.68.0, Plotly 7.2.0, pandas 3.1.2 and HTTPX 0.29.0. Use Python 3.12 or 3.13. For a fresh checkout create the environment first. You can skip creation and installation on the verified workstation.
 
 ```powershell
-Set-Location -LiteralPath 'C:\Users\Jishnu\Documents\leadflow-ai'
+# Start in the leadflow-ai checkout root
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.lock
 ```
@@ -15,14 +15,14 @@ Keep private settings in the ignored .env.local or process environment. See [.en
 **Terminal 1** starts the API.
 
 ```powershell
-Set-Location -LiteralPath 'C:\Users\Jishnu\Documents\leadflow-ai'
+# Start in the leadflow-ai checkout root
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
 ```
 
 **Terminal 2** runs Streamlit. At the hidden prompt, choose a separate passphrase of 12 or more characters for this session. Enter that same passphrase in the dashboard. Skip the assignment if already configured server-side.
 
 ```powershell
-Set-Location -LiteralPath 'C:\Users\Jishnu\Documents\leadflow-ai'
+# Start in the leadflow-ai checkout root
 $env:LEADFLOW_DASHBOARD_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host 'Choose dashboard passphrase' -AsSecureString)).Password
 if ($env:LEADFLOW_DASHBOARD_PASSWORD.Length -lt 12) { throw "Choose at least 12 characters before starting Streamlit." }
 .\.venv\Scripts\python.exe -m streamlit run dashboard/main.py --server.address 127.0.0.1 --server.port 8501
@@ -35,7 +35,7 @@ If you see a configuration warning instead of the login form, stop Streamlit wit
 **Terminal 3** is optional. For a scoped demonstration leave the worker stopped and process only the selected lead. Both CLI modes below consider all due work in the configured CRM, including older fixtures. Choose one.
 
 ```powershell
-Set-Location -LiteralPath 'C:\Users\Jishnu\Documents\leadflow-ai'
+# Start in the leadflow-ai checkout root
 .\.venv\Scripts\python.exe -m app.worker once
 # Or continuously
 .\.venv\Scripts\python.exe -m app.worker run
@@ -163,6 +163,4 @@ The automated runs use test doubles for Gemini. Live qualification used Gemini a
 - `requirements-dev.lock`
 - `requirements.txt`
 
-Recommended commit message after review
-
-`feat: add authenticated Streamlit CRM dashboard and interactive lead simulator`
+Phase 8 was committed as `d82e407`. Use the [recording plan](demo.md) for the final walkthrough.

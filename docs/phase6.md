@@ -7,7 +7,7 @@ All customer-facing output is simulated. The hosted check used real Gemini extra
 From the [configured checkout](../README.md), verify database connectivity and run the API in PowerShell.
 
 ```powershell
-Set-Location -LiteralPath 'C:\Users\Jishnu\Documents\leadflow-ai'
+# Start in the leadflow-ai checkout root
 .\.venv\Scripts\python.exe -m app.persistence verify
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
 ```

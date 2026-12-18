@@ -39,7 +39,7 @@ The hosted smoke used FastAPI TestClient and scoped worker calls. Fault injectio
 From PowerShell in the configured checkout, use Python 3.12 in .venv and 3.13 in .venv313. Install requirements-dev.lock into each fresh environment. The PostgreSQL cases require a [separate disposable backend](supabase.md#integration-tests). Do not enter the hosted development DSN for the automated suite.
 
 ```powershell
-Set-Location -LiteralPath 'C:\Users\Jishnu\Documents\leadflow-ai'
+# Start in the leadflow-ai checkout root
 .\.venv\Scripts\python.exe -m pytest -q -m "not postgres" -W error
 $env:LEADFLOW_TEST_DATABASE_URL = [System.Net.NetworkCredential]::new('', (Read-Host 'Disposable backend DSN' -AsSecureString)).Password
 try {

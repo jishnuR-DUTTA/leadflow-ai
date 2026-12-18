@@ -1,6 +1,6 @@
 # LeadFlow AI acceptance plan
 
-Phases 1–9 are implemented. Hosted migrations through actions are applied. The approved paired live evaluation and Phase 9 review are complete. Phase 10 remains planned. Each phase requires tests or documented manual verification, an updated [traceability matrix](docs/requirements_traceability.md) and an [AI usage entry](docs/ai_usage.md) for any assistance.
+Phases 1–9 are implemented. Hosted migrations through actions are applied. The approved paired live evaluation and Phase 9 review are complete. Phase 10 documentation is prepared. Recording, release and submission await candidate review. Each phase requires tests or documented manual verification, an updated [traceability matrix](docs/requirements_traceability.md) and an [AI usage entry](docs/ai_usage.md) for any assistance.
 
 | Phase | Exit criteria |
 | --- | --- |
@@ -14,6 +14,19 @@ Phases 1–9 are implemented. Hosted migrations through actions are applied. The
 | 8 · Optional dashboard | Show lead timeline, evidence, handovers, error queue and simulated delivery labels in Streamlit. Reconcile displayed records with synthetic fixtures. |
 | 9 · Evaluation | Validate all seven dataset minimums. Run two variants on identical isolated inputs. Recompute all metrics from case-level JSON and compare with the report. Account for Hot misses, latency, costs and fixes. |
 | 10 · Review and demo | Rehearse clean installation and walkthrough. Check every deliverable and duration against the matrix. Inspect Git history and files for private data. Obtain approval before publishing or submitting links. |
+
+## Phase 10 review · 2026-12-18
+
+- Reconcile the original brief against [implementation evidence](docs/compliance.md), saved metrics and versioned files. Preserve frozen inputs and previous regression results.
+- Check a clean locked installation, documentation links, diagrams, print lengths and repository hygiene. Review the [demo](docs/demo.md) and [interview](docs/interview.md).
+- Release requires candidate approval, a timed recording and accessible links. Confirm the invitation deadline and complete the [submission checklist](docs/submission.md).
+
+### Verification evidence
+
+- A clean archive of c0dc250 installed from requirements-dev.lock. pip check, application imports, process health, Swagger, OpenAPI scopes and fresh local queue and API key loading passed. External project provisioning was outside this check.
+- In that archive, `python -m pytest -q -m "not postgres" --ignore=tests/test_evaluation.py --ignore=tests/test_evaluation_diagnostics.py --tb=no` passed 289 tests with 133 deselected. The 18 evaluation tests were excluded. The full prior result below remains historical.
+- Read-only comparison of the full summary confirmed the seven requested measures. Both prompt hashes, the policy, schema and dataset matched config.json. No benchmark or Gemini requests were repeated.
+- Rendered eight architecture diagrams and the README diagram offline. Inspected the rubric, two-page PRD and half-page reflection as rendered PDFs. Checked local links, ignored settings, Git index, reachable history and working files. Pattern checks cannot guarantee absence of every kind of sensitive information.
 
 ## Phase 9 acceptance · 2026-12-17
 

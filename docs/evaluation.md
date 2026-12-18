@@ -23,7 +23,7 @@ One process executes cases sequentially. A live case is recovered from its datab
 From the verified workstation with the existing virtual environment, no API or Streamlit process is required for evaluation.
 
 ```powershell
-Set-Location -LiteralPath 'C:\Users\Jishnu\Documents\leadflow-ai'
+# Start in the leadflow-ai checkout root
 .\.venv\Scripts\python.exe -m pytest tests/test_evaluation.py -q -W error
 .\.venv\Scripts\python.exe -m evaluation.run --mode mock --prompt both --output .tools\mock-runs
 .\.venv\Scripts\python.exe -m evaluation.run --mode mock --category duplicate --prompt v1

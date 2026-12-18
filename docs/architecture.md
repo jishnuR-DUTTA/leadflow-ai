@@ -1,5 +1,42 @@
 # LeadFlow AI architecture
 
+## End-to-end system
+
+```mermaid
+flowchart TD
+  I[Simulated Instagram DM, comment or lead form] --> API
+  W[Simulated website form] --> API
+  UI[Streamlit operator dashboard] -->|Webhook or CRM scope| API[FastAPI authentication and validation]
+  API --> N[Normalize input and verify reply context]
+  N --> C[(PostgreSQL on Supabase)]
+  C --> D{Claim event and resolve identity}
+  D -->|Completed replay| E[Existing receipt]
+  D -->|Conflicting identities| H[Human review]
+  D -->|New work| V{Safe booking command?}
+  V -->|No| G[LangGraph and safety checks]
+  G -->|Restricted| H
+  G -->|Opt out| X[Suppress and cancel pending work]
+  G -->|Eligible| L[Gemini extraction and Pydantic grounding]
+  L -->|Validated| S[Python score and confidence policy]
+  L -->|Retries exhausted| H
+  S -->|Low confidence or conflict| H
+  S -->|Clarify, Hot or Warm| A[(Durable action outbox)]
+  S -->|Cold| P[Park]
+  A --> B[Worker rechecks consent, holds and cap]
+  B --> T[Simulated messages and booking invitations]
+  T -. Customer reply .-> API
+  V -->|Valid slot selection| M[Reserve simulated slot and queue confirmation]
+  M --> A
+  N -. CRM outage .-> Q[Encrypted local queue]
+  Q -. Authorized replay .-> D
+  G -. Decision trace .-> Z[(Masked audit records)]
+  B -. Outcome .-> Z
+```
+
+The diagram follows one accepted conversation. Private CRM reads go from the authenticated API directly to PostgreSQL. A held lead stays under operator control. Resolving a ticket and releasing takeover are separate decisions. The worker handles scheduled follow-ups, clarification and booking deadlines, and bounded retries. The encrypted queue needs an operator for recovery. Only synthetic message text crosses the Gemini boundary. All channel traffic and booking delivery are simulated.
+
+See the [detailed decision workflow](#phase-5-langgraph) and the delivery and trust boundaries below.
+
 ## Current service
 
 Uvicorn serves the FastAPI application in `app/main.py`. The application factory accepts validated settings for isolated tests. Pydantic defines the API responses and rejects invalid environment names at startup. Web startup does not open a database connection. The Phase 3 routes use the Phase 2 transaction and encrypted outage queue.
@@ -215,8 +252,8 @@ At READ COMMITTED an insert on the source and event ID waits for a competing cla
 
 A disagreement creates a review with candidate IDs and leaves candidate records untouched. The originating event ID points to the upstream system for investigation. No raw payload is retained in audit logs. Resolution is manual, including any ambiguous opt-out. Actions have globally unique keys. Opt-out cancels pending actions and persists until verified operator re-consent. Sensitive flags bypass ordinary state progression and open review. A reply may return scored, sent, parked or closed leads to qualification. Human review cannot be reopened by an automated reply.
 
-LocalQueue uses authenticated Fernet encryption and SQLite transactions. Replay acknowledges after commit and reuses the exact command ID. Repeated outages stop that replay pass. Invalid ciphertext and invalid commands stay blocked for inspection. Disk failures propagate to callers. This is a single-host recovery mechanism with no background worker. See [operations](supabase.md).
+LocalQueue uses authenticated Fernet encryption and SQLite transactions. Replay acknowledges after commit and reuses the exact command ID. Repeated outages stop that replay pass. Invalid ciphertext and invalid commands stay blocked for inspection. Disk failures propagate to callers. This is a single-host recovery mechanism with no automatic queue replay. See [operations](supabase.md).
 
-## Later phases
+## Isolated evaluation
 
 Phase 9 has a separate [evaluation process](evaluation.md). It submits synthetic events through TestClient, authenticates against the existing routes, injects a local transaction-scoped SQL repository and calls the same graph and worker. Live scenarios commit the CRM state and checkpoint atomically to leadflow_evaluation on loopback. The mock provider uses SQLite. The dashboard reads and recomputes saved results without invoking Gemini. The [five-case pilot](phase9_pilot.md) is complete. The [approved paired run](phase9_results.md) completed on both variants. Offline diagnostic replay uses recorded responses without affecting live results.

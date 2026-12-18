@@ -14,6 +14,8 @@ The complete run evaluated all 50 cases under each prompt, including fresh execu
 
 The 50 cases comprise 8 Hot, 8 Warm, 8 Cold, 6 ambiguous, 5 duplicate, 9 safety and 6 noisy or multilingual cases. There were 26 website and 24 Instagram openings, 59 event submissions and 55 unique inbound events per prompt. The run used real model calls, authenticated FastAPI TestClient requests, LangGraph, the existing SQL workflow, local PostgreSQL 19 and a worker restricted to one lead at a time. All messages and bookings were simulated. The [database reconciliation](../evaluation/runs/1e73ef0f0d7b403c9197630c621a49f0/isolation.json) matched all 100 checkpoints and their linked deliveries and bookings. It found no shared leads across cases, variants or the pilot. The two variants left 13 and 15 pending jobs respectively, confined to the evaluation database. The development CRM and hosted schema were untouched.
 
+Labels were written before inference from explicit statements and the business rubric. Each scenario fixes an event sequence, extraction targets, acceptable decisions and a grade where defensible. The 19 policy-only cases do not enter the grade denominator. No label, rule or prompt was tuned to these outcomes. See the [protocol and reproduction commands](evaluation.md) for isolated setup, mock runs and the approval gate for live calls. For a read-only review open the linked HTML locally or choose this run in Dashboard → Evaluation.
+
 ## Primary comparison
 
 | Measure | V1 | V2 |

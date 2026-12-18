@@ -1,6 +1,6 @@
 # Prewise requirements traceability
 
-P1–P9 are implemented. P2 and P3 passed hosted transactional checks with verified rollback. The table below this summary describes the full assignment. Later phases are planned. All other paths and checks are proposed unless marked as existing. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
+P1–P9 are implemented. P2 and P3 passed hosted transactional checks with verified rollback. The table below this summary describes the full assignment. The [Phase 10 assessment](compliance.md) lists results, exceptions and manual steps. The [submission index](submission.md) links the deliverables. Module paths below are relative to the repository root. Test filenames without a directory belong under tests/. Manual checks cover submission artifacts.
 
 ## Phase 9 evaluation coverage
 
@@ -159,7 +159,7 @@ P2 stores supplied scores and reserves actions. P3 adds basic English phrase che
 | 1–2 page PRD with users, automation and handover boundaries, success metrics and risks | P10 | docs/prd.md | Manual coverage and length review |
 | 3–5 minute video of Hot, Warm, Cold and adversarial cases | P10 | docs/demo.md and approved recording link | Time playback and verify four complete journeys |
 | Half-page reflection on limitations, latency, cost and next steps | P10 | docs/reflection.md | Cross-check claims against evaluation JSON |
-| Individual work, AI disclosure, meaningful commits and 30-minute walkthrough | P1–10 | docs/ai_usage.md, Git history, docs/demo.md | Review log, inspect commits and rehearse design explanations |
+| Individual work, AI disclosure, meaningful commits and 30-minute walkthrough | P1–10 | docs/ai_usage.md, Git history, docs/interview.md | Review log, inspect commits and rehearse design explanations |
 | Public GitHub repository, video and document links within 48 hours | P10 | README.md and candidate submission | After authorization, check links signed out and verify deadline against invitation |
 
 The optional Streamlit dashboard is implemented. Real social integrations, tracing and feedback loops are bonus opportunities and do not gate the mandatory workflow.
