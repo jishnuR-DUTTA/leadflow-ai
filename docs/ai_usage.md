@@ -2,6 +2,7 @@
 
 | Date | Tool | Work performed | Verification and limits |
 | --- | --- | --- | --- |
+| 2026-12-21 | OpenAI Codex and image generation | Generated the approved abstract red wave, adapted the Next.js workspace and added the orange-to-red score display. | Used synthetic records for browser checks. Existing API, score thresholds and evaluation values retained. |
 | 2026-12-18 | OpenAI Codex | Fixed local passphrase and session-secret persistence. Reviewed security, tested the integrated workspace and updated portfolio documentation. | [Final evidence](../frontend/PARITY.md) covers the production build, isolated PostgreSQL, Chrome, credential scans and dependency audits. No new benchmark or hosted writes. |
 | 2026-12-18 | OpenAI Codex | Integrated all eight Next.js operator pages, the saved benchmark reader, regression tests and parity documentation. | Browser reads used FastAPI. Write checks used disposable SQLite with a stub extractor. No live model calls or hosted writes. [Evidence](../frontend/PARITY.md) |
 | 2026-12-16 | ChatGPT | Analyzed the initial project requirements and suggested a stack, phased plan and implementation prompt. | Planning only. Implementation and tests are recorded separately. |

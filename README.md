@@ -12,7 +12,7 @@ Gemini extracts facts from the conversation. Python applies a transparent scorin
 
 ## Next.js operator workspace
 
-[Frontend guide](frontend/README.md) · [Architecture](docs/architecture.md#operator-clients) · [Login](frontend/screenshots/login.png) · [Overview](frontend/screenshots/workspace.png) · [Feature checklist](frontend/PARITY.md)
+[Frontend guide](frontend/README.md) · [Architecture](docs/architecture.md#operator-clients) · [Login](frontend/screenshots/red-login.png) · [Overview](frontend/screenshots/red-home.png) · [Feature checklist](frontend/PARITY.md)
 
 The protected Next.js workspace connects all eight operator pages to FastAPI or the verified benchmark archive. Explore CRM records, simulate enquiries and replies, inspect bookings, manage reviews and recover failed operations. The original Streamlit dashboard remains available. Only use synthetic inputs. A confirmed submission or retry may persist records and consume Gemini quota.
 

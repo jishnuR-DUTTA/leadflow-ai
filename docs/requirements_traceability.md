@@ -2,6 +2,10 @@
 
 Phases 1–9 cover the implementation and evaluation. Phases 2 and 3 passed hosted transactional checks with verified rollback. See the [portfolio case study](portfolio.md) for design decisions and the [verification matrix](compliance.md) for evidence and limitations. Module paths are relative to the repository root. Test filenames without a directory belong under tests/.
 
+## Workspace visual refresh
+
+The [design guide](../frontend/README.md#visual-system-and-packages) describes the responsive shell, local artwork and score scale. See frontend/src/components/shell.tsx, lead.tsx, overview.tsx and preview.tsx. Check the three score bands against app/scoring_v1.json and retain the benchmark regression in frontend/tests/workspace.test.mjs.
+
 ## Phase 11H–11I final review
 
 [Acceptance checklist](../frontend/PARITY.md) covers page parity, security and verification boundaries. The persistent local launcher in `frontend/scripts/local.py` is covered by `frontend/tests/test_local.py`. The [root guide](../README.md#final-frontend-and-security-checks) records repeatable test commands.

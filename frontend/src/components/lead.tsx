@@ -12,12 +12,28 @@ export function LeadTags({lead:l}:{lead:Lead}) {
   return <Tags items={[l.classification??"Unclassified",l.status,l.opted_out&&"Opted out",l.automation?.takeover&&"Human takeover",l.qualification?.state]}/>
 }
 
+// Visual scale for the services-v1 rubric. The API supplies the grade.
+export function ScoreScale({score}:{score?:number|null}){
+  return <div className="score-scale">
+    {score!=null && <div className="mb-3 flex items-center justify-between font-medium">
+      Lead score <span className="text-lg tabular-nums">{score} / 100</span>
+    </div>}
+    <div className="heat-track" aria-hidden="true">
+      {score!=null && <i style={{left:score+"%"}}/>}
+    </div>
+    <div className="mt-2 flex justify-between text-xs font-medium">
+      <span>Cold · 0–39</span><span>Warm · 40–74</span><span>Hot · 75–100</span>
+    </div>
+  </div>
+}
+
 export function Qualification({lead:l}:{lead:Lead}) {
   const q=l.qualification,w=q?.workflow,route=q?.effective_route??w?.route
   const flags=Array.from(new Set([...(q?.flags??[]),...(w?.flags??[])]))
   return <div className="stack">
     <LeadTags lead={l}/>
-    <Fields values={{Score:l.score,Confidence:percent(l.confidence),Decision:route?.intent,Reason:route?.reason}}/>
+    {l.score==null ? <p className="muted">Lead score unavailable</p> : <ScoreScale score={l.score}/>}
+    <Fields values={{Confidence:percent(l.confidence),Decision:route?.intent,Reason:route?.reason}}/>
     <p>{l.scoring_reason??w?.score?.rationale??"No scoring rationale recorded"}</p>
     {!!flags.length && <div className="notice">Safety flags · {flags.join(", ")}</div>}
     {!q?<p className="muted">Qualification unavailable</p>:<>

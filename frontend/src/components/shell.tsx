@@ -12,7 +12,7 @@ import { routes, routeFor } from "@/lib/routes"
 import { cn } from "@/lib/utils"
 import { Wordmark } from "./wordmark"
 import { Connection, Logout } from "./workspace"
-import { Status } from "./states"
+
 import { Button } from "./ui/button"
 import { Input } from "./ui/input"
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./ui/dialog"
@@ -40,7 +40,7 @@ function Navigation({ compact, close, find }: { compact: boolean; close?: () => 
           return <Link href={route.path} key={route.path} aria-label={route.title}
             aria-current={active ? "page" : undefined} title={compact ? route.title : undefined} onClick={close}
             className={cn("flex h-9 items-center gap-2.5 rounded-md text-[14px] hover:bg-accent",
-              compact ? "justify-center" : "px-2.5", active ? "bg-accent font-medium" : "text-zinc-300")}>
+              compact ? "justify-center" : "px-2.5", active ? "bg-accent font-medium" : "text-muted-foreground")}>
             <Icon className={cn("size-[17px]", active && "text-ring")} />
             {!compact && route.title}
           </Link>
@@ -73,21 +73,24 @@ function PageFinder({ open, change }: { open: boolean; change: (value: boolean) 
   </Dialog>
 }
 
-function Breadcrumbs() {
-  const route = routeFor(usePathname())
-  return <nav aria-label="Breadcrumb" className="flex items-center gap-2.5 truncate">
-    <span className="hidden text-muted-foreground sm:inline">{route?.group ?? "Workspace"}</span>
-    <span aria-hidden className="hidden text-zinc-600 sm:inline">/</span>
-    <span aria-current="page" className="truncate">{route?.title ?? "Page unavailable"}</span>
-  </nav>
-}
-
-function TopNavigation({ menu }: { menu: () => void }) {
-  return <header className="flex h-14 items-center gap-2 border-b bg-card px-3 sm:px-5">
-    <Button variant="ghost" size="icon-sm" aria-label="Open navigation" className="md:hidden" onClick={menu}><Menu /></Button>
-    <Breadcrumbs />
-    <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-4">
-      <Status tone="neutral">Simulation</Status>
+function TopNavigation({ menu, find, toggle, expanded }: {
+  menu: () => void; find: () => void; toggle: () => void; expanded: boolean
+}) {
+  const path = usePathname()
+  return <header className="mast">
+    <div className="flex items-center gap-2">
+      <Button variant="ghost" size="icon-sm" aria-label="Open navigation" className="md:hidden" onClick={menu}><Menu /></Button>
+      <Button variant="ghost" size="icon-sm" className="hidden md:inline-flex" aria-expanded={expanded}
+        aria-label={expanded ? "Collapse sidebar" : "Expand sidebar"} onClick={toggle}><PanelLeft /></Button>
+      <Link href="/" aria-label="LeadFlow AI home"><Wordmark /></Link>
+    </div>
+    <nav aria-label="Workspace pages" className="route-strip">
+      {routes.map(r => <Link key={r.path} href={r.path} aria-current={path===r.path?"page":undefined}>
+        {r.title}
+      </Link>)}
+    </nav>
+    <div className="tools">
+      <Button variant="ghost" size="icon-sm" aria-label="Find a page" title="Find a page (Ctrl+K)" onClick={find}><Search /></Button>
       <Dialog>
         <DialogTrigger asChild>
           <Button aria-label="About this workspace" title="About this workspace" variant="ghost" size="icon-sm"><CircleHelp /></Button>
@@ -104,7 +107,7 @@ function TopNavigation({ menu }: { menu: () => void }) {
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const [compact, collapse] = useState(false)
+  const [compact, collapse] = useState(true)
   const [mobile, showMenu] = useState(false)
   const [finder, search] = useState(false)
   function find() { showMenu(false); search(true) }
@@ -118,16 +121,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     window.addEventListener("keydown", shortcut)
     return () => window.removeEventListener("keydown", shortcut)
   }, [])
+  const route = routeFor(usePathname())
   return <div className="flex min-h-dvh">
     <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-card focus:p-4">Skip navigation</a>
-    <aside className={cn("sticky top-0 hidden h-dvh shrink-0 flex-col border-r bg-sidebar md:flex", compact ? "w-16" : "w-60")}>
-      <div className={cn("flex h-14 items-center border-b", compact ? "justify-center" : "justify-between px-4")}>
-        {!compact && <Wordmark />}
-        <Button variant="ghost" size="icon-sm" aria-expanded={!compact} className="text-muted-foreground"
-          aria-label={compact ? "Expand sidebar" : "Collapse sidebar"} onClick={() => collapse(!compact)}><PanelLeft /></Button>
+    {!compact && <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col border-r bg-sidebar md:flex">
+      <div className="flex h-16 items-center justify-between border-b px-4">
+        <Wordmark />
+        <Button variant="ghost" size="icon-sm" aria-label="Close sidebar" onClick={()=>collapse(true)}><PanelLeft /></Button>
       </div>
-      <Navigation compact={compact} find={find} />
-    </aside>
+      <Navigation compact={false} find={find} />
+    </aside>}
     <Dialog open={mobile} onOpenChange={showMenu}>
       <DialogContent className="inset-y-0 left-0 flex h-dvh w-72 translate-x-0 translate-y-0 flex-col gap-0 rounded-none bg-sidebar p-0">
         <DialogTitle className="sr-only">Workspace menu</DialogTitle>
@@ -137,9 +140,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </DialogContent>
     </Dialog>
     {finder && <PageFinder open={finder} change={search} />}
-    <div className="min-w-0 flex-1">
-      <TopNavigation menu={() => showMenu(true)} />
-      <main id="content" className="mx-auto max-w-[1700px] p-4 lg:p-6">{children}</main>
+    <div className="workspace min-w-0 flex-1">
+      <div className="canopy">
+        <TopNavigation menu={() => showMenu(true)} find={find} expanded={!compact} toggle={()=>collapse(!compact)} />
+        <div className="context-line">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2"><span>{route?.group}</span>
+            <span aria-hidden>/</span><span aria-current="page">{route?.title}</span></nav>
+          <div className="flex items-center gap-3"><span className="simulation">Simulation</span>
+            {compact && <Connection compact={false}/>}</div>
+        </div>
+      </div>
+      <main id="content">{children}</main>
     </div>
   </div>
 }

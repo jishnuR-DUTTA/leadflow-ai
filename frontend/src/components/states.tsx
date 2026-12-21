@@ -13,15 +13,16 @@ export function Status({ children, tone = "neutral" }: {
   </span>
 }
 
-export function PageHeader({ title, description, children }: {
-  title: string; description: string; children?: React.ReactNode
+export function PageHeader({ title, description, children, aside }: {
+  title: string; description: string; children?: React.ReactNode; aside?: React.ReactNode
 }) {
-  return <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
-    <div>
-      <h1 className="text-[24px] font-semibold tracking-tight">{title}</h1>
-      <p className="mt-1 text-muted-foreground">{description}</p>
+  return <header className={aside ? "page-intro home-intro" : "page-intro"}>
+    <div className="intro-copy">
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <div className="intro-tools">{children}</div>
     </div>
-    {children}
+    {aside}
   </header>
 }
 

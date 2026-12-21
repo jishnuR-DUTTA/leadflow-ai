@@ -108,7 +108,7 @@ export function WorkspaceProvider({ scope, expires, children }: {
     }
   }, [client, expires])
   return <Scope.Provider value={scope}>
-    <QueryClientProvider client={client}>{children}<Toaster theme="dark" /></QueryClientProvider>
+    <QueryClientProvider client={client}>{children}<Toaster theme="light" /></QueryClientProvider>
   </Scope.Provider>
 }
 

@@ -36,7 +36,7 @@ export function Login() {
     } finally { form.reset() }
   }
 
-  return <main className="grid min-h-dvh place-items-center p-5">
+  return <main className="sign-in grid min-h-dvh place-items-center p-5">
     <Card className="w-full max-w-sm gap-6 p-7">
       <Wordmark />
       <div>

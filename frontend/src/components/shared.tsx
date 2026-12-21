@@ -16,11 +16,12 @@ import { utc } from "@/lib/records"
 import { useWrite } from "./workspace"
 import type { Write, Input, Params } from "@/lib/contracts"
 
-export function Header({title, description}: {title:string; description:string}) {
+export function Header({title, description, children, aside}: {title:string; description:string; children?:ReactNode; aside?:ReactNode}) {
   const router = useRouter()
   const client = useQueryClient()
   const busy = useIsFetching() + useIsMutating()
-  return <PageHeader title={title} description={description}>
+  return <PageHeader title={title} description={description} aside={aside}>
+    {children}
     <Button size="sm" variant="outline" disabled={!!busy} onClick={()=>{void client.invalidateQueries();router.refresh()}}>
       <RefreshCw />{busy ? "Updating…" : "Refresh"}
     </Button>
@@ -74,7 +75,7 @@ export function Grid({headers, rows, size=10}: {headers:string[]; rows:ReactNode
 }
 
 export function Tags({items}: {items:(string|null|undefined|false)[]}) {
-  return <div className="flex flex-wrap gap-2">{items.map((item,i)=>item && <span className="tag" key={i}>{item.replaceAll("_"," ")}</span>)}</div>
+  return <div className="flex flex-wrap gap-2">{items.map((item,i)=>item && <span className="tag" data-grade={item} key={i}>{item.replaceAll("_"," ")}</span>)}</div>
 }
 
 export function Fields({values}: {values:Record<string,unknown>}) {

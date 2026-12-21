@@ -15,6 +15,10 @@ Phases 1–9 are implemented. Hosted migrations through actions are applied. The
 | 9 · Evaluation | Validate all seven dataset minimums. Run two variants on identical isolated inputs. Recompute all metrics from case-level JSON and compare with the report. Account for Hot misses, latency, costs and fixes. |
 | 10 · Portfolio documentation | Verify a clean installation, document trade-offs, check the walkthrough against saved evidence and inspect files and Git history for private data. |
 
+## Visual refresh
+
+Keep all eight Next.js routes, operator controls and chart types. Use the approved red wave artwork, responsive navigation and a labeled lead score scale. The existing scoring policy and backend stay unchanged.
+
 ## Phase 11H–11I · Final acceptance
 
 [Operator acceptance evidence](frontend/PARITY.md) records the live read-only checks, isolated mutations, dependency and credential review, responsive browser coverage and 475 passing automated tests. Existing evaluation and hosted records were preserved. Commercial deployment remains outside the portfolio scope.

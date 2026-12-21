@@ -27,8 +27,8 @@ export const quality = [
 ]
 
 export const grades = [
-  { name: "Hot", count: 10, fill: "#3378fa" },
-  { name: "Warm", count: 11, fill: "#54d79e" },
-  { name: "Cold", count: 9, fill: "#06b6d4" },
-  { name: "Missing", count: 1, fill: "#858894" },
+  { name: "Hot", count: 10, fill: "#d51613" },
+  { name: "Warm", count: 11, fill: "#fa7027" },
+  { name: "Cold", count: 9, fill: "#ffbd77" },
+  { name: "Missing", count: 1, fill: "#aca4a0" },
 ]

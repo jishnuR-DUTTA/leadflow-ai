@@ -1,5 +1,6 @@
 "use client"
 
+import { useId } from "react"
 import { Table2 } from "lucide-react"
 import { Bar, BarChart, CartesianGrid, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 import { stages, grades, latency, quality } from "@/lib/preview"
@@ -8,13 +9,13 @@ import { Button } from "./ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./ui/dialog"
 import { Table, TableBody, TableRow, TableHead, TableCell, TableHeader } from "./ui/table"
 
-const series = { V1: "#06b6d4", V2: "#3378fa" }
+const series = { V1: "#413336", V2: "#d43125" }
 const tooltip = {
   contentStyle: { background: "#222326", border: "1px solid #414247", borderRadius: 8, color: "#f4f4f5" },
   itemStyle: { color: "#f4f4f5" },
   isAnimationActive: false,
 }
-const axis = { tickLine: false, axisLine: false, stroke: "#a1a1aa", fontSize: 11 }
+const axis = { tickLine: false, axisLine: false, stroke: "#706965", fontSize: 11 }
 
 function Legend() {
   return <div className="mb-4 flex justify-center gap-5">
@@ -26,6 +27,7 @@ function Legend() {
 
 // Each stage has a flat center where the full ribbon thickness encodes the count.
 export function Funnel({ rows: stages }: {rows:{name:string;count:number}[]}) {
+  const heat = useId()
   function ribbon(scale: number) {
     const y = (i: number, sign: number) => 100 + sign * scale * 50 * stages[i].count / stages[0].count
     function edge(sign: number, start: number, step: number) {
@@ -48,10 +50,18 @@ export function Funnel({ rows: stages }: {rows:{name:string;count:number}[]}) {
     </ol>
     <div className="relative min-h-0 flex-1">
       <svg aria-hidden viewBox="0 0 400 200" preserveAspectRatio="none" className="absolute size-full">
-        <path fill="#363940" d={ribbon(1.92)} />
-        <path fill="#284575" d={ribbon(1.81)} />
-        <path fill="#286df2" d={ribbon(1.7)} />
-        {[100, 200, 300].map(x => <path key={x} stroke="#17191e" strokeOpacity=".72" vectorEffect="non-scaling-stroke" d={"M" + x + " 0v200"} />)}
+        <defs>
+          <linearGradient id={heat}>
+            <stop stopColor="#ffce91"/>
+            <stop offset=".45" stopColor="#ff822c"/>
+            <stop offset=".76" stopColor="#f23814"/>
+            <stop offset="1" stopColor="#cc0b0b"/>
+          </linearGradient>
+        </defs>
+        <path fill="#ffe8d4" d={ribbon(1.92)} />
+        <path fill="#ffc19b" d={ribbon(1.81)} />
+        <path fill={"url(#"+heat+")"} d={ribbon(1.7)} />
+        {[100, 200, 300].map(x => <path key={x} stroke="#ffffff" strokeOpacity=".72" vectorEffect="non-scaling-stroke" d={"M" + x + " 0v200"} />)}
       </svg>
     </div>
     <div className="mt-3 grid grid-cols-4 text-center tabular-nums">
@@ -86,7 +96,7 @@ export function Preview() {
       <div className="min-h-0 flex-1">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={latency} margin={{ top: 8, right: 14, bottom: 0, left: 0 }}>
-            <CartesianGrid vertical={false} stroke="#34353a" strokeDasharray="4 6" />
+            <CartesianGrid vertical={false} stroke="#ded7d2" strokeDasharray="4 6" />
             <XAxis {...axis} dataKey="name" tickMargin={9} minTickGap={12} />
             <YAxis {...axis} width={36} unit="s" />
             <Tooltip {...tooltip} cursor={{ stroke: "#52545b" }} />
@@ -100,10 +110,10 @@ export function Preview() {
       <div className="min-h-0 flex-1">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={quality} margin={{ top: 8, right: 8 }}>
-            <CartesianGrid vertical={false} stroke="#34353a" strokeDasharray="4 6" />
+            <CartesianGrid vertical={false} stroke="#ded7d2" strokeDasharray="4 6" />
             <XAxis {...axis} dataKey="name" tickMargin={9} />
             <YAxis {...axis} width={43} domain={[0, 100]} unit="%" />
-            <Tooltip {...tooltip} cursor={{ fill: "#26272b" }} />
+            <Tooltip {...tooltip} cursor={{ fill: "#f5e9e4" }} />
             {Object.entries(series).map(([key, color]) => <Bar key={key} dataKey={key} unit="%" fill={color} maxBarSize={36} radius={[4,4,0,0]} isAnimationActive={false} />)}
           </BarChart>
         </ResponsiveContainer>
@@ -119,7 +129,7 @@ export function Preview() {
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie data={grades} dataKey="count" nameKey="name" startAngle={90} endAngle={-270}
-              innerRadius="58%" outerRadius="91%" stroke="#1c1d20" strokeWidth={2} isAnimationActive={false} />
+              innerRadius="58%" outerRadius="91%" stroke="#fffefd" strokeWidth={2} isAnimationActive={false} />
             <Tooltip {...tooltip} />
           </PieChart>
         </ResponsiveContainer>

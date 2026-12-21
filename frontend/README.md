@@ -2,7 +2,7 @@
 
 The workspace supports eight operator pages. See the [feature checklist and test boundaries](PARITY.md). Keep the [Streamlit dashboard](../docs/dashboard.md) available alongside Next.js. Scheduled work still needs the existing Python worker or confirmed manual processing.
 
-[Operator login](screenshots/login.png) · [Isolated overview](screenshots/workspace.png) · [Mobile simulator](screenshots/simulator-mobile.png) · [Evaluation](screenshots/evaluation.png)
+[Operator login](screenshots/red-login.png) · [Isolated overview](screenshots/red-home.png) · [Mobile overview](screenshots/red-mobile.png) · [Lead score](screenshots/red-score.png) · [Evaluation](screenshots/red-evaluation.png)
 
 ## Local startup
 
@@ -134,14 +134,16 @@ Overview totals use all CRM pages for the selected creation cohort. Evaluation r
 
 ## Visual system and packages
 
-The blue three-ribbon mark and LeadFlow AI wordmark identify the workspace. The reference informed the navigation density, chart grid and slim top bar. The shell uses a 240 px sidebar, a 64 px compact rail, a 56 px top bar and 16 px card gaps. Below 768 px the menu opens as a Radix dialog. The chart grid stacks below 1024 px. Text labels accompany status colors and charts have textual values or table equivalents.
+The workspace uses an original red wave image served locally from `public/flow.webp`, bold white headings and rounded warm-white cards. The horizontal navigation keeps all eight routes available alongside the optional sidebar, keyboard finder and mobile menu. The Overview Filters dialog contains the date range and source controls. The synthetic V2 benchmark in the header links to Evaluation.
+
+Lead score markers use a light orange to red scale, with 100 at the red end. The labels reflect the services-v1 rubric in app/scoring_v1.json. The API supplies the classification. Unscored leads have no marker. The qualification funnel still encodes lead counts and cohort percentages. The line, bar and doughnut charts retain their original measures.
 
 | Token | Value |
 |---|---|
-| Background / sidebar / card / border | #18191B / #222326 / #1C1D20 / #303136 |
-| Primary / secondary | #2563EB / #06B6D4 |
-| Text / muted | #F4F4F5 / #A1A1AA |
-| Success / warning / error | #54D79E / #F8BF60 / #FA787C |
+| Background / sidebar / card / border | #F1EFEC / #FFFDFA / #FFFEFD / #E4DED9 |
+| Primary / secondary | #BC241E / #9C3924 |
+| Text / muted | #211E1E / #686260 |
+| Success / warning / error | #176541 / #895104 / #B21A1A |
 
 Next.js App Router and React render protected routes dynamically. Strict TypeScript and Tailwind CSS v4 keep component interfaces and design tokens explicit. Geist is bundled locally. The shadcn/ui New York registry primitives are checked into src/components/ui with local import paths and [MIT notice](SHADCN-LICENSE.md). Radix UI provides focus management, Lucide React provides icons and Recharts draws the comparison and distribution examples. A custom SVG renders the qualification funnel. Class Variance Authority, clsx and tailwind-merge support the component variants.
 
